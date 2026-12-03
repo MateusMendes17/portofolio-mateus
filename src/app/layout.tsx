@@ -10,8 +10,7 @@ import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import { SITE_CONFIG, SITE_URL, SOCIAL_LINKS } from "@/lib/constants";
 import { LanguageProvider } from "@/context/LanguageContext";
-import { CursorFX } from "@/components/ui/CursorFX";
-import { RouteCurtain } from "@/components/ui/RouteCurtain";
+import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import pt from "@/content/strings/pt";
 import "./globals.css";
 /* Tema "Nome cinético": classes partilhadas (marcador, ponto, fundo topográfico, painel final). */
@@ -167,10 +166,8 @@ export default function RootLayout({
             <Footer />
             <BackToTop />
             <WhatsAppFloat />
-            {/* Efeitos só de desktop/rato: cursor e botões magnéticos. */}
-            <CursorFX />
-            {/* Cortina chartreuse ao mudar de página. */}
-            <RouteCurtain />
+            {/* Scroll suave só em desktop com rato e sem reduced motion. */}
+            <SmoothScroll />
             {/* Sem banner de cookies: o site não usa cookies de rastreamento
                 (o Vercel Analytics é anónimo e sem cookies). Ver /privacidade. */}
           </LanguageProvider>

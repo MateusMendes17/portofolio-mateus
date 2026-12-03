@@ -37,7 +37,7 @@ export function BackToTop() {
       aria-hidden={!isVisible}
       tabIndex={isVisible ? 0 : -1}
       className={cn(
-        "fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 z-40 flex h-11 w-11 items-center justify-center",
+        "fixed bottom-[calc(5.25rem+env(safe-area-inset-bottom))] md:bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 z-40 flex h-11 w-11 items-center justify-center",
         "rounded-full border-[1.5px] border-ink bg-bg/90 text-ink backdrop-blur-sm",
         "transition-[opacity,transform,background-color,color] duration-300 ease-[var(--ease-out)]",
         "hover:bg-highlight hover:text-accent-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus)]",

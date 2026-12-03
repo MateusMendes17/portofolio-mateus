@@ -45,7 +45,7 @@ export function CtaPanel({
         <p className="home-contact-muted m-0 mt-6 max-w-[56ch] font-body text-body">{description}</p>
 
         <div className="mt-10 flex flex-wrap gap-3.5">
-          <Link href={primaryHref} data-magnetic className={`home-contact-primary ${pill}`}>
+          <Link href={primaryHref} className={`home-contact-primary ${pill}`}>
             {primaryLabel} <span aria-hidden="true">→</span>
           </Link>
 

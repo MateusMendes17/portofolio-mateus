@@ -4,6 +4,34 @@ tags: [changelog]
 
 # Changelog
 
+## 2026-12-02 — Redesign com animações de scroll (ramo `redesign-scroll`, não publicado)
+
+**Porquê:** o site tinha muita informação que o cliente não lê (home com 10 secções, ~11 ecrãs, 872 palavras e 24 links) e o primeiro ecrã mostrava o nome em vez da oferta. Objetivo: impressionar e converter, com uma ação principal ("Pedir orçamento"). Plano e mock aprovados pelo Mateus em `design/redesign/` (`plano.md`, secção 8).
+
+**O que mudou:**
+- **Home nova** (`HomeView.tsx`): oferta no topo, faixas que andam com o scroll, frase cujas palavras acendem, 3 serviços, momento forte com pin (a Cota Zero a desfilar com os números medidos, `SitePin.tsx`), 3 projetos, 6 garantias, resumo de Como trabalho, Avaliador com fundo que escurece, perguntas e contacto final.
+- **Projetos** (`ProjetosView.tsx`): os 8 projetos, cada um com setor, resumo e 3 números medidos (Avaliador, desempenho móvel, SEO) a contar, e filtros por tipo.
+- **Página nova `/como-trabalho`** (`ComoTrabalhoView.tsx`): agência vs. comigo, linha temporal de 4 passos que enche com o scroll, garantias e perguntas. Está no sitemap.
+- **Avaliador**: a ferramenta não mudou; por baixo entram 3 passos, o pin com a nota deste site num anel, as 7 áreas com o peso de cada uma, perguntas e contacto (`AvaliadorExplainer.tsx`).
+- **Navegação**: Serviços · Projetos · Como trabalho · Avaliador + "Pedir orçamento" (as Perguntas saíram da navbar). O rodapé e a paleta de comandos têm todas as páginas.
+- **Telemóvel**: a bolha do WhatsApp passou a barra fixa com "Pedir orçamento" e "WhatsApp" escritos (`WhatsAppFloat.tsx`); o botão "voltar ao topo" subiu para não a tapar.
+- **Movimento** (`src/components/motion/`): reveals de 0,8 s com `cubic-bezier(0.25, 0.1, 0.25, 1)`, títulos por linha, barra de progresso de leitura, parallax, Lenis só em desktop com rato. Só `transform` e `opacity`; com `prefers-reduced-motion` não há deslocamentos nem pin. O topo de cada página anima em CSS para não atrasar o LCP.
+- **Corrigido de passagem**: a linha de scan do formulário do Avaliador animava `top` e contava como layout shift (CLS 0,046); passou a `transform` (CLS 0).
+
+**Verificado (2026-12-02):** typecheck, lint, 74 testes e build; todas as rotas (incluindo as páginas que não mudaram) e a 404; sem erros de consola; filtros, PT/EN, tema claro/escuro, 375 px e navegação entre páginas; o Avaliador real deu 98/100 ao site em produção.
+
+**Medições (Lighthouse mobile local, 2026-12-02):** instáveis neste computador nesse dia (a mesma página variou entre 50 e 100 por causa da carga da máquina). Melhores corridas: home 100, Como trabalho 99, Avaliador 85, Projetos 70; antes: home 87, Projetos 85, Avaliador 85. JavaScript +20 KB (Lenis e componentes novos); peso total igual. Medir de novo no PageSpeed com um deploy de pré-visualização antes de publicar.
+
+**Revisão independente (revisor-codigo, 2026-12-02) e correções:** com reduced motion a hidratação deixava conteúdo apagado (frase a 0,16, imagem a 0,3, título final deslocado) → novo `useReducedMotionSafe`; a barra de progresso devolvia `null` no cliente → escondida por CSS; o Lenis roubava a roda a listas com scroll e ignorava o bloqueio da paleta/menu → `allowNestedScroll` e pára enquanto o body tem `overflow: hidden`; os pins trocavam de layout depois de carregar → as duas versões vão no HTML e o CSS escolhe (`.pin-only`/`.pin-fallback`); conteúdo visível sem JavaScript; contador sem mexer no texto do React; rampa curta no fundo escuro; âncoras com o mesmo desvio do CSS; "Escreva/Receba" no Avaliador. Typecheck, lint, 74 testes e build voltaram a passar.
+
+**2.ª ronda (feedback do Mateus, 2026-12-02):** navbar como no mock (nome, 4 links, "Pedir orçamento"; idioma e tema passaram para o rodapé e o menu móvel; pesquisa rápida só por Ctrl+K); topo da home refeito depois de pesquisa sobre heros que convertem (título menor em duas colunas, uma ação principal e a segunda como link, a cara do Mateus junto ao botão, composição com sites reais e o desempenho medido da Mendes Valadares, grelha e brilho de fundo); títulos de todas as páginas numa escala mais moderada; faixas removidas (home e Projetos); sem animação ao mudar de página (cortina e page-enter) e sem cursor personalizado; cartões de serviços refeitos com imagem de um projeto, para quem é e lista com visto (`HomeHero.tsx`).
+
+**3.ª ronda (2026-12-02):** idioma e tema voltaram à navbar, no estilo dela (saíram do rodapé); "Fala diretamente comigo" leva ao contacto e há um link para os projetos; frase que acende com o scroll em todas as páginas principais (`Statement`); topo novo em Projetos (números reais: 8 sites, média 93 no Avaliador e 93 de desempenho, colagem de capturas), Serviços e Avaliador (cartão com a nota medida deste site); o cabeçalho partilhado das páginas interiores (`PageIntro`) passou ao tema novo, o que também muda Sobre e Contacto.
+
+**Otimização (2026-12-03):** a página de Projetos travava no scroll. Medido em Chrome headless com o processador 4x mais lento: Projetos 30,4 ms/frame (276 frames lentos), Início 43,2 ms, Serviços 25,0 ms. Causa: o parallax das imagens e os cartões a flutuar eram movidos por JavaScript a cada frame, por cima de uma camada de fundo com máscara e `blur` de 120 px, que tinha de ser repintada. Correção: parallax e `Drift` passaram a CSS scroll-driven animations (`.rd-parallax`, `.rd-drift`, correm no compositor; Firefox fica parado); brilho com gradiente radial em vez de `blur`; fundo isolado (`contain` + `translateZ`) com desvanecer por gradiente em vez de `mask-image`. Logo a seguir: 6,0 / 5,9 / 5,6 ms e 0–2 frames lentos (medições seguintes variaram com a carga do computador). Limpeza: removidos 8 componentes sem uso (ProjectCatalog, ProjectPreview, Card, CursorFX, FloatingElements, RouteCurtain, TextAnimations, TiltCard3D), ~7 KB de CSS morto (faixas, cursor, cortina, lista antiga), `ScaleIn`/`Band`/`useWide` e textos sem uso. Mantidos de propósito: `Testimonials.tsx` (ver [[Pendentes]]) e `projects.archive.ts` (arquivo histórico).
+
+**Pendente:** aprovação do Mateus para commit, preview e publicação. Ver [[Pendentes]].
+
 ## 2026-11-14 — Emails a visitantes falhavam (Resend sem domínio) + plano B
 
 **Incidente:** em 13/11 (22:08 e 22:10) uma potencial cliente pediu o relatório do Avaliador por email e recebeu erro duas vezes. Logs da Vercel: `[audit-report] Resend respondeu 403`.

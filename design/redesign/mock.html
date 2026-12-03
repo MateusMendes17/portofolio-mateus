@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mock · Início · Mateus Mendes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="mock.css" />
+</head>
+<body>
+<div class="darkness" aria-hidden="true"></div>
+<div class="mock-note">MOCK · não publicado</div>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="mock.html">Mateus Mendes</a>
+    <nav aria-label="Principal"><a href="#servicos">Serviços</a><a href="projetos.html">Projetos</a><a href="como-trabalho.html">Como trabalho</a><a href="avaliador.html">Avaliador</a></nav>
+    <a class="btn btn-primary" href="#contacto">Pedir orçamento</a>
+  </div>
+  <div class="readbar" aria-hidden="true"></div>
+</header>
+
+<main>
+  <!-- 1 · HERO: entra ao carregar; a janela cresce com o scroll -->
+  <section class="hero wrap" data-load>
+    <span class="eyebrow rv"><span class="dot"></span>Disponível para novos projetos · Lisboa</span>
+    <h1 class="h1 lines">
+      <span class="ln"><span style="--l:0">Sites que trazem</span></span>
+      <span class="ln"><span style="--l:1"><em>clientes.</em></span></span>
+      <span class="ln"><span style="--l:2">Não só visitas.</span></span>
+    </h1>
+    <p class="lead rv" style="--d:300ms">Websites, lojas online e apps para pequenos negócios em Portugal: rápidos, fáceis de encontrar no Google e feitos para o cliente ligar.</p>
+    <div class="ctas rv" style="--d:380ms">
+      <a class="btn btn-primary" href="#contacto">Pedir orçamento <span aria-hidden="true">→</span></a>
+      <a class="btn btn-line" href="avaliador.html">Avaliar o meu site grátis</a>
+    </div>
+    <div class="trust rv" style="--d:460ms"><span>Resposta em 24 h</span><span>Faturação legal com NIF</span><span>O site, o domínio e os dados são seus</span></div>
+    <div class="hero-shot" data-scale-in>
+      <div class="browser">
+        <div class="bar"><i></i><i></i><i></i><b>torra-lusa.vercel.app</b></div>
+        <div class="view"><img src="../../public/projetos/torra-lusa/cover.webp" width="960" height="600" alt="Página inicial da Torra Lusa, loja online de café (projeto-conceito)" /></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · FAIXAS: andam em sentidos opostos com o scroll -->
+  <div aria-hidden="true">
+    <div class="band"><div class="band-track" data-band><span>Websites</span><span>Lojas online</span><span>Landing pages</span><span>Apps web</span><span>MB WAY</span><span>Multibanco</span><span>SEO</span><span>Websites</span><span>Lojas online</span><span>Landing pages</span></div></div>
+    <div class="band dark"><div class="band-track" data-band="rev"><span>Rápido no telemóvel</span><span>Encontrado no Google</span><span>Feito para converter</span><span>Seu para sempre</span><span>Rápido no telemóvel</span><span>Encontrado no Google</span></div></div>
+  </div>
+
+  <!-- 3 · FRASE: as palavras acendem com o scroll -->
+  <section class="block wrap">
+    <span class="eyebrow rv">Porque é que isto importa</span>
+    <p class="statement" style="margin-top:1.4rem" data-words>Um site não serve para ser bonito. Serve para o telefone tocar. Faço sites que abrem depressa, aparecem quando o procuram e levam o visitante a pedir orçamento, marcar ou comprar.</p>
+  </section>
+
+  <!-- 4 · SERVIÇOS: três cartões a velocidades diferentes -->
+  <section class="block wrap" id="servicos" style="padding-top:0">
+    <div class="head-row">
+      <h2 class="h2 lines"><span class="ln"><span style="--l:0">O que posso</span></span><span class="ln"><span style="--l:1"><em>fazer por si.</em></span></span></h2>
+      <p class="sub rv">Desenhado e programado de raiz para o seu negócio. Sem templates pesados.</p>
+    </div>
+    <div class="services">
+      <div data-speed="0"><a class="svc svc-a rv" style="--i:0" href="#">
+        <span class="n" aria-hidden="true">01</span>
+        <h3>Websites e landing pages</h3>
+        <ul><li>Design feito à medida da sua marca</li><li>SEO técnico desde o primeiro dia</li><li>WhatsApp, mapa e formulário ligados</li><li>Edita textos e fotos sozinho</li></ul>
+        <span class="more">Saber mais <span aria-hidden="true">→</span></span>
+      </a></div>
+      <div data-speed="-0.06"><a class="svc svc-b rv" style="--i:1" href="#">
+        <span class="n" aria-hidden="true">02</span>
+        <h3>Lojas online</h3>
+        <ul><li>MB WAY, Multibanco e cartão</li><li>Checkout numa só página</li><li>Gestão de produtos, stock e encomendas</li><li>Emails automáticos de encomenda</li></ul>
+        <span class="more">Saber mais <span aria-hidden="true">→</span></span>
+      </a></div>
+      <div data-speed="-0.12"><a class="svc svc-c rv" style="--i:2" href="#">
+        <span class="n" aria-hidden="true">03</span>
+        <h3>Apps web e portais</h3>
+        <ul><li>Marcações, áreas de cliente e painéis</li><li>Automatiza tarefas repetidas</li><li>Base de dados e acessos seguros</li><li>Cresce com o seu negócio</li></ul>
+        <span class="more">Saber mais <span aria-hidden="true">→</span></span>
+      </a></div>
+    </div>
+  </section>
+
+  <!-- 5 · MOMENTO FORTE: pin + scrub (só ≥ 768 px) -->
+  <section class="pin" data-pin="site" aria-labelledby="medido-t">
+    <div class="pin-stage wrap">
+      <div class="pin-copy">
+        <span class="eyebrow">Um site meu, medido</span>
+        <h2 id="medido-t" class="kicker lines" style="margin-top:1rem">
+          <span class="ln"><span style="--l:0">Não confie na</span></span>
+          <span class="ln"><span style="--l:1">minha palavra.</span></span>
+          <span class="ln"><span style="--l:2">Veja os números.</span></span>
+        </h2>
+        <div class="claims" aria-hidden="true">
+          <div class="claim"><div class="num">2,0<small>s</small></div><p>Até aparecer o conteúdo principal num telemóvel. O Google recomenda menos de 2,5 s.</p></div>
+          <div class="claim"><div class="num">100<small>/100</small></div><p>SEO técnico no Lighthouse: o Google percebe a página à primeira.</p></div>
+          <div class="claim"><div class="num">98<small>/100</small></div><p>Desempenho no telemóvel, onde está a maioria dos seus clientes.</p></div>
+        </div>
+        <div class="progress" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i></div>
+        <div class="stack-claims">
+          <div><div class="num">2,0 s</div><p>Até aparecer o conteúdo principal num telemóvel (o Google recomenda menos de 2,5 s).</p></div>
+          <div><div class="num">100/100</div><p>SEO técnico no Lighthouse.</p></div>
+          <div><div class="num">98/100</div><p>Desempenho no telemóvel.</p></div>
+        </div>
+        <p class="source">Cota Zero (projeto-conceito). Google PageSpeed, mobile, medido a 2026-11-08. Volto a medir antes de publicar.</p>
+      </div>
+      <div class="pin-shot">
+        <div class="browser">
+          <div class="bar"><i></i><i></i><i></i><b>cota-zero.vercel.app</b></div>
+          <div class="view"><img src="../../public/projetos/cota-zero/long.webp" width="960" height="4213" alt="Página completa da Cota Zero" loading="lazy" /></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · PROJETOS: cartões com stagger e imagem em parallax -->
+  <section class="block wrap" id="projetos">
+    <div class="head-row">
+      <h2 class="h2 lines"><span class="ln"><span style="--l:0">Projetos</span></span><span class="ln"><span style="--l:1">com código real.</span></span></h2>
+      <a class="link rv" href="projetos.html">Ver os 8 projetos →</a>
+    </div>
+    <div class="cards">
+      <a class="card rv" style="--i:0" href="projetos.html"><div class="img"><img data-py src="../../public/projetos/torra-lusa/cover.webp" width="960" height="600" alt="" loading="lazy" /></div><div class="meta"><h3>Torra Lusa</h3><span>Loja online · Porto</span></div></a>
+      <a class="card rv" style="--i:1" href="projetos.html"><div class="img"><img data-py src="../../public/projetos/mendes-valadares/cover.webp" width="960" height="600" alt="" loading="lazy" /></div><div class="meta"><h3>Mendes Valadares</h3><span>Advocacia · Lisboa</span></div></a>
+      <a class="card rv" style="--i:2" href="projetos.html"><div class="img"><img data-py src="../../public/projetos/lumina/cover.webp" width="960" height="600" alt="" loading="lazy" /></div><div class="meta"><h3>Lumina</h3><span>Restaurante · Lisboa</span></div></a>
+    </div>
+    <p class="disclaimer">Projetos-conceito: marcas fictícias, sites e código reais, abertos no GitHub.</p>
+  </section>
+
+  <!-- 7 · GARANTIAS: o que vem sempre incluído -->
+  <section class="block wrap" style="padding-top:0">
+    <h2 class="h2 lines"><span class="ln"><span style="--l:0">Incluído em</span></span><span class="ln"><span style="--l:1"><em>todos os projetos.</em></span></span></h2>
+    <div class="grid3">
+      <div class="rv" style="--i:0"><span class="tag">01</span><h3>O site é seu</h3><p>Código, domínio e acessos ficam em seu nome. Sem fidelização nem ficheiros retidos.</p></div>
+      <div class="rv" style="--i:1"><span class="tag">02</span><h3>Rápido no telemóvel</h3><p>Cada página é medida antes da entrega, e mostro-lhe os números com a data.</p></div>
+      <div class="rv" style="--i:2"><span class="tag">03</span><h3>Pronto para o Google</h3><p>Estrutura, dados para pesquisa, partilhas nas redes e sitemap desde o primeiro dia.</p></div>
+      <div class="rv" style="--i:0"><span class="tag">04</span><h3>Muda sozinho</h3><p>Um painel simples para alterar textos, fotos e produtos sem tocar em código.</p></div>
+      <div class="rv" style="--i:1"><span class="tag">05</span><h3>RGPD tratado</h3><p>HTTPS, consentimento nos formulários e política de privacidade de acordo com a lei.</p></div>
+      <div class="rv" style="--i:2"><span class="tag">06</span><h3>Fatura com NIF</h3><p>Tudo faturado, e as dúvidas são tiradas com quem fez o site.</p></div>
+    </div>
+  </section>
+
+  <!-- 8 · COMO TRABALHO (resumo) -->
+  <section class="block wrap" style="padding-top:0">
+    <div class="how">
+      <div class="portrait rv rv-s"><img data-py src="../../public/sobre/mateus-retrato.webp" alt="Mateus Mendes" loading="lazy" /></div>
+      <div>
+        <span class="eyebrow rv">Sem agência. Sem intermediários.</span>
+        <h2 class="h2 lines" style="margin-top:1rem"><span class="ln"><span style="--l:0">Fala comigo</span></span><span class="ln"><span style="--l:1">do início ao fim.</span></span></h2>
+        <ol class="steps">
+          <li class="rv" style="--i:0"><span class="tag">01</span><div><h3>Conversa de 15 minutos</h3><p>Grátis. Percebo o negócio e o que o site tem de fazer.</p></div></li>
+          <li class="rv" style="--i:1"><span class="tag">02</span><div><h3>Proposta e estrutura</h3><p>Preço fechado, prazo e o esboço do site para aprovar.</p></div></li>
+          <li class="rv" style="--i:2"><span class="tag">03</span><div><h3>Construção com testes</h3><p>Vê o site num link de teste enquanto avança.</p></div></li>
+          <li class="rv" style="--i:3"><span class="tag">04</span><div><h3>Lançamento e formação</h3><p>No ar com domínio e HTTPS, e aprende a geri-lo.</p></div></li>
+        </ol>
+        <div class="ctas rv"><a class="btn btn-primary" href="#contacto">Pedir orçamento <span aria-hidden="true">→</span></a><a class="btn btn-line" href="como-trabalho.html">Ver o processo completo</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 · AVALIADOR: o fundo escurece -->
+  <section class="block wrap" data-dark>
+    <span class="eyebrow rv">Ferramenta gratuita</span>
+    <h2 class="h2 lines" style="margin-top:1rem"><span class="ln"><span style="--l:0">O seu site está</span></span><span class="ln"><span style="--l:1">a perder clientes?</span></span></h2>
+    <p class="sub rv">O Avaliador dá uma nota de 0 a 100 ao seu site em 7 áreas e diz-lhe o que corrigir primeiro.</p>
+    <form class="audit-form rv" action="avaliador.html">
+      <label class="sr" for="url">Endereço do site</label>
+      <input id="url" name="url" type="text" inputmode="url" placeholder="www.o-seu-site.pt" autocomplete="url" />
+      <button class="btn btn-hl" type="submit">Avaliar agora</button>
+    </form>
+    <p class="note rv">Só a página inicial · não guardo relatórios · relatório em PDF · <a class="link" href="avaliador.html">Como funciona →</a></p>
+  </section>
+
+  <!-- 10 · PERGUNTAS -->
+  <section class="block wrap" id="perguntas">
+    <div class="faq-wrap">
+      <h2 class="h2 lines"><span class="ln"><span style="--l:0">Perguntas</span></span></h2>
+      <div class="faq">
+        <details class="rv" style="--i:0"><summary>Quanto custa um site?</summary><p>Depende do que o site tem de fazer. Depois de uma conversa de 15 minutos envio uma proposta com preço fechado, sem surpresas.</p></details>
+        <details class="rv" style="--i:1"><summary>Quanto tempo demora?</summary><p>A proposta diz a data de entrega. Um site institucional costuma levar poucas semanas.</p></details>
+        <details class="rv" style="--i:2"><summary>Preciso de ter textos, fotos e logótipo?</summary><p>Não é obrigatório. Se não tiver, ajudo com a estrutura dos textos e a escolher fotografias.</p></details>
+        <details class="rv" style="--i:3"><summary>Consigo alterar o site sozinho?</summary><p>Sim. Os sites e as lojas têm uma área simples para mudar textos, imagens e produtos.</p></details>
+        <details class="rv" style="--i:4"><summary>O site fica meu?</summary><p>Sim. Domínio, código e dados ficam em seu nome desde o primeiro dia.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 11 · CONTACTO: as linhas entram dos lados -->
+<section class="contact on-dark" id="contacto">
+  <div class="wrap">
+    <span class="eyebrow rv"><span class="dot"></span>Respondo em menos de 24 horas</span>
+    <h2 class="big" style="margin-top:1.4rem"><span data-slide="left">Vamos pôr o seu</span><span data-slide="right"><em>negócio online?</em></span></h2>
+    <div class="ctas">
+      <a class="btn btn-hl rv" style="--i:0" href="#">Pedir orçamento <span aria-hidden="true">→</span></a>
+      <a class="btn btn-line rv" style="--i:1" href="#">WhatsApp</a>
+      <a class="btn btn-line rv" style="--i:2" href="#">Marcar chamada</a>
+    </div>
+    <div class="contact-meta rv"><span>mateusmm.dev@gmail.com</span><span>Lisboa · trabalho com todo o país</span></div>
+  </div>
+</section>
+<footer><div class="wrap"><span>© 2026 Mateus Mendes · Programador web freelance</span><nav aria-label="Rodapé"><a href="projetos.html">Projetos</a><a href="como-trabalho.html">Como trabalho</a><a href="avaliador.html">Avaliador</a><a href="#">Privacidade</a></nav></div></footer>
+
+<div class="mbar"><a class="btn btn-primary" href="#contacto">Pedir orçamento</a><a class="btn btn-line" href="#">WhatsApp</a></div>
+<script src="mock.js"></script>
+</body>
+</html>

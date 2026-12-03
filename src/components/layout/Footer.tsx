@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { SITE_CONFIG, SOCIAL_LINKS, NAV_ITEMS, NAV_LABEL_KEYS } from "@/lib/constants";
+import { SITE_CONFIG, SOCIAL_LINKS, FOOTER_NAV_ITEMS, NAV_LABEL_KEYS } from "@/lib/constants";
 import { WhatsAppIcon, LinkedInIcon, GitHubIcon } from "@/components/ui/Icons";
 import { useLanguage } from "@/context/LanguageContext";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
@@ -96,7 +96,7 @@ export function Footer() {
           <nav aria-label={t.footer.navTitle}>
             <p className="m-0 font-mono text-xs text-[var(--code-accent)]">{t.footer.navTitle}</p>
             <ul className="m-0 mt-5 list-none space-y-3 p-0 text-sm">
-              {NAV_ITEMS.map((item) => (
+              {FOOTER_NAV_ITEMS.map((item) => (
                 <li key={item.href}>
                   <Link href={item.href} className={link}>
                     {getNavLabel(item.href)}
