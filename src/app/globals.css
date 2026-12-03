@@ -560,33 +560,6 @@ textarea {
 }
 
 /* Faixa de palavras-chave em loop contínuo. */
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.marquee {
-  overflow: hidden;
-  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
-}
-
-.marquee__track {
-  display: flex;
-  width: max-content;
-  animation: marquee 38s linear infinite;
-  will-change: transform;
-}
-
-.marquee:hover .marquee__track {
-  animation-play-state: paused;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .marquee__track {
-    animation: none !important;
-  }
-}
 
 .hairline {
   border-color: var(--line);
@@ -606,150 +579,7 @@ textarea {
    pedida depois da primeira ativação.
    ============================================================ */
 
-.project-preview {
-  position: relative;
-  aspect-ratio: var(--preview-aspect-desktop);
-  overflow: hidden;
-  border: var(--border-width) solid var(--preview-border);
-  border-radius: var(--preview-radius);
-  background: var(--surface-2);
-  isolation: isolate;
-  transition:
-    border-color var(--transition-base),
-    box-shadow var(--transition-base);
-}
-
-.project-preview[data-active="true"] {
-  border-color: var(--preview-border-active);
-  box-shadow: var(--shadow-md);
-}
-
-.project-preview__media {
-  position: absolute;
-  inset: 0;
-}
-
-.project-preview__cover,
-.project-preview__long {
-  object-fit: cover;
-  object-position: 50% 0%;
-}
-
-.project-preview__cover {
-  transition: opacity var(--preview-crossfade) var(--ease-out);
-}
-
-.project-preview__long {
-  opacity: 0;
-  transition: opacity var(--preview-crossfade) var(--ease-out);
-  will-change: object-position;
-}
-
-.project-preview[data-active="true"][data-loaded="true"] .project-preview__cover {
-  opacity: 0;
-}
-
-.project-preview[data-active="true"][data-loaded="true"] .project-preview__long {
-  opacity: 1;
-  animation: project-preview-scroll var(--preview-duration) linear infinite;
-}
-
-@keyframes project-preview-scroll {
-  from {
-    object-position: 50% 0%;
-  }
-  to {
-    object-position: 50% 100%;
-  }
-}
-
 /* Barra de browser: overlay absoluto, por isso não altera a altura do cartão. */
-.project-preview__bar {
-  position: absolute;
-  inset: 0 0 auto;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  height: var(--preview-bar-h);
-  padding-inline: 10px;
-  border-bottom: 1px solid var(--preview-border);
-  background: var(--preview-bar-bg);
-  opacity: 0;
-  transform: translateY(-100%);
-  pointer-events: none;
-  transition:
-    opacity var(--transition-fast),
-    transform var(--transition-fast);
-}
-
-.project-preview[data-active="true"] .project-preview__bar {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.project-preview__dots {
-  display: inline-flex;
-  flex-shrink: 0;
-  gap: 4px;
-}
-
-.project-preview__dot {
-  width: var(--preview-dot);
-  height: var(--preview-dot);
-  border-radius: 9999px;
-  background: var(--preview-dot-bg);
-}
-
-.project-preview__url {
-  min-width: 0;
-  overflow: hidden;
-  color: var(--muted);
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  line-height: 1;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.project-preview__state {
-  margin-left: auto;
-  flex-shrink: 0;
-  color: var(--muted);
-  font-family: var(--font-body), system-ui, sans-serif;
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  line-height: 1;
-  text-transform: uppercase;
-}
-
-@media (max-width: 767px) {
-  .project-preview {
-    aspect-ratio: var(--preview-aspect-mobile);
-    border-radius: var(--preview-radius-mobile);
-  }
-
-  .project-preview__bar {
-    height: var(--preview-bar-h-mobile);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .project-preview__long {
-    display: none !important;
-    animation: none !important;
-  }
-
-  .project-preview__cover {
-    opacity: 1 !important;
-  }
-
-  .project-preview__bar {
-    transition: none;
-  }
-}
 
 /* ============================================================
    LEGACY — animações decorativas usadas até à Fase 4.
@@ -1228,4 +1058,141 @@ textarea {
 
 .dark .logo-dark {
   display: block;
+}
+
+/* ---------- Scroll suave (Lenis, só desktop com rato) ----------
+   Regras do lenis.css, sem a que desliga iframes (o Cal.com usa um). */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+/* ---------- Entradas do topo das páginas (redesign) ----------
+   Em CSS para começarem no primeiro paint, sem esperar pelo JavaScript
+   (o título do topo é o maior elemento visível e conta para o LCP). */
+@keyframes rd-rise {
+  from { opacity: 0; transform: translateY(32px); }
+}
+@keyframes rd-line {
+  from { transform: translateY(105%); }
+}
+@keyframes rd-fade {
+  from { opacity: 0; }
+}
+.rd-rise {
+  animation: rd-rise 0.8s cubic-bezier(0.25, 0.1, 0.25, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+.rd-line {
+  display: block;
+  animation: rd-line 0.8s cubic-bezier(0.25, 0.1, 0.25, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .rd-rise,
+  .rd-line {
+    animation: rd-fade 0.4s linear both;
+  }
+}
+
+/* ---------- Momentos com pin (redesign) ----------
+   As duas versões (com pin e estática) vão no HTML e o CSS escolhe qual se
+   vê: sem saltos de altura depois de carregar nem troca de árvore no React. */
+.pin-only {
+  display: none;
+}
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .pin-only {
+    display: block;
+  }
+  .pin-fallback {
+    display: none;
+  }
+}
+
+/* ---------- Topo da home (redesign, 2.ª versão) ---------- */
+.rd-hero-grid {
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  opacity: 0.55;
+  mask-image: radial-gradient(ellipse 80% 70% at 70% 40%, #000 10%, transparent 75%);
+}
+/* Cartões que flutuam devagar (só transform). */
+@keyframes rd-float {
+  from { transform: translateY(0); }
+  to { transform: translateY(-8px); }
+}
+.rd-float {
+  animation: rd-float 3s ease-in-out infinite alternate;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rd-float { animation: none; }
+}
+
+/* Camada de fundo dos topos: grelha + brilho, a desvanecer para o fundo
+   da página em baixo. Desempenho: sem mask-image nem filter: blur (obrigavam
+   a repintar a zona toda a cada frame de scroll); a camada fica isolada e
+   promovida (contain + translateZ) e o desvanecer é um gradiente por cima. */
+.rd-hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -10;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+  transform: translateZ(0);
+}
+.rd-hero-bg::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 45%;
+  background: linear-gradient(to bottom, transparent, var(--bg));
+}
+/* Brilho chartreuse sem filtro: gradiente radial (mesmo aspeto, custo quase nulo). */
+.rd-glow {
+  border-radius: 9999px;
+  background: radial-gradient(circle closest-side, var(--accent), transparent);
+}
+
+/* ---------- Efeitos ligados ao scroll em CSS (scroll-driven animations) ----------
+   Correm no compositor, sem JavaScript a cada frame. Sem suporte: ficam parados. */
+@keyframes rd-parallax {
+  from { transform: translateY(-7%); }
+  to { transform: translateY(7%); }
+}
+@keyframes rd-drift {
+  from { transform: translateY(var(--drift, 0px)); }
+  to { transform: translateY(calc(var(--drift, 0px) * -1)); }
+}
+.rd-parallax-frame,
+.rd-drift-frame {
+  view-timeline-name: --rd-view;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .rd-parallax {
+      animation: rd-parallax linear both;
+      animation-timeline: --rd-view;
+      will-change: transform;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
+    .rd-drift {
+      animation: rd-drift linear both;
+      animation-timeline: --rd-view;
+      will-change: transform;
+    }
+  }
 }

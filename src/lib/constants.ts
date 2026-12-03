@@ -32,12 +32,22 @@ export const SOCIAL_LINKS = {
   whatsapp: `https://wa.me/351917810763`,
 } as const;
 
+/** Navegação principal (cabeçalho e menu móvel): só caminhos que vendem. */
 export const NAV_ITEMS: NavItem[] = [
-  { label: "Início", href: "/" },
-  { label: "Sobre", href: "/sobre" },
   { label: "Serviços", href: "/servicos" },
   { label: "Projetos", href: "/projetos" },
+  { label: "Como trabalho", href: "/como-trabalho" },
   { label: "Avaliador", href: "/avaliador" },
+];
+
+/** Rodapé e paleta de comandos: todas as páginas principais. */
+export const FOOTER_NAV_ITEMS: NavItem[] = [
+  { label: "Início", href: "/" },
+  { label: "Serviços", href: "/servicos" },
+  { label: "Projetos", href: "/projetos" },
+  { label: "Como trabalho", href: "/como-trabalho" },
+  { label: "Avaliador", href: "/avaliador" },
+  { label: "Sobre", href: "/sobre" },
   { label: "Contacto", href: "/contacto" },
 ];
 
@@ -45,11 +55,12 @@ export const NAV_ITEMS: NavItem[] = [
  * Mapeamento de rotas para chaves de tradução em t.nav.*
  * Usado por Header e Footer para evitar duplicação.
  */
-export const NAV_LABEL_KEYS: Record<string, "home" | "about" | "services" | "projects" | "audit" | "contact"> = {
+export const NAV_LABEL_KEYS: Record<string, "home" | "about" | "services" | "projects" | "howIWork" | "audit" | "contact"> = {
   "/": "home",
   "/sobre": "about",
   "/servicos": "services",
   "/projetos": "projects",
+  "/como-trabalho": "howIWork",
   "/avaliador": "audit",
   "/contacto": "contact",
 };

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { SITE_URL } from "@/lib/constants";
 import { AvaliadorView } from "@/components/views/AvaliadorView";
+import { AvaliadorExplainer } from "@/components/audit/AvaliadorExplainer";
 
 export const metadata: Metadata = pageMetadata({
   title: "Avaliador de Sites — Diagnóstico Rápido e Gratuito",
@@ -55,6 +56,8 @@ export default async function AvaliadorPage({ searchParams }: { searchParams: Se
         // ?analisar=1 (links partilhados): corre a análise logo ao abrir.
         initialAuto={first(params.analisar) === "1"}
       />
+      {/* Como funciona, o que mede e contacto (não aparece no PDF). */}
+      <AvaliadorExplainer />
     </>
   );
 }

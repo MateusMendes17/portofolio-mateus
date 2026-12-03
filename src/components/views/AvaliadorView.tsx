@@ -7,9 +7,10 @@ import { ReportActions } from "@/components/audit/ReportActions";
 import { LossCalculator } from "@/components/audit/LossCalculator";
 import { CompareResults } from "@/components/audit/CompareResults";
 import { streamAudit } from "@/components/audit/streamAudit";
-import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { SITE_CONFIG, SITE_URL } from "@/lib/constants";
 import type { AuditResult } from "@/lib/audit/types";
+import { Lines } from "@/components/motion/Scroll";
+import { ScoreCard } from "@/components/redesign/Collage";
 import type { Strings } from "@/content/strings/pt";
 
 type ProgressItem = { step: string; message: string; done: boolean };
@@ -346,24 +347,29 @@ export function AvaliadorView({
         }
       `}</style>
 
-      {/* ── Hero ── */}
-      <section className="relative isolate overflow-hidden px-[var(--gutter)]" data-hide-print>
-        <div aria-hidden="true" className="theme-intro-bg pointer-events-none absolute inset-0 -z-10" />
-        <ScrollReveal direction="up" distance={30}>
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ink py-4 font-mono text-sm">
-            <span className="inline-flex items-center gap-3 text-ink">
+      {/* ── Topo (tema do redesign): texto e cartão com os números deste site ── */}
+      <section className="relative isolate overflow-hidden" data-hide-print>
+        <div aria-hidden="true" className="rd-hero-bg">
+          <div className="rd-hero-grid absolute inset-0" />
+          <div className="pointer-events-none absolute top-[5%] right-[-12%] size-[min(70vw,680px)] rd-glow opacity-20" />
+        </div>
+        <div className="mx-auto grid max-w-[1320px] items-center gap-x-12 gap-y-12 px-[var(--gutter)] pt-[clamp(2.5rem,1.5rem+4vw,5.5rem)] pb-[clamp(1.5rem,1rem+2vw,3rem)] lg:grid-cols-[1fr_0.9fr]">
+          <div>
+            <p className="rd-rise m-0 inline-flex items-center gap-2.5 rounded-full border border-line bg-surface/80 px-3.5 py-1.5 text-sm text-muted">
               <span className="home-dot" aria-hidden="true" />
               {a.hero.badge}
-            </span>
-            <span className="text-muted">Next.js 16 • PageSpeed</span>
+            </p>
+            <Lines onLoad as="h1" className="m-0 mt-6 max-w-[16ch] font-heading text-[clamp(2.375rem,1.5rem+3.2vw,4.25rem)] leading-[1.02] font-semibold tracking-[-0.04em] text-ink" lines={[a.hero.title]} />
+            <p className="rd-rise m-0 mt-6 max-w-[50ch] text-[clamp(1.0625rem,1rem+0.35vw,1.25rem)] leading-relaxed text-muted" style={{ "--d": "300ms" } as React.CSSProperties}>{a.hero.subtitle}</p>
+            <p className="rd-rise m-0 mt-5 flex items-center gap-2 font-mono text-xs text-muted" style={{ "--d": "380ms" } as React.CSSProperties}>
+              <span className="h-1.5 w-1.5 rounded-full bg-highlight ring-1 ring-ink/20" aria-hidden="true" />
+              {a.hero.privacyNote}
+            </p>
           </div>
-          <h1 className="m-0 mt-10 max-w-[16ch] font-heading text-[clamp(3rem,7.5vw,7.5rem)] leading-[0.9] font-semibold tracking-[-0.05em] text-ink">{a.hero.title}</h1>
-          <p className="mt-8 max-w-[60ch] font-heading text-[clamp(1.25rem,1.8vw,1.75rem)] leading-[1.3] tracking-[-0.02em] text-ink-2">{a.hero.subtitle}</p>
-          <div className="mt-5 flex items-center gap-2 font-mono text-xs text-muted">
-            <span className="h-1.5 w-1.5 rounded-full bg-highlight ring-1 ring-ink/20" aria-hidden="true" />
-            <span>{a.hero.privacyNote}</span>
+          <div className="rd-rise" style={{ "--d": "250ms" } as React.CSSProperties}>
+            <ScoreCard />
           </div>
-        </ScrollReveal>
+        </div>
       </section>
 
       {/* ── Formulário de Análise ── */}

@@ -7,9 +7,10 @@ import { usePathname } from "next/navigation";
 import { CAL_EVENTS, SITE_CONFIG, SOCIAL_LINKS } from "@/lib/constants";
 import { WhatsAppIcon, LinkedInIcon, GitHubIcon } from "@/components/ui/Icons";
 import { useLanguage } from "@/context/LanguageContext";
+import { Statement } from "@/components/redesign/Sections";
+import { ChecklistOffer } from "@/components/contact/ChecklistOffer";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { PageIntro } from "@/components/ui/PageIntro";
-import { NewsletterSignup } from "@/components/ui/NewsletterSignup";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 
 export function ContactoView({ initialTab = "mensagem" }: { initialTab?: "mensagem" | "chamada" }) {
@@ -154,26 +155,6 @@ export function ContactoView({ initialTab = "mensagem" }: { initialTab?: "mensag
       />
 
       <div className="container-page">
-      {/* NEWSLETTER / LEAD MAGNET — Secção de Destaque (Full Width) */}
-      <ScrollReveal direction="up" distance={30} delay={0.1}>
-      <div className="mb-16 rounded-[28px] bg-highlight p-8 text-accent-ink sm:p-12">
-        <div className="mx-auto max-w-2xl text-center">
-          <span className="mb-4 inline-flex items-center gap-2 rounded-full border-[1.5px] border-accent-ink px-3 py-1 font-mono text-xs">
-            {t.contact.newsletterBadge || "Recurso Gratuito"}
-          </span>
-          <h2 className="m-0 mb-3 font-heading text-[clamp(2rem,3.6vw,3.25rem)] leading-none font-semibold tracking-[-0.04em] text-inherit">
-            {t.contact.newsletterTitle || "Quer Receber o Checklist de Conversão?"}
-          </h2>
-          <p className="mx-auto mb-6 max-w-lg text-sm leading-relaxed text-accent-ink/75 sm:text-base">
-            {t.contact.newsletterDesc || "12 pontos para auditar o seu site hoje. Baixe o PDF grátis e comece a converter mais visitantes em clientes."}
-          </p>
-          <div className="light">
-            <NewsletterSignup variant="inline" showName={true} />
-          </div>
-        </div>
-      </div>
-      </ScrollReveal>
-
       {/* Grelha Principal: Canais à Esquerda + Formulário à Direita */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start relative z-10">
         {/* Coluna Esquerda: Canais de Contacto */}
@@ -317,7 +298,11 @@ export function ContactoView({ initialTab = "mensagem" }: { initialTab?: "mensag
           </ScrollReveal>
         </div>
       </div>
+
+      {/* Checklist de conversão: por baixo do formulário */}
+      <ChecklistOffer />
       </div>
+      <Statement pt="Uma mensagem chega. Respondo em menos de 24 horas, digo-lhe com honestidade se faz sentido avançar e, se fizer, recebe uma proposta com preço fechado." en="A message arrives. I reply within 24 hours, tell you honestly whether it makes sense to go ahead and, if it does, you get a proposal with a fixed price." />
     </div>
   );
 }

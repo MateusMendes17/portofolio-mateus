@@ -3,6 +3,7 @@
 import Image from "next/image";
 import dynamic from "next/dynamic";
 import { useLanguage } from "@/context/LanguageContext";
+import { Statement } from "@/components/redesign/Sections";
 import { CtaPanel } from "@/components/ui/CtaPanel";
 import { PageIntro } from "@/components/ui/PageIntro";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -87,6 +88,8 @@ export function SobreView() {
           <ProjectQuiz />
         </section>
       </div>
+
+      <Statement pt="Faço sites para pequenos negócios porque é aí que um bom site faz mais diferença: cada contacto conta, e o dono sabe o nome de cada cliente." en="I build websites for small businesses because that is where a good site makes the biggest difference: every contact counts, and the owner knows each customer by name." />
 
       {/* 4. Metodologia */}
       <section className="px-[var(--gutter)] pt-[var(--section)]">

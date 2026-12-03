@@ -92,7 +92,6 @@ export default function NotFound() {
           <nav aria-label={t.notFound.navLabel} className="mt-8 flex flex-wrap items-center gap-3">
             <Link
               href="/"
-              data-magnetic
               className="inline-flex min-h-[52px] items-center justify-center rounded-full border-[1.5px] border-accent-ink bg-highlight px-7 font-semibold text-accent-ink no-underline transition-transform hover:scale-105"
             >
               {t.notFound.backHome} <span aria-hidden="true" className="ml-2">→</span>

@@ -1,7 +1,7 @@
 /**
- * Volta a montar em cada navegação: dá a cada página uma entrada curta
- * (classe `page-enter` em home.css), a seguir à cortina de transição.
+ * Sem animação ao mudar de página (pedido do Mateus, 2026-12-02): a cortina
+ * e a entrada "page-enter" atrapalhavam a navegação.
  */
 export default function Template({ children }: { children: React.ReactNode }) {
-  return <div className="page-enter">{children}</div>;
+  return <>{children}</>;
 }

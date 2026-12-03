@@ -12,7 +12,7 @@ import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTheme } from "next-themes";
 import { usePathname } from "next/navigation";
-import { NAV_ITEMS, SITE_CONFIG, SOCIAL_LINKS } from "@/lib/constants";
+import { FOOTER_NAV_ITEMS, SITE_CONFIG, SOCIAL_LINKS } from "@/lib/constants";
 import { useLanguage } from "@/context/LanguageContext";
 import { WhatsAppIcon, LinkedInIcon, GitHubIcon } from "@/components/ui/Icons";
 import type { Project } from "@/content/projects";
@@ -83,6 +83,11 @@ const NavIcons: Record<string, React.ReactNode> = {
     <>
       <path d="M3 10.5 12 3l9 7.5" />
       <path d="M5 9.5V21h14V9.5" />
+    </>
+  ),
+  "/como-trabalho": (
+    <>
+      <path d="M4 6h16M4 12h10M4 18h6" />
     </>
   ),
   "/sobre": (
@@ -249,12 +254,13 @@ export function CommandPalette() {
     "/sobre": t.nav.about,
     "/servicos": t.nav.services,
     "/projetos": t.nav.projects,
+    "/como-trabalho": t.nav.howIWork,
     "/avaliador": t.nav.audit,
     "/contacto": t.nav.contact,
   };
 
   const commands = useMemo<Command[]>(() => {
-    const nav: Command[] = NAV_ITEMS.map((item) => ({
+    const nav: Command[] = FOOTER_NAV_ITEMS.map((item) => ({
       id: `nav-${item.href}`,
       label: navLabels[item.href] ?? item.label,
       section: "navigation",

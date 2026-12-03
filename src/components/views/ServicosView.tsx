@@ -8,6 +8,8 @@ import { PageIntro } from "@/components/ui/PageIntro";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/ui/ScrollReveal";
 import { useLanguage } from "@/context/LanguageContext";
+import { Statement } from "@/components/redesign/Sections";
+import { FloatChip, ProjectCollage } from "@/components/redesign/Collage";
 
 /* Ícones das garantias por id — os textos vivem em t.services.standards.items */
 const STANDARD_ICONS: Record<string, ReactNode> = {
@@ -49,7 +51,7 @@ const STANDARD_ICONS: Record<string, ReactNode> = {
 };
 
 export function ServicosView() {
-  const { t } = useLanguage();
+  const { t, isEnglish } = useLanguage();
 
   const servicesList = t.services.items;
   const standards = t.services.standards.items;
@@ -63,6 +65,18 @@ export function ServicosView() {
         eyebrow={t.services.badge}
         title={t.services.title}
         description={t.services.description}
+        media={
+          <ProjectCollage slugs={["mendes-valadares", "lumina", "dentilusa", "torra-lusa"]}>
+            <FloatChip className="bottom-[10%] left-[-2%]" dark delay={1}>
+              <span className="text-sm font-semibold">
+                <span className="text-highlight">✓</span> MB WAY · Multibanco · {isEnglish ? "Card" : "Cartão"}
+              </span>
+            </FloatChip>
+            <FloatChip className="top-[6%] left-[28%]" delay={3}>
+              <span className="text-sm font-semibold">{isEnglish ? "SEO from day one" : "SEO desde o primeiro dia"}</span>
+            </FloatChip>
+          </ProjectCollage>
+        }
         aside={
           <div className="mt-8 flex flex-wrap gap-2">
             {servicesList.map((item) => (
@@ -86,6 +100,8 @@ export function ServicosView() {
           </ScrollReveal>
         ))}
       </section>
+
+      <Statement pt="Não vendo páginas. Vendo um caminho curto entre alguém que procura o seu serviço e o momento em que lhe liga, marca ou compra." en="I don’t sell pages. I sell a short path between someone looking for your service and the moment they call, book or buy." />
 
       {/* 3. Garantias */}
       <section className="px-[var(--gutter)] pt-[var(--section)]">
