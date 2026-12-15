@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mock · Projetos · Mateus Mendes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="mock.css" />
+<style>
+  .plist { display: grid; gap: clamp(5rem, 4rem + 4vw, 9rem); }
+  .prow { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(2rem, 4vw, 5rem); align-items: center; text-decoration: none; }
+  .prow:nth-child(even) .pimg { order: 2; }
+  .prow[hidden] { display: none; }
+  .pimg { position: relative; border-radius: 20px; overflow: hidden; background: var(--soft); }
+  .pimg img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; transition: transform 1.2s var(--ease); }
+  .prow:hover .pimg img { transform: scale(1.04); }
+  .pinfo .idx { font-size: .875rem; color: var(--muted); }
+  .pinfo h2 { margin-top: .75rem; font-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem); line-height: 1; }
+  .pinfo .kind { margin-top: .75rem; color: var(--muted); }
+  .nums { display: flex; gap: 2rem; margin-top: 2rem; }
+  .nums b { display: block; font-size: 2rem; font-weight: 600; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+  .nums span { font-size: .8125rem; color: var(--muted); }
+  .pinfo .go { display: inline-block; margin-top: 2rem; }
+  @media (max-width: 800px) { .prow { grid-template-columns: 1fr; } .prow:nth-child(even) .pimg { order: 0; } }
+</style>
+</head>
+<body>
+<div class="mock">MOCK · não publicado</div>
+<header>
+  <div class="wrap">
+    <a class="logo" href="mock.html">Mateus Mendes</a>
+    <nav class="main" aria-label="Principal"><a href="servicos.html" data-roll>Serviços</a><a href="projetos.html" aria-current="page" data-roll>Projetos</a><a href="como-trabalho.html" data-roll>Como trabalho</a><a href="avaliador.html" data-roll>Avaliador</a></nav>
+    <div class="tools">
+      <span class="lang"><button aria-pressed="true">PT</button> / <button aria-pressed="false">EN</button></span>
+      <button id="theme" aria-label="Mudar tema">Escuro</button>
+      <a class="btn sm cta-top" href="contacto.html" data-roll>Pedir orçamento</a>
+      <button class="menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="mmenu"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+<div class="mmenu" id="mmenu" aria-hidden="true">
+  <nav aria-label="Menu"><a href="mock.html" style="--i:0"><span>01</span>Início</a><a href="servicos.html" style="--i:1"><span>02</span>Serviços</a><a href="projetos.html" style="--i:2" aria-current="page"><span>03</span>Projetos</a><a href="como-trabalho.html" style="--i:3"><span>04</span>Como trabalho</a><a href="avaliador.html" style="--i:4"><span>05</span>Avaliador</a><a href="sobre.html" style="--i:5"><span>06</span>Sobre</a><a href="contacto.html" style="--i:6"><span>07</span>Contacto</a></nav>
+  <div class="mm-foot">
+    <span class="lang"><button aria-pressed="true">PT</button> / <button aria-pressed="false">EN</button></span>
+    <button class="mm-theme" aria-label="Mudar tema">Tema escuro</button>
+  </div>
+  <a class="btn mm-cta" href="contacto.html">Pedir orçamento <span class="arrow">→</span></a>
+</div>
+<div class="mbar" aria-hidden="true"><a class="btn" href="contacto.html">Pedir orçamento</a><a class="btn ghost" href="#">WhatsApp</a></div>
+<main>
+
+  <section class="page-hero wrap" data-load>
+    <p class="kicker rv">8 projetos publicados</p>
+    <h1 class="lines"><span><span>Sites a sério,</span></span><span><span style="--l:1">medidos.</span></span></h1>
+    <p class="lead rv" style="--i:3">Marcas fictícias, decisões reais. Cada projeto mostra os números medidos, mesmo quando não são perfeitos.</p>
+    <div class="stats rv" style="--i:4;margin-top:3.5rem">
+      <div class="stat"><b data-count="8">0</b><span>sites publicados</span></div>
+      <div class="stat"><b data-count="93">0</b><span>média no Avaliador</span></div>
+      <div class="stat"><b data-count="93">0</b><span>média de desempenho no telemóvel</span></div>
+    </div>
+    <div class="rv" style="--i:5;margin-top:3.5rem;display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap">
+      <div class="tabs" role="group" aria-label="Filtrar"><button aria-pressed="true" data-filter="all">Todos</button><button aria-pressed="false" data-filter="inst">Institucional</button><button aria-pressed="false" data-filter="loja">Loja online</button><button aria-pressed="false" data-filter="landing">Landing page</button></div>
+      <span class="muted" data-showing aria-live="polite" style="font-size:.875rem">A mostrar 8 projetos</span>
+    </div>
+  </section>
+  <section class="wrap" style="padding-top:2rem">
+    <div class="plist">
+      <a class="prow" data-cat="loja" href="caso-torra-lusa.html"><div class="pimg wipe"><img src="../../public/projetos/torra-lusa/cover.webp" alt="" /></div><div class="pinfo"><p class="idx rv">01 · Café de especialidade · Porto</p><h2 class="lines"><span><span>Torra Lusa</span></span></h2><p class="kind rv">Loja online</p><div class="nums rv"><div><b data-count="95">0</b><span>Avaliador</span></div><div><b data-count="79">0</b><span>Desempenho</span></div><div><b data-count="100">0</b><span>SEO</span></div></div><span class="go link rv">Ver o caso</span></div></a>
+      <a class="prow" data-cat="inst" href="caso-cota-zero.html"><div class="pimg wipe"><img src="../../public/projetos/cota-zero/cover.webp" alt="" /></div><div class="pinfo"><p class="idx rv">02 · Arquitetura · Porto</p><h2 class="lines"><span><span>Cota Zero</span></span></h2><p class="kind rv">Site institucional</p><div class="nums rv"><div><b data-count="95">0</b><span>Avaliador</span></div><div><b data-count="98">0</b><span>Desempenho</span></div><div><b data-count="100">0</b><span>SEO</span></div></div><span class="go link rv">Ver o caso</span></div></a>
+      <a class="prow" data-cat="inst" href="caso-mendes-valadares.html"><div class="pimg wipe"><img src="../../public/projetos/mendes-valadares/cover.webp" alt="" /></div><div class="pinfo"><p class="idx rv">03 · Advocacia · Lisboa</p><h2 class="lines"><span><span>Mendes Valadares</span></span></h2><p class="kind rv">Site institucional</p><div class="nums rv"><div><b data-count="93">0</b><span>Avaliador</span></div><div><b data-count="99">0</b><span>Desempenho</span></div><div><b data-count="100">0</b><span>SEO</span></div></div><span class="go link rv">Ver o caso</span></div></a>
+      <a class="prow" data-cat="landing" href="caso-barbearia-sete-colinas.html"><div class="pimg wipe"><img src="../../public/projetos/barbearia-sete-colinas/cover.webp" alt="" /></div><div class="pinfo"><p class="idx rv">04 · Barbearia · Lisboa</p><h2 class="lines"><span><span>Barbearia Sete Colinas</span></span></h2><p class="kind rv">Landing page</p><div class="nums rv"><div><b data-count="92">0</b><span>Avaliador</span></div><div><b data-count="98">0</b><span>Desempenho</span></div><div><b data-count="100">0</b><span>SEO</span></div></div><span class="go link rv">Ver o caso</span></div></a>
+      <a class="prow" data-cat="inst" href="caso-lumina.html"><div class="pimg wipe"><img src="../../public/projetos/lumina/cover.webp" alt="" /></div><div class="pinfo"><p class="idx rv">05 · Restaurante · Lisboa</p><h2 class="lines"><span><span>Lumina</span></span></h2><p class="kind rv">Site com reservas</p><div class="nums rv"><div><b data-count="88">0</b><span>Avaliador</span></div><div><b data-count="96">0</b><span>Desempenho</span></div><div><b data-count="92">0</b><span>SEO</span></div></div><span class="go link rv">Ver o caso</span></div></a>
+      <a class="prow" data-cat="inst" href="caso-dentilusa.html"><div class="pimg wipe"><img src="../../public/projetos/dentilusa/cover.webp" alt="" /></div><div class="pinfo"><p class="idx rv">06 · Clínica dentária · Lisboa</p><h2 class="lines"><span><span>DentiLusa</span></span></h2><p class="kind rv">Site institucional</p><div class="nums rv"><div><b data-count="94">0</b><span>Avaliador</span></div><div><b data-count="90">0</b><span>Desempenho</span></div><div><b data-count="100">0</b><span>SEO</span></div></div><span class="go link rv">Ver o caso</span></div></a>
+      <a class="prow" data-cat="landing" href="caso-aqualis.html"><div class="pimg wipe"><img src="../../public/projetos/aqualis/cover.webp" alt="" /></div><div class="pinfo"><p class="idx rv">07 · Canalizações · Lisboa</p><h2 class="lines"><span><span>AquaLis</span></span></h2><p class="kind rv">Site de serviços</p><div class="nums rv"><div><b data-count="98">0</b><span>Avaliador</span></div><div><b data-count="97">0</b><span>Desempenho</span></div><div><b data-count="100">0</b><span>SEO</span></div></div><span class="go link rv">Ver o caso</span></div></a>
+      <a class="prow" data-cat="inst" href="caso-forja.html"><div class="pimg wipe"><img src="../../public/projetos/forja/cover.webp" alt="" /></div><div class="pinfo"><p class="idx rv">08 · Ginásio · Braga</p><h2 class="lines"><span><span>FORJA</span></span></h2><p class="kind rv">Site multi-página</p><div class="nums rv"><div><b data-count="91">0</b><span>Avaliador</span></div><div><b data-count="86">0</b><span>Desempenho</span></div><div><b data-count="100">0</b><span>SEO</span></div></div><span class="go link rv">Ver o caso</span></div></a>
+    </div>
+  </section>
+  
+  <section class="contact wrap">
+    <h2 class="lines"><span><span data-wave>Quer um site</span></span><span><span style="--l:1" data-wave>assim?</span></span></h2>
+    
+    <div class="ctas rv"><a class="btn" href="contacto.html"><span data-roll>Pedir orçamento</span><span class="arrow">→</span></a><a class="link" href="mailto:mateusmm.dev@gmail.com">mateusmm.dev@gmail.com</a></div>
+  </section>
+</main>
+<footer><div class="wrap"><span>© 2026 Mateus Mendes · Lisboa</span><nav aria-label="Rodapé"><a href="mock.html">Início</a><a href="projetos.html">Projetos</a><a href="servicos.html">Serviços</a><a href="como-trabalho.html">Como trabalho</a><a href="avaliador.html">Avaliador</a><a href="sobre.html">Sobre</a><a href="contacto.html">Contacto</a><a href="#">Privacidade</a></nav></div></footer>
+<div class="follow" aria-hidden="true"><img alt="" src="../../public/projetos/torra-lusa/cover.webp" /></div>
+<script src="mock.js"></script>
+</body>
+</html>

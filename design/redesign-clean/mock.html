@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mock · Início · Mateus Mendes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="mock.css" />
+<style>
+  .hero { padding-top: clamp(3rem, 2rem + 4vw, 5.5rem); padding-bottom: 0; text-align: center; }
+  .hero-text { animation: hero-out linear both; animation-timeline: scroll(root); animation-range: 0 70vh; }
+  @keyframes hero-out { to { opacity: 0; transform: translateY(-60px) scale(.98); } }
+  .status { display: inline-flex; align-items: center; gap: .6rem; font-size: .875rem; color: var(--muted); }
+  .status i { width: 7px; height: 7px; border-radius: 50%; background: var(--dot); box-shadow: 0 0 0 4px color-mix(in oklab, var(--dot) 25%, transparent); animation: pulse 2.4s ease-in-out infinite; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 8px color-mix(in oklab, var(--dot) 0%, transparent); } }
+  .hero h1 { margin: 1.75rem auto 0; max-width: 14ch; font-size: clamp(2.5rem, 1.4rem + 4.4vw, 5rem); line-height: 1.02; }
+  .hero .lead { margin: 1.5rem auto 0; max-width: 40ch; font-size: clamp(1.0625rem, 1rem + .3vw, 1.25rem); color: var(--muted); }
+  .hero .ctas { margin-top: 2.25rem; display: flex; justify-content: center; align-items: center; gap: 1.75rem; flex-wrap: wrap; }
+  .hero-media { margin-top: 2rem; transform-origin: center top; animation: grow linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+  .hero-media > div { border-radius: 20px; overflow: hidden; }
+  @keyframes grow { from { transform: scale(.86); } to { transform: scale(1); } }
+  .hero-media img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; }
+  .after-stack { margin-top: 3rem; text-align: center; }
+  /* Título com a parte do meio a rodar */
+  .h-rot { margin: 0 auto; font-size: clamp(2.5rem, 1.3rem + 4.8vw, 5.5rem); line-height: 1.04; }
+  .h-rot > .lines { display: block; }
+  .rot { position: relative; display: block; height: 1.12em; overflow: hidden; }
+  .rot-word { position: absolute; top: 0; left: 0; right: 0; margin-inline: auto; width: fit-content; white-space: nowrap; transform: translateY(105%); opacity: 0; transition: transform .8s var(--ease), opacity .8s var(--ease); }
+  .rot-word.on { transform: none; opacity: 1; }
+  .rot-word.out { transform: translateY(-105%); opacity: 0; }
+  /* Setores com barra de progresso */
+  .sectors { margin: 2.75rem auto 0; display: flex; justify-content: center; flex-wrap: wrap; gap: .5rem 1.75rem; }
+  .sectors button { background: none; border: 0; padding: .25rem 0; cursor: pointer; font-size: .9375rem; color: var(--muted); display: grid; gap: .45rem; transition: color .3s var(--ease); }
+  .sectors button:hover, .sectors button[aria-selected="true"] { color: var(--ink); }
+  .sectors i { display: block; height: 2px; background: var(--line); border-radius: 2px; overflow: hidden; }
+  .sectors b { display: block; height: 100%; background: var(--ink); transform-origin: left; transform: scaleX(0); }
+  .sectors button[aria-selected="true"] b { transform: scaleX(1); transition: transform var(--dur, 3.6s) linear; }
+  .sectors.paused button[aria-selected="true"] b { transition: none; transform: scaleX(1); }
+  /* Imagem do projeto com cartões */
+  .hm-frame { position: relative; border-radius: 20px; overflow: hidden; aspect-ratio: 16 / 9; background: var(--soft); }
+  .hm-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0; transform: scale(1.04); transition: opacity .9s var(--ease), transform 1.4s var(--ease); }
+  .hm-img.on { opacity: 1; transform: none; }
+  .hm-chip { position: absolute; z-index: 2; padding: .8rem 1rem; border-radius: 16px; background: color-mix(in oklab, var(--bg) 92%, transparent); backdrop-filter: blur(8px); box-shadow: 0 20px 40px -24px rgb(0 0 0 / .45); text-align: left; transition: opacity .4s var(--ease), transform .4s var(--ease); }
+  .hm-chip.swap { opacity: 0; transform: translateY(6px); }
+  .hm-name { left: 1.25rem; bottom: 1.25rem; }
+  .hm-name b { display: block; font-weight: 600; letter-spacing: -0.02em; }
+  .hm-name span { font-size: .8125rem; color: var(--muted); }
+  .hm-score { right: 1.25rem; top: 1.25rem; }
+  .hm-score > span { display: block; font-size: .75rem; color: var(--muted); }
+  .hm-score b { font-size: 1.75rem; font-weight: 600; letter-spacing: -0.04em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .hm-score small { font-size: .8125rem; color: var(--muted); font-weight: 500; }
+  @media (max-width: 640px) { .hm-score { display: none; } }
+  .steps { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; padding-top: 2.5rem; }
+  .rail, .rail-fill { position: absolute; top: 0; left: 0; right: 0; height: 1px; }
+  .rail { background: var(--line); }
+  .rail-fill { background: var(--ink); transform-origin: left; animation: fill linear both; animation-timeline: view(); animation-range: cover 10% cover 55%; }
+  @keyframes fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .step .n { font-size: .875rem; color: var(--muted); }
+  .step h3 { margin-top: .75rem; font-size: 1.25rem; letter-spacing: -0.02em; }
+  .step p { margin-top: .5rem; color: var(--muted); font-size: .9375rem; }
+  @media (max-width: 760px) { .steps { grid-template-columns: 1fr 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .hero-text, .hero-media, .rail-fill { animation: none; } .rail-fill { transform: none; } }
+
+  /* ===== Palco escuro do topo (futurista, minimalista) ===== */
+  .stage { position: relative; isolation: isolate; overflow: hidden; background: var(--stage-bg, var(--bg)); color: var(--ink); margin-top: -64px; padding-top: 64px; padding-bottom: 0; }
+  .stage::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: clamp(160px, 22vh, 260px); z-index: -1; pointer-events: none; background: linear-gradient(to bottom, transparent, color-mix(in oklab, var(--page-bg) 60%, transparent) 55%, var(--page-bg)); }
+  html:not(.dark) .stage { --page-bg: #fafaf9; }
+  html.dark .stage { --page-bg: #0a0a0a; }
+  .stage .hero { padding-bottom: clamp(5rem, 4rem + 4vw, 8rem) !important; }
+  .stage .hero { padding-top: clamp(4rem, 3rem + 5vw, 7.5rem); padding-bottom: clamp(2rem, 1.5rem + 2vw, 3.5rem); }
+  /* Aurora: dois gradientes radiais que derivam devagar (só transform) */
+  .aurora { position: absolute; inset: 0; z-index: -2; pointer-events: none; }
+  .aurora i { position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%; opacity: .45; }
+  html.dark .aurora i { opacity: .55; }
+  html.dark .stage { --stage-bg: #070707; }
+  html:not(.dark) .stage { --stage-bg: #f6f6f3; }
+  html:not(.dark) .grain { opacity: .05; mix-blend-mode: multiply; }
+  .aurora i:nth-child(1) { left: -20vmax; top: -30vmax; background: radial-gradient(closest-side, rgb(198 244 50 / .35), transparent); animation: drift-a 18s ease-in-out infinite alternate; }
+  .aurora i:nth-child(2) { right: -25vmax; top: 5vmax; background: radial-gradient(closest-side, rgb(90 120 255 / .28), transparent); animation: drift-b 22s ease-in-out infinite alternate; }
+  @keyframes drift-a { to { transform: translate(18vmax, 10vmax) scale(1.15); } }
+  @keyframes drift-b { to { transform: translate(-16vmax, 14vmax) scale(.9); } }
+  .grain { position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .07; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  /* Linha de identificação em monospace */
+  .idline { display: inline-flex; align-items: center; gap: .75rem; font: 500 .75rem/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .idline .sep { width: 18px; height: 1px; background: var(--line); }
+  /* Título: partes finas, palavra que muda em negrito */
+  .stage .h-rot { margin: 2rem auto 0; font-size: clamp(2.75rem, 1.2rem + 6vw, 7rem); line-height: 1; letter-spacing: -0.055em; }
+  .stage .h-rot .thin { font-weight: 300; color: color-mix(in oklab, var(--ink) 82%, transparent); }
+  .stage .rot { height: 1.1em; }
+  .stage .rot-word { font-weight: 600; }
+  .stage .lead { color: var(--muted); }
+  .stage .btn { box-shadow: 0 10px 40px -10px rgb(198 244 50 / .45); }
+  /* Setores em monospace com índice */
+  .stage .sectors button > span { display: inline-flex; gap: .5rem; align-items: baseline; }
+  .stage .sectors em { font: normal 500 .6875rem ui-monospace, Menlo, Consolas, monospace; color: var(--muted); letter-spacing: .08em; }
+  /* Plano 3D que se endireita com o scroll */
+  .stage .hero-media { perspective: 1600px; animation: none; margin-top: 2.5rem; }
+  .stage .hm-frame { transform-origin: center top; transform: rotateX(24deg) scale(.9); box-shadow: 0 0 0 1px color-mix(in oklab, var(--ink) 8%, transparent), 0 -30px 120px -40px rgb(198 244 50 / .35), 0 50px 90px -50px rgb(0 0 0 / .35); animation: flatten linear both; animation-timeline: view(); animation-range: entry 0% cover 50%; }
+  @keyframes flatten { to { transform: rotateX(0) scale(1); } }
+  .stage .hm-chip { background: color-mix(in oklab, var(--bg) 78%, transparent); color: var(--ink); box-shadow: 0 0 0 1px color-mix(in oklab, var(--ink) 10%, transparent), 0 20px 40px -24px rgb(0 0 0 / .45); }
+  .stage .hm-score > span { font: 500 .6875rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; }
+  /* Navbar invertida enquanto está sobre o palco */
+  header { transition: background-color .4s var(--ease), color .4s var(--ease), transform .4s var(--ease); }
+  @media (prefers-reduced-motion: reduce) { .aurora i { animation: none; } .stage .hm-frame { animation: none; transform: none; } }
+</style>
+</head>
+<body>
+<div class="mock">MOCK · não publicado</div>
+<header>
+  <div class="wrap">
+    <a class="logo" href="mock.html">Mateus Mendes</a>
+    <nav class="main" aria-label="Principal"><a href="servicos.html" data-roll>Serviços</a><a href="projetos.html" data-roll>Projetos</a><a href="como-trabalho.html" data-roll>Como trabalho</a><a href="avaliador.html" data-roll>Avaliador</a></nav>
+    <div class="tools">
+      <span class="lang"><button aria-pressed="true">PT</button> / <button aria-pressed="false">EN</button></span>
+      <button id="theme" aria-label="Mudar tema">Escuro</button>
+      <a class="btn sm cta-top" href="contacto.html" data-roll>Pedir orçamento</a>
+      <button class="menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="mmenu"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+<div class="mmenu" id="mmenu" aria-hidden="true">
+  <nav aria-label="Menu"><a href="mock.html" style="--i:0" aria-current="page"><span>01</span>Início</a><a href="servicos.html" style="--i:1"><span>02</span>Serviços</a><a href="projetos.html" style="--i:2"><span>03</span>Projetos</a><a href="como-trabalho.html" style="--i:3"><span>04</span>Como trabalho</a><a href="avaliador.html" style="--i:4"><span>05</span>Avaliador</a><a href="sobre.html" style="--i:5"><span>06</span>Sobre</a><a href="contacto.html" style="--i:6"><span>07</span>Contacto</a></nav>
+  <div class="mm-foot">
+    <span class="lang"><button aria-pressed="true">PT</button> / <button aria-pressed="false">EN</button></span>
+    <button class="mm-theme" aria-label="Mudar tema">Tema escuro</button>
+  </div>
+  <a class="btn mm-cta" href="contacto.html">Pedir orçamento <span class="arrow">→</span></a>
+</div>
+<div class="mbar" aria-hidden="true"><a class="btn" href="contacto.html">Pedir orçamento</a><a class="btn ghost" href="#">WhatsApp</a></div>
+<main>
+
+  <section class="stage" data-load data-rotator data-meta='[["Lumina","Restaurante · Lisboa",88],["DentiLusa","Clínica dentária · Lisboa",94],["Torra Lusa","Café de especialidade · Porto",95],["Mendes Valadares","Advocacia · Lisboa",93],["FORJA","Ginásio · Braga",91],["Barbearia Sete Colinas","Barbearia · Lisboa",92]]'>
+    <div class="aurora" aria-hidden="true"><i></i><i></i></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="hero wrap">
+      <div class="hero-text">
+        <p class="idline rv"><span>Mateus Mendes</span><span class="sep"></span><span>Web developer</span><span class="sep"></span><span>Lisboa</span></p>
+        <h1 class="h-rot">
+          <span class="lines thin"><span><span style="--l:0">O site que</span></span></span>
+          <span class="rot" aria-live="polite"><span class="rot-track"><span class="rot-word on" data-text="o seu restaurante">o seu restaurante</span><span class="rot-word" data-text="a sua clínica">a sua clínica</span><span class="rot-word" data-text="a sua loja">a sua loja</span><span class="rot-word" data-text="o seu escritório">o seu escritório</span><span class="rot-word" data-text="o seu ginásio">o seu ginásio</span><span class="rot-word" data-text="a sua barbearia">a sua barbearia</span></span></span>
+          <span class="lines thin"><span><span style="--l:2">merece.</span></span></span>
+        </h1>
+        <p class="lead rv" style="--i:3">Websites e lojas online para pequenos negócios em Portugal. Rápidos, fáceis de encontrar e feitos para o telefone tocar.</p>
+        <div class="ctas rv" style="--i:4"><a class="btn" href="contacto.html"><span data-roll>Pedir orçamento</span><span class="arrow">→</span></a><a class="link" href="projetos.html">Ver projetos</a></div>
+      </div>
+      <div class="sectors rv" style="--i:5" role="tablist" aria-label="Setores">
+        <button role="tab" aria-selected="true" data-i="0"><span><em>01</em>Restaurante</span><i><b></b></i></button><button role="tab" aria-selected="false" data-i="1"><span><em>02</em>Clínica</span><i><b></b></i></button><button role="tab" aria-selected="false" data-i="2"><span><em>03</em>Loja</span><i><b></b></i></button><button role="tab" aria-selected="false" data-i="3"><span><em>04</em>Advocacia</span><i><b></b></i></button><button role="tab" aria-selected="false" data-i="4"><span><em>05</em>Ginásio</span><i><b></b></i></button><button role="tab" aria-selected="false" data-i="5"><span><em>06</em>Barbearia</span><i><b></b></i></button>
+      </div>
+      <div class="hero-media">
+        <div class="hm-frame">
+          <img class="hm-img on" src="../../public/projetos/lumina/cover.webp" alt="Lumina (projeto-conceito)" /><img class="hm-img" src="../../public/projetos/dentilusa/cover.webp" alt="DentiLusa (projeto-conceito)" /><img class="hm-img" src="../../public/projetos/torra-lusa/cover.webp" alt="Torra Lusa (projeto-conceito)" /><img class="hm-img" src="../../public/projetos/mendes-valadares/cover.webp" alt="Mendes Valadares (projeto-conceito)" /><img class="hm-img" src="../../public/projetos/forja/cover.webp" alt="FORJA (projeto-conceito)" /><img class="hm-img" src="../../public/projetos/barbearia-sete-colinas/cover.webp" alt="Barbearia Sete Colinas (projeto-conceito)" />
+          <div class="hm-chip hm-name"><b data-h-name>Lumina</b><span data-h-sector>Restaurante · Lisboa</span></div>
+          <div class="hm-chip hm-score"><span>Avaliador</span><b><span data-h-score>88</span><small>/100</small></b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="statement wrap"><p data-words>Um site não serve para ser bonito. Serve para o telefone tocar. Faço sites rápidos, fáceis de encontrar e pensados para quem os vai usar.</p></section>
+
+  <section class="wrap" style="padding-top:0">
+    <div class="head"><h2 class="lines"><span><span>Trabalho recente.</span></span></h2><a class="link rv" href="projetos.html">Ver os 8 projetos</a></div>
+    <div class="stack">
+      <a class="card" style="--i:0" href="caso-torra-lusa.html"><div class="card-in"><span class="view">Ver projeto →</span><img src="../../public/projetos/torra-lusa/cover.webp" alt="" /><div class="meta"><h3>Torra Lusa</h3><span>Café de especialidade · Porto</span></div></div></a>
+      <a class="card" style="--i:1" href="caso-dentilusa.html"><div class="card-in"><span class="view">Ver projeto →</span><img src="../../public/projetos/dentilusa/cover.webp" alt="" /><div class="meta"><h3>DentiLusa</h3><span>Clínica dentária · Lisboa</span></div></div></a>
+      <a class="card" style="--i:2" href="caso-lumina.html"><div class="card-in"><span class="view">Ver projeto →</span><img src="../../public/projetos/lumina/cover.webp" alt="" /><div class="meta"><h3>Lumina</h3><span>Restaurante · Lisboa</span></div></div></a>
+      <a class="card" style="--i:3" href="caso-cota-zero.html"><div class="card-in"><span class="view">Ver projeto →</span><img src="../../public/projetos/cota-zero/cover.webp" alt="" /><div class="meta"><h3>Cota Zero</h3><span>Arquitetura · Porto</span></div></div></a>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="head"><h2 class="lines"><span><span>O que faço.</span></span></h2><a class="link rv" href="servicos.html">Todos os serviços</a></div>
+    <div class="list">
+      <a class="row rv" style="--i:0" href="servicos.html" data-img="../../public/projetos/dentilusa/cover.webp"><span class="n">01</span><h3>Websites</h3><p>Para negócios que precisam de ser encontrados e contactados.</p><span class="arrow">→</span></a>
+      <a class="row rv" style="--i:1" href="servicos.html" data-img="../../public/projetos/torra-lusa/cover.webp"><span class="n">02</span><h3>Lojas online</h3><p>Com MB WAY, Multibanco e cartão, e um checkout simples.</p><span class="arrow">→</span></a>
+      <a class="row rv" style="--i:2" href="servicos.html" data-img="../../public/projetos/lumina/cover.webp"><span class="n">03</span><h3>Apps web</h3><p>Marcações, áreas de cliente e tarefas que hoje vivem em papel.</p><span class="arrow">→</span></a>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-top:0">
+    <div class="head"><h2 class="lines"><span><span>Como trabalho.</span></span></h2><a class="link rv" href="como-trabalho.html">O processo completo</a></div>
+    <div class="proc" data-proc>
+      <div class="proc-rail" aria-hidden="true"><i class="proc-fill"></i><b class="proc-dot"></b></div>
+      <div class="proc-steps">
+        <button class="pstep rv" style="--i:0" aria-expanded="false"><span class="n">01</span><h3>Conversa</h3><p class="short">15 minutos, grátis.</p><span class="more"><span><span class="d">Por chamada ou mensagem. Percebo o negócio e o que o site tem de conseguir, sem compromisso.</span></span></span></button>
+        <button class="pstep rv" style="--i:1" aria-expanded="false"><span class="n">02</span><h3>Proposta</h3><p class="short">Preço fechado e prazo.</p><span class="more"><span><span class="d">Recebe o preço, a data de entrega e a estrutura das páginas antes de qualquer código.</span></span></span></button>
+        <button class="pstep rv" style="--i:2" aria-expanded="false"><span class="n">03</span><h3>Construção</h3><p class="short">Com link de teste.</p><span class="more"><span><span class="d">Construo e testo no telemóvel e no computador. Vai vendo tudo num link privado.</span></span></span></button>
+        <button class="pstep rv" style="--i:3" aria-expanded="false"><span class="n">04</span><h3>Lançamento</h3><p class="short">O site fica em seu nome.</p><span class="more"><span><span class="d">Ponho o site no ar com o seu domínio e ensino-o a mudar textos e fotos sozinho.</span></span></span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap center" style="padding-top:0">
+    <h2 class="big lines"><span><span>O seu site está</span></span><span><span style="--l:1">a perder clientes?</span></span></h2>
+    <p class="muted rv" style="margin:1.25rem auto 0;max-width:42ch">O Avaliador dá-lhe uma nota de 0 a 100 e diz o que corrigir primeiro. Grátis.</p>
+    <div class="audit-box rv" data-audit>
+      <form class="field" action="avaliador.html"><label class="sr" for="u">Endereço do site</label><input id="u" autocomplete="off" /><button class="btn sm" type="submit"><span class="label" data-roll>Avaliar</span></button></form>
+      <ul class="scan" aria-live="polite">
+        <li style="--i:0"><span class="tick" aria-hidden="true"></span>Segurança</li><li style="--i:1"><span class="tick" aria-hidden="true"></span>SEO</li><li style="--i:2"><span class="tick" aria-hidden="true"></span>Telemóvel</li><li style="--i:3"><span class="tick" aria-hidden="true"></span>Velocidade</li><li style="--i:4"><span class="tick" aria-hidden="true"></span>Acessibilidade</li><li style="--i:5"><span class="tick" aria-hidden="true"></span>Conteúdo</li><li style="--i:6"><span class="tick" aria-hidden="true"></span>Peso</li>
+      </ul>
+      <p class="scan-status muted" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-top:0">
+    <div class="head" style="justify-content:center"><h2 class="lines" style="text-align:center"><span><span>Perguntas.</span></span></h2></div>
+    <div class="faq"><div class="q rv" style="--i:0"><button aria-expanded="false">Quanto custa um site?<span class="plus" aria-hidden="true"></span></button><div class="a"><div><p>Depende do que o site tem de fazer. Depois de uma conversa de 15 minutos recebe uma proposta com preço fechado.</p></div></div></div><div class="q rv" style="--i:1"><button aria-expanded="false">Quanto tempo demora?<span class="plus" aria-hidden="true"></span></button><div class="a"><div><p>A data fica escrita na proposta. Um site institucional costuma levar poucas semanas.</p></div></div></div><div class="q rv" style="--i:2"><button aria-expanded="false">Consigo alterar o site sozinho?<span class="plus" aria-hidden="true"></span></button><div class="a"><div><p>Sim. Fica com uma área simples para mudar textos, fotos e produtos.</p></div></div></div><div class="q rv" style="--i:3"><button aria-expanded="false">O site fica meu?<span class="plus" aria-hidden="true"></span></button><div class="a"><div><p>Sim. Domínio, código e dados ficam em seu nome desde o primeiro dia.</p></div></div></div></div>
+  </section>
+  
+  <section class="contact wrap">
+    <h2 class="lines"><span><span data-wave>Vamos</span></span><span><span style="--l:1" data-wave>falar?</span></span></h2>
+    
+    <div class="ctas rv"><a class="btn" href="contacto.html"><span data-roll>Pedir orçamento</span><span class="arrow">→</span></a><a class="link" href="mailto:mateusmm.dev@gmail.com">mateusmm.dev@gmail.com</a></div>
+  </section>
+</main>
+<footer><div class="wrap"><span>© 2026 Mateus Mendes · Lisboa</span><nav aria-label="Rodapé"><a href="mock.html">Início</a><a href="projetos.html">Projetos</a><a href="servicos.html">Serviços</a><a href="como-trabalho.html">Como trabalho</a><a href="avaliador.html">Avaliador</a><a href="sobre.html">Sobre</a><a href="contacto.html">Contacto</a><a href="#">Privacidade</a></nav></div></footer>
+<div class="follow" aria-hidden="true"><img alt="" src="../../public/projetos/torra-lusa/cover.webp" /></div>
+<script src="mock.js"></script>
+</body>
+</html>

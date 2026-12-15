@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mock · Serviços · Mateus Mendes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="mock.css" />
+<style>
+  .acc .q { border-bottom: 1px solid var(--line); }
+  .acc button { width: 100%; display: grid; grid-template-columns: 4rem 1fr auto; gap: 1.5rem; align-items: baseline; padding: 2.25rem 0; background: none; border: 0; cursor: pointer; text-align: left; }
+  .acc button h3 { font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem); letter-spacing: -0.03em; transition: transform .45s var(--ease); }
+  .acc button:hover h3 { transform: translateX(10px); }
+  .acc .n { font-size: .875rem; color: var(--muted); }
+  .acc .inner { display: grid; grid-template-columns: 4rem 1fr 1fr; gap: 1.5rem; padding-bottom: 2.5rem; }
+  .acc .inner ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .6rem; }
+  .acc .inner li::before { content: "— "; color: var(--muted); }
+  .acc .inner img { border-radius: 14px; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; width: 100%; }
+  @media (max-width: 760px) { .acc .inner { grid-template-columns: 1fr; } .acc button { grid-template-columns: 2rem 1fr auto; gap: .75rem; padding: 1.5rem 0; } }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem 2rem; }
+  .grid3 h3 { font-size: 1.125rem; letter-spacing: -0.02em; }
+  .grid3 p { margin-top: .5rem; color: var(--muted); font-size: .9375rem; }
+  @media (max-width: 760px) { .grid3 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="mock">MOCK · não publicado</div>
+<header>
+  <div class="wrap">
+    <a class="logo" href="mock.html">Mateus Mendes</a>
+    <nav class="main" aria-label="Principal"><a href="servicos.html" aria-current="page" data-roll>Serviços</a><a href="projetos.html" data-roll>Projetos</a><a href="como-trabalho.html" data-roll>Como trabalho</a><a href="avaliador.html" data-roll>Avaliador</a></nav>
+    <div class="tools">
+      <span class="lang"><button aria-pressed="true">PT</button> / <button aria-pressed="false">EN</button></span>
+      <button id="theme" aria-label="Mudar tema">Escuro</button>
+      <a class="btn sm cta-top" href="contacto.html" data-roll>Pedir orçamento</a>
+      <button class="menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="mmenu"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+<div class="mmenu" id="mmenu" aria-hidden="true">
+  <nav aria-label="Menu"><a href="mock.html" style="--i:0"><span>01</span>Início</a><a href="servicos.html" style="--i:1" aria-current="page"><span>02</span>Serviços</a><a href="projetos.html" style="--i:2"><span>03</span>Projetos</a><a href="como-trabalho.html" style="--i:3"><span>04</span>Como trabalho</a><a href="avaliador.html" style="--i:4"><span>05</span>Avaliador</a><a href="sobre.html" style="--i:5"><span>06</span>Sobre</a><a href="contacto.html" style="--i:6"><span>07</span>Contacto</a></nav>
+  <div class="mm-foot">
+    <span class="lang"><button aria-pressed="true">PT</button> / <button aria-pressed="false">EN</button></span>
+    <button class="mm-theme" aria-label="Mudar tema">Tema escuro</button>
+  </div>
+  <a class="btn mm-cta" href="contacto.html">Pedir orçamento <span class="arrow">→</span></a>
+</div>
+<div class="mbar" aria-hidden="true"><a class="btn" href="contacto.html">Pedir orçamento</a><a class="btn ghost" href="#">WhatsApp</a></div>
+<main>
+
+  <section class="page-hero wrap" data-load>
+    <p class="kicker rv">Serviços</p>
+    <h1 class="lines"><span><span>Do site simples</span></span><span><span style="--l:1">à loja completa.</span></span></h1>
+    <p class="lead rv" style="--i:3">Desenhado e programado de raiz para o seu negócio, com o código, o domínio e os dados em seu nome.</p>
+  </section>
+  <section class="wrap" style="padding-top:0">
+    <div class="faq acc" style="max-width:none">
+      <div class="q rv" style="--i:0"><button aria-expanded="false"><span class="n">01</span><h3>Websites institucionais</h3><span class="plus" aria-hidden="true"></span></button><div class="a"><div><div class="inner"><span></span><div><p class="muted">Para empresas e profissionais que precisam de transmitir confiança e receber contactos.</p><ul style="margin-top:1.25rem"><li>Design feito à medida da marca</li><li>SEO técnico desde o primeiro dia</li><li>WhatsApp, mapa e formulário ligados</li><li>Área para editar textos e fotos</li></ul><a class="link" href="#" style="display:inline-block;margin-top:1.5rem">Saber mais</a></div><img src="../../public/projetos/mendes-valadares/cover.webp" alt="" /></div></div></div></div>
+      <div class="q rv" style="--i:1"><button aria-expanded="false"><span class="n">02</span><h3>Landing pages</h3><span class="plus" aria-hidden="true"></span></button><div class="a"><div><div class="inner"><span></span><div><p class="muted">Páginas focadas numa só ação, para campanhas no Google, Facebook ou Instagram.</p><ul style="margin-top:1.25rem"><li>Estrutura pensada para converter</li><li>Carregamento rápido</li><li>Pixels e Analytics configurados</li></ul><a class="link" href="#" style="display:inline-block;margin-top:1.5rem">Saber mais</a></div><img src="../../public/projetos/barbearia-sete-colinas/cover.webp" alt="" /></div></div></div></div>
+      <div class="q rv" style="--i:2"><button aria-expanded="false"><span class="n">03</span><h3>Lojas online</h3><span class="plus" aria-hidden="true"></span></button><div class="a"><div><div class="inner"><span></span><div><p class="muted">Venda com os pagamentos que os clientes portugueses já usam.</p><ul style="margin-top:1.25rem"><li>MB WAY, Multibanco e cartão</li><li>Checkout numa só página</li><li>Produtos, stock e encomendas</li></ul><a class="link" href="#" style="display:inline-block;margin-top:1.5rem">Saber mais</a></div><img src="../../public/projetos/torra-lusa/cover.webp" alt="" /></div></div></div></div>
+      <div class="q rv" style="--i:3"><button aria-expanded="false"><span class="n">04</span><h3>Apps web e portais</h3><span class="plus" aria-hidden="true"></span></button><div class="a"><div><div class="inner"><span></span><div><p class="muted">Marcações, áreas de cliente e painéis que poupam horas à equipa.</p><ul style="margin-top:1.25rem"><li>Contas e acessos seguros</li><li>Base de dados à medida</li><li>Automatiza tarefas repetidas</li></ul><a class="link" href="#" style="display:inline-block;margin-top:1.5rem">Saber mais</a></div><img src="../../public/projetos/lumina/cover.webp" alt="" /></div></div></div></div>
+      <div class="q rv" style="--i:4"><button aria-expanded="false"><span class="n">05</span><h3>Manutenção e redesign</h3><span class="plus" aria-hidden="true"></span></button><div class="a"><div><div class="inner"><span></span><div><p class="muted">Para sites antigos ou lentos que precisam de ficar rápidos e atuais.</p><ul style="margin-top:1.25rem"><li>Auditoria com o Avaliador</li><li>Correções de velocidade e SEO</li><li>Plano mensal sem fidelização</li></ul><a class="link" href="#" style="display:inline-block;margin-top:1.5rem">Saber mais</a></div><img src="../../public/projetos/dentilusa/cover.webp" alt="" /></div></div></div></div>
+    </div>
+  </section>
+  <section class="statement wrap"><p data-words>Não vendo páginas. Vendo um caminho curto entre alguém que procura o seu serviço e o momento em que lhe liga.</p></section>
+  <section class="wrap" style="padding-top:0">
+    <div class="head"><h2 class="lines"><span><span>Incluído sempre.</span></span></h2></div>
+    <div class="grid3">
+      <div class="rv" style="--i:0"><h3>O site é seu</h3><p>Código, domínio e acessos em seu nome.</p></div><div class="rv" style="--i:1"><h3>Rápido no telemóvel</h3><p>Medido antes da entrega, com data.</p></div><div class="rv" style="--i:2"><h3>Pronto para o Google</h3><p>Estrutura, sitemap e partilhas.</p></div><div class="rv" style="--i:0"><h3>Muda sozinho</h3><p>Um painel simples para textos e fotos.</p></div><div class="rv" style="--i:1"><h3>RGPD tratado</h3><p>HTTPS, consentimento e privacidade.</p></div><div class="rv" style="--i:2"><h3>Fatura com NIF</h3><p>Tudo faturado, sem surpresas.</p></div>
+    </div>
+  </section>
+  
+  <section class="contact wrap">
+    <h2 class="lines"><span><span data-wave>Qual é o</span></span><span><span style="--l:1" data-wave>seu projeto?</span></span></h2>
+    
+    <div class="ctas rv"><a class="btn" href="contacto.html"><span data-roll>Pedir orçamento</span><span class="arrow">→</span></a><a class="link" href="mailto:mateusmm.dev@gmail.com">mateusmm.dev@gmail.com</a></div>
+  </section>
+</main>
+<footer><div class="wrap"><span>© 2026 Mateus Mendes · Lisboa</span><nav aria-label="Rodapé"><a href="mock.html">Início</a><a href="projetos.html">Projetos</a><a href="servicos.html">Serviços</a><a href="como-trabalho.html">Como trabalho</a><a href="avaliador.html">Avaliador</a><a href="sobre.html">Sobre</a><a href="contacto.html">Contacto</a><a href="#">Privacidade</a></nav></div></footer>
+<div class="follow" aria-hidden="true"><img alt="" src="../../public/projetos/torra-lusa/cover.webp" /></div>
+<script src="mock.js"></script>
+</body>
+</html>

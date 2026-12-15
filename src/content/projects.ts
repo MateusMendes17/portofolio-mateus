@@ -153,8 +153,6 @@ export const PROJECTS: Project[] = [
   },
 ];
 
-export const PROJECT_SLUGS = PROJECTS.map((project) => project.slug);
-
 export function getProject(slug: string): Project | undefined {
   return PROJECTS.find((project) => project.slug === slug);
 }

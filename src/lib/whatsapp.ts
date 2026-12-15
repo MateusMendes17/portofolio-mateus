@@ -80,29 +80,3 @@ export function getWhatsAppUrl(
   const message = messages[key] ?? messages.default;
   return `${SOCIAL_LINKS.whatsapp}?text=${encodeURIComponent(message)}`;
 }
-
-export function getWhatsAppMessage(
-  pathname: string,
-  locale: "pt" | "en" = "pt",
-  overrideKey?: WhatsAppMessageKey
-): string {
-  const key = overrideKey ?? getMessageKey(pathname);
-  const messages = locale === "en" ? messagesEN : messagesPT;
-  return messages[key] ?? messages.default;
-}
-
-// Helper para componentes que sabem o contexto específico (ex: cards de serviço)
-export const WHATSAPP_KEYS = {
-  home: "home" as WhatsAppMessageKey,
-  servicos: "servicos" as WhatsAppMessageKey,
-  websites: "servicos-websites" as WhatsAppMessageKey,
-  landing: "servicos-landing" as WhatsAppMessageKey,
-  loja: "servicos-loja" as WhatsAppMessageKey,
-  webapp: "servicos-webapp" as WhatsAppMessageKey,
-  manutencao: "servicos-manutencao" as WhatsAppMessageKey,
-  projetos: "projetos" as WhatsAppMessageKey,
-  projetoDetalhe: "projeto-detalhe" as WhatsAppMessageKey,
-  sobre: "sobre" as WhatsAppMessageKey,
-  contacto: "contacto" as WhatsAppMessageKey,
-  formSuccess: "form-success" as WhatsAppMessageKey,
-} as const;

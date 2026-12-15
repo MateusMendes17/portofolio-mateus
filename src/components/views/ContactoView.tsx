@@ -1,27 +1,39 @@
 "use client";
 
-import { useState } from "react";
-import { ContactForm } from "@/components/forms/ContactForm";
-import { CallBooking } from "@/components/contact/CallBooking";
-import { usePathname } from "next/navigation";
-import { CAL_EVENTS, SITE_CONFIG, SOCIAL_LINKS } from "@/lib/constants";
-import { WhatsAppIcon, LinkedInIcon, GitHubIcon } from "@/components/ui/Icons";
-import { useLanguage } from "@/context/LanguageContext";
-import { Statement } from "@/components/redesign/Sections";
-import { ChecklistOffer } from "@/components/contact/ChecklistOffer";
-import { ScrollReveal } from "@/components/ui/ScrollReveal";
-import { PageIntro } from "@/components/ui/PageIntro";
-import { getWhatsAppUrl } from "@/lib/whatsapp";
+/* ============================================================
+   Contacto do redesign "super clean" (design/redesign-clean/contacto.html):
+   canais em linhas (email com copiar, WhatsApp, chamada), o formulário
+   real em passos (ou o calendário Cal.com no separador "Marcar chamada"),
+   o checklist interativo, perguntas e a frase que acende.
+   ============================================================ */
 
-export function ContactoView({ initialTab = "mensagem" }: { initialTab?: "mensagem" | "chamada" }) {
+import { useState } from "react";
+import { scrollToY } from "@/components/motion/SmoothScroll";
+import { usePathname } from "next/navigation";
+import dynamic from "next/dynamic";
+import { ContactForm } from "@/components/forms/ContactForm";
+import { ChecklistOffer } from "@/components/contact/ChecklistOffer";
+import { CAL_EVENTS, SITE_CONFIG, SOCIAL_LINKS } from "@/lib/constants";
+import { useLanguage } from "@/context/LanguageContext";
+import { getWhatsAppUrl } from "@/lib/whatsapp";
+import { Head } from "@/components/clean/Blocks";
+import { Lines, Words } from "@/components/clean/Text";
+import { Faq, Tabs } from "@/components/clean/Widgets";
+
+// O calendário (Cal.com) só é descarregado quando se abre o separador "Marcar chamada".
+const CallBooking = dynamic(() => import("@/components/contact/CallBooking").then((m) => m.CallBooking), { ssr: false });
+
+type Tab = "mensagem" | "chamada";
+
+export function ContactoView({ initialTab = "mensagem" }: { initialTab?: Tab }) {
   const { t, isEnglish } = useLanguage();
   const pathname = usePathname();
   const hasCal = CAL_EVENTS.length > 0;
   const durations = CAL_EVENTS.map((e) => e.minutes).join(isEnglish ? " or " : " ou ");
-
   // Separador ativo: ?aba=chamada abre o calendário (só existe com NEXT_PUBLIC_CAL_URL).
-  type Tab = "mensagem" | "chamada";
   const [tab, setTab] = useState<Tab>(hasCal && initialTab === "chamada" ? "chamada" : "mensagem");
+  const [copied, setCopied] = useState(false);
+  const whatsapp = getWhatsAppUrl(pathname, isEnglish ? "en" : "pt", "contacto");
 
   function selectTab(next: Tab, scroll = false) {
     setTab(next);
@@ -29,280 +41,165 @@ export function ContactoView({ initialTab = "mensagem" }: { initialTab?: "mensag
     if (next === "chamada") url.searchParams.set("aba", "chamada");
     else url.searchParams.delete("aba");
     window.history.replaceState(null, "", url);
-    if (scroll) document.getElementById("contacto-painel")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    const panel = scroll ? document.getElementById("contacto-painel") : null;
+    if (panel) scrollToY(panel.getBoundingClientRect().top + window.scrollY - 96);
   }
 
-  interface ContactMethod {
-    label: string;
-    value: string;
-    note: string;
-    icon: React.ReactNode;
-    bgClass: string;
-    href: string | undefined;
-    isLink: boolean;
-    /** Em vez de abrir uma ligação, ativa um separador desta página. */
-    onSelect?: () => void;
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(SITE_CONFIG.email);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1600);
+    } catch {
+      window.location.href = `mailto:${SITE_CONFIG.email}`;
+    }
   }
 
-  const contactMethods: ContactMethod[] = [
-    {
-      label: t.contact.emailLabel,
-      value: SITE_CONFIG.email,
-      note: t.contact.emailNote,
-      icon: (
-        <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24">
-          <rect width="20" height="16" x="2" y="4" rx="2" />
-          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-        </svg>
-      ),
-      bgClass: "bg-highlight text-accent-ink border-accent-ink",
-      href: `mailto:${SITE_CONFIG.email}`,
-      isLink: true,
-    },
-    {
-      label: t.contact.whatsappLabel,
-      value: SITE_CONFIG.phone,
-      note: t.contact.whatsappNote,
-      icon: <WhatsAppIcon className="w-5 h-5" />,
-      bgClass: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20",
-      href: getWhatsAppUrl(pathname, isEnglish ? "en" : "pt", "contacto"),
-      isLink: true,
-    },
-    ...(hasCal
-      ? [
-          {
-            label: isEnglish ? "Book a call" : "Marcar chamada",
-            value: isEnglish ? `${durations} minutes, no commitment` : `${durations} minutos, sem compromisso`,
-            note: isEnglish
-              ? "Pick a time that suits you"
-              : "Escolha o horário que lhe der mais jeito",
-            icon: (
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24">
-                <rect width="18" height="18" x="3" y="4" rx="2" />
-                <path d="M16 2v4M8 2v4M3 10h18" />
-              </svg>
-            ),
-            bgClass: "bg-highlight text-accent-ink border-accent-ink",
-            href: CAL_EVENTS[0]?.url,
-            isLink: true,
-            onSelect: () => selectTab("chamada", true),
-          },
-        ]
-      : []),
-    {
-      label: t.contact.locationLabel,
-      value: t.contact.location,
-      note: t.contact.locationNote,
-      icon: (
-        <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24">
-          <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-          <circle cx="12" cy="10" r="3" />
-        </svg>
-      ),
-      bgClass: "bg-surface-2 text-ink border-line",
-      href: undefined,
-      isLink: false,
-    },
-  ];
-
-  const socialLinks = [
-    {
-      label: "WhatsApp",
-      icon: <WhatsAppIcon className="w-4 h-4" />,
-      href: getWhatsAppUrl(pathname, isEnglish ? "en" : "pt", "contacto"),
-    },
-    {
-      label: "LinkedIn",
-      icon: <LinkedInIcon className="w-4 h-4" />,
-      href: SOCIAL_LINKS.linkedin,
-    },
-    {
-      label: "GitHub",
-      icon: <GitHubIcon className="w-4 h-4" />,
-      href: SOCIAL_LINKS.github,
-    },
-  ];
+  const c = isEnglish
+    ? {
+        kicker: "Contact",
+        title: ["Tell me about", "your project."],
+        lead: "I reply within 24 hours, with an honest answer.",
+        copy: "Copy",
+        copied: "Copied ✓",
+        call: "Call",
+        callValue: `Book ${durations} minutes`,
+        networks: "Elsewhere",
+        message: "Send a message",
+        book: "Book a call",
+        tabsLabel: "How would you like to get in touch?",
+        pick: "Pick a day and time",
+        pickSub: "No commitment. We talk about your site or project and what the next step could be. You get the confirmation by email.",
+        faq: "Questions.",
+        statement: "A message arrives. I reply within 24 hours and, if it makes sense, you get a proposal with a fixed price.",
+      }
+    : {
+        kicker: "Contacto",
+        title: ["Conte-me sobre", "o seu projeto."],
+        lead: "Respondo em menos de 24 horas, com uma resposta honesta.",
+        copy: "Copiar",
+        copied: "Copiado ✓",
+        call: "Chamada",
+        callValue: `Marcar ${durations} minutos`,
+        networks: "Noutros sítios",
+        message: "Enviar mensagem",
+        book: "Marcar chamada",
+        tabsLabel: "Como prefere falar comigo?",
+        pick: "Escolha o dia e a hora",
+        pickSub: "Sem compromisso. Falamos do seu site ou projeto e do que pode ser o próximo passo. Recebe a confirmação por email.",
+        faq: "Perguntas.",
+        statement: "Uma mensagem chega. Respondo em menos de 24 horas e, se fizer sentido, recebe uma proposta com preço fechado.",
+      };
 
   return (
-    <div className="pb-20 lg:pb-28">
-      {/* Cabeçalho da Página */}
-      <PageIntro
-        eyebrow={t.contact.badge}
-        title={t.contact.title}
-        description={t.contact.description}
-        aside={
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            {hasCal && (
-              <button
-                type="button"
-                onClick={() => selectTab("chamada", true)}
-                className="inline-flex min-h-[52px] cursor-pointer items-center gap-2 rounded-full border-[1.5px] border-accent-ink bg-highlight px-7 font-semibold text-accent-ink transition-transform hover:scale-105"
-              >
-                {isEnglish ? "Book a call" : "Marcar chamada"} →
-              </button>
-            )}
-            <a
-              href={getWhatsAppUrl(pathname, isEnglish ? "en" : "pt", "contacto")}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[52px] items-center gap-2 rounded-full border-[1.5px] border-ink px-7 font-semibold text-ink no-underline transition-colors hover:bg-ink hover:text-bg"
-            >
-              <WhatsAppIcon className="h-4 w-4" />
-              WhatsApp
-            </a>
-          </div>
-        }
-      />
+    <div className="cl">
+      <section className="page-hero wrap" data-load>
+        <p className="kicker rv">{c.kicker}</p>
+        <Lines as="h1" lines={c.title} />
+        <p className="lead rv" style={{ ["--i" as string]: 3 }}>
+          {c.lead}
+        </p>
+      </section>
 
-      <div className="container-page">
-      {/* Grelha Principal: Canais à Esquerda + Formulário à Direita */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start relative z-10">
-        {/* Coluna Esquerda: Canais de Contacto */}
-        <div className="lg:col-span-5 flex flex-col gap-6">
-          {/* Canais de Contacto — 3 cards com mesma altura visual */}
-          <div className="grid grid-cols-1 gap-5">
-            {contactMethods.map((method) => (
-              <div
-                key={method.label}
-                className="theme-card flex items-start gap-4 border-[1.5px] border-ink bg-surface p-6"
-              >
-                <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full border ${method.bgClass}`}>
-                  {method.icon}
-                </div>
-                <div className="min-w-0 flex-1">
-                  <span className="mb-1 block font-mono text-xs text-muted">{method.label}</span>
-                  {method.onSelect ? (
-                    <button
-                      type="button"
-                      onClick={method.onSelect}
-                      className="block max-w-full cursor-pointer truncate text-left font-heading text-xl font-semibold text-ink underline decoration-transparent underline-offset-4 transition-colors hover:decoration-ink"
-                    >
-                      {method.value} →
-                    </button>
-                  ) : method.isLink ? (
-                    <a
-                      href={method.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="block truncate font-heading text-xl font-semibold text-ink underline decoration-transparent underline-offset-4 transition-colors hover:decoration-ink"
-                    >
-                      {method.value}
+      <section className="wrap" style={{ paddingTop: 0 }} data-load>
+        <div className="cgrid">
+          <div className="rv" style={{ ["--i" as string]: 4 }}>
+            <div className="channels">
+              <div className="channel">
+                <div>
+                  <small>Email</small>
+                  <b>
+                    <a href={`mailto:${SITE_CONFIG.email}`} style={{ textDecoration: "none" }}>
+                      {SITE_CONFIG.email}
                     </a>
-                  ) : (
-                    <span className="block truncate font-heading text-xl font-semibold text-ink">{method.value}</span>
-                  )}
-                  <span className="mt-2 block text-sm leading-relaxed text-muted">{method.note}</span>
+                  </b>
+                </div>
+                <button type="button" onClick={copyEmail} aria-live="polite">
+                  {copied ? c.copied : c.copy}
+                </button>
+              </div>
+              <a className="channel" href={whatsapp} target="_blank" rel="noopener noreferrer">
+                <div>
+                  <small>WhatsApp</small>
+                  <b>{SITE_CONFIG.phone}</b>
+                </div>
+                <span className="arrow" aria-hidden="true">
+                  →
+                </span>
+              </a>
+              {hasCal ? (
+                <button
+                  type="button"
+                  className="channel"
+                  style={{ width: "100%", background: "none", border: 0, borderBottom: "1px solid var(--line)", cursor: "pointer", textAlign: "left" }}
+                  onClick={() => selectTab("chamada", true)}
+                >
+                  <div>
+                    <small>{c.call}</small>
+                    <b>{c.callValue}</b>
+                  </div>
+                  <span className="arrow" aria-hidden="true">
+                    →
+                  </span>
+                </button>
+              ) : null}
+              <div className="channel">
+                <div>
+                  <small>{t.contact.locationLabel}</small>
+                  <b>{t.contact.location}</b>
                 </div>
               </div>
-            ))}
-
-          {/* Redes Profissionais */}
-          <div className="rounded-[28px] border-[1.5px] border-ink bg-surface p-6">
-            <span className="mb-3 block font-mono text-xs text-muted">{t.contact.networksLabel}</span>
-            <div className="flex flex-wrap items-center gap-2">
-              {socialLinks.map((social) => (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex min-h-[44px] items-center gap-2 rounded-full border-[1.5px] border-ink px-4 text-sm font-semibold text-ink no-underline transition-colors hover:bg-ink hover:text-bg"
-                  aria-label={social.label}
-                >
-                  {social.icon}
-                  <span>{social.label}</span>
-                </a>
-              ))}
             </div>
+            <p className="muted" style={{ marginTop: "1.5rem", fontSize: ".875rem", display: "flex", gap: "1.25rem", flexWrap: "wrap" }}>
+              <span>{c.networks}:</span>
+              <a className="link" href={SOCIAL_LINKS.linkedin} target="_blank" rel="noopener noreferrer">
+                LinkedIn
+              </a>
+              <a className="link" href={SOCIAL_LINKS.github} target="_blank" rel="noopener noreferrer">
+                GitHub
+              </a>
+            </p>
           </div>
 
-          {/* FAQ Rápida */}
-          <div className="code-surface rounded-[28px] bg-[var(--code-bg)] p-6 text-[var(--code-ink)]">
-            <h3 className="m-0 mb-4 font-heading text-xl font-semibold text-inherit">{t.contact.faqTitle}</h3>
-            <div className="space-y-3 text-sm leading-relaxed text-[var(--code-muted)]">
-              {t.contact.faq.map((item, i) => (
-                <div key={i} className={i > 0 ? "border-t border-[var(--code-line)] pt-3" : undefined}>
-                  <p className="font-semibold text-[var(--code-ink)]">{item.q}</p>
-                  <p className="mt-1">{item.a}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-        </div>
-
-        {/* Coluna Direita: Formulário Interativo */}
-        <div className="lg:col-span-7 min-w-0">
-          <ScrollReveal direction="up" distance={30} delay={0.2} scale={0.98}>
-            <div id="contacto-painel" className="scroll-mt-24">
-              {hasCal && (
-                <div
-                  role="tablist"
-                  aria-label={isEnglish ? "How would you like to get in touch?" : "Como prefere falar comigo?"}
-                  className="mb-4 grid grid-cols-2 gap-1 rounded-full border-[1.5px] border-ink bg-surface p-1"
-                >
-                  {(
-                    [
-                      { id: "mensagem", label: isEnglish ? "Send a message" : "Enviar mensagem" },
-                      { id: "chamada", label: isEnglish ? "Book a call" : "Marcar chamada" },
-                    ] as const
-                  ).map((item) => {
-                    const active = tab === item.id;
-                    return (
-                      <button
-                        key={item.id}
-                        type="button"
-                        role="tab"
-                        id={`aba-${item.id}`}
-                        aria-selected={active}
-                        aria-controls={`painel-${item.id}`}
-                        onClick={() => selectTab(item.id)}
-                        className={`cursor-pointer rounded-full px-4 py-3 font-body text-label font-semibold transition-colors ${
-                          active ? "bg-highlight text-accent-ink" : "text-ink-2 hover:bg-surface-2"
-                        }`}
-                      >
-                        {item.label}
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-
-              {tab === "chamada" && hasCal ? (
-                <div
-                  role="tabpanel"
-                  id="painel-chamada"
-                  aria-labelledby="aba-chamada"
-                  className="rounded-[28px] border-[1.5px] border-ink bg-surface p-5 sm:p-8"
-                >
-                  <h2 className="font-heading text-h3 font-semibold text-ink">
-                    {isEnglish ? "Pick a day and time" : "Escolha o dia e a hora"}
-                  </h2>
-                  <p className="mt-2 mb-5 max-w-[56ch] font-body text-sm text-ink-2">
-                    {isEnglish
-                      ? "No commitment. We talk about your site or project and what the next step could be. You get the confirmation by email."
-                      : "Sem compromisso. Falamos do seu site ou projeto e do que pode ser o próximo passo. Recebe a confirmação por email."}
+          <div id="contacto-painel" className="rv scroll-mt-24" style={{ ["--i" as string]: 1, minWidth: 0 }}>
+            {hasCal ? (
+              <div style={{ marginBottom: "1rem" }}>
+                <Tabs
+                  items={[
+                    { id: "mensagem" as Tab, label: c.message },
+                    { id: "chamada" as Tab, label: c.book },
+                  ]}
+                  value={tab}
+                  onChange={(v) => selectTab(v)}
+                  label={c.tabsLabel}
+                />
+              </div>
+            ) : null}
+            {tab === "chamada" && hasCal ? (
+                <div className="form">
+                  <h2 style={{ fontSize: "1.375rem" }}>{c.pick}</h2>
+                  <p className="muted" style={{ marginTop: ".5rem", marginBottom: "1.25rem", fontSize: ".9375rem" }}>
+                    {c.pickSub}
                   </p>
                   <CallBooking events={CAL_EVENTS} />
                 </div>
               ) : (
-                <div
-                  role={hasCal ? "tabpanel" : undefined}
-                  id="painel-mensagem"
-                  aria-labelledby={hasCal ? "aba-mensagem" : undefined}
-                >
-                  <ContactForm />
-                </div>
+                <ContactForm />
               )}
-            </div>
-          </ScrollReveal>
+          </div>
         </div>
-      </div>
+      </section>
 
-      {/* Checklist de conversão: por baixo do formulário */}
       <ChecklistOffer />
-      </div>
-      <Statement pt="Uma mensagem chega. Respondo em menos de 24 horas, digo-lhe com honestidade se faz sentido avançar e, se fizer, recebe uma proposta com preço fechado." en="A message arrives. I reply within 24 hours, tell you honestly whether it makes sense to go ahead and, if it does, you get a proposal with a fixed price." />
+
+      <section className="wrap" style={{ paddingTop: 0 }}>
+        <Head title={[c.faq]} center />
+        <Faq items={t.contact.faq.map((f) => ({ q: f.q, a: f.a }))} />
+      </section>
+
+      <section className="statement wrap">
+        <Words text={c.statement} />
+      </section>
     </div>
   );
 }

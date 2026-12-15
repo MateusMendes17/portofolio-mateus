@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 
 function toNumber(value: string): number {
@@ -8,10 +8,45 @@ function toNumber(value: string): number {
   return Number.isFinite(n) && n >= 0 ? n : 0;
 }
 
+/** Número que desliza até ao novo valor quando os campos mudam. */
+function useTween(target: number) {
+  const [shown, setShown] = useState(target);
+  const from = useRef(target);
+  useEffect(() => {
+    const dur = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 600;
+    const start = from.current;
+    const t0 = performance.now();
+    let raf = 0;
+    const step = (t: number) => {
+      const p = dur ? Math.min(1, (t - t0) / dur) : 1;
+      const v = start + (target - start) * (1 - Math.pow(1 - p, 3));
+      from.current = v;
+      setShown(v);
+      if (p < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [target]);
+  return shown;
+}
+
+type Field = {
+  key: string;
+  label: string;
+  hint: string;
+  value: string;
+  set: (v: string) => void;
+  min: number;
+  max: number;
+  step: number;
+  suffix?: string;
+};
+
 /**
  * Simulação simples: quanto vale melhorar a conversão do site.
- * Os três valores são do próprio visitante; a conta é só visitas × taxa × valor.
+ * Os valores são do próprio visitante; a conta é só visitas × taxa × valor.
  * Não usa estatísticas externas nem promete resultados.
+ * Cada campo tem um controlo deslizante e continua a aceitar texto.
  */
 export function LossCalculator() {
   const { isEnglish } = useLanguage();
@@ -31,73 +66,115 @@ export function LossCalculator() {
   const extraClients = Math.max(0, clientsAfter - clientsNow);
   const extraMonth = extraClients * val;
 
-  const fmtEur = (n: number) =>
-    new Intl.NumberFormat(isEnglish ? "en-GB" : "pt-PT", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(n);
-  const fmtNum = (n: number) =>
-    new Intl.NumberFormat(isEnglish ? "en-GB" : "pt-PT", { maximumFractionDigits: 1 }).format(n);
+  const yearShown = useTween(extraMonth * 12);
+  const monthShown = useTween(extraMonth);
 
-  const field = (key: string, label: string, hint: string, val: string, set: (v: string) => void, suffix?: string) => (
-    <div>
-      <label htmlFor={`${id}-${key}`} className="block font-body text-label font-medium text-ink">
-        {label}
-      </label>
-      <div className="mt-2 flex border border-line bg-bg focus-within:border-ink">
-        <input
-          id={`${id}-${key}`}
-          inputMode="decimal"
-          value={val}
-          onChange={(e) => set(e.target.value)}
-          className="min-w-0 flex-1 bg-transparent px-4 py-2.5 font-body text-sm tabular-nums text-ink outline-none"
-        />
-        {suffix && <span className="flex items-center px-3 font-body text-sm text-muted">{suffix}</span>}
-      </div>
-      <p className="mt-1 font-body text-micro text-muted">{hint}</p>
-    </div>
-  );
+  const locale = isEnglish ? "en-GB" : "pt-PT";
+  const fmtEur = (n: number) =>
+    new Intl.NumberFormat(locale, { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(n);
+  const fmtNum = (n: number) => new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(n);
+
+  const fields: Field[] = [
+    { key: "v", label: isEnglish ? "Visits per month" : "Visitas por mês", hint: isEnglish ? "From Google Analytics or similar" : "Do Google Analytics ou semelhante", value: visits, set: setVisits, min: 100, max: 20000, step: 100 },
+    { key: "c", label: isEnglish ? "Current conversion" : "Conversão atual", hint: isEnglish ? "Visitors who contact/buy" : "Visitantes que contactam/compram", value: current, set: setCurrent, min: 0.1, max: 10, step: 0.1, suffix: "%" },
+    { key: "t", label: isEnglish ? "Conversion you aim for" : "Conversão pretendida", hint: isEnglish ? "Your own goal" : "Um objetivo seu", value: target, set: setTarget, min: 0.1, max: 10, step: 0.1, suffix: "%" },
+    { key: "e", label: isEnglish ? "Value per client" : "Valor por cliente", hint: isEnglish ? "Average revenue" : "Receita média", value: value, set: setValue, min: 10, max: 2000, step: 10, suffix: "€" },
+  ];
+
+  const most = Math.max(clientsNow, clientsAfter, 1);
 
   return (
-    <div className="border border-line bg-surface p-6 sm:p-8">
-      <span className="font-body text-label uppercase tracking-[0.14em] text-muted">
-        {isEnglish ? "Simulator" : "Simulador"}
-      </span>
-      <h2 className="mt-2 font-heading text-h3 font-semibold text-ink">
-        {isEnglish ? "What is a better-converting website worth to you?" : "Quanto vale ao seu negócio um site que converte melhor?"}
-      </h2>
-      <p className="mt-2 max-w-[60ch] font-body text-sm text-ink-2">
-        {isEnglish
-          ? "Fill in your own numbers. The maths is only visitors × conversion rate × value per client."
-          : "Preencha com os seus números. A conta é só visitas × taxa de conversão × valor por cliente."}
-      </p>
+    <div className="sim">
+      <div className="sim-in">
+        <p className="sim-kicker">{isEnglish ? "Simulator" : "Simulador"}</p>
+        <h2 className="sim-title">
+          {isEnglish ? "What is a better-converting website worth to you?" : "Quanto vale ao seu negócio um site que converte melhor?"}
+        </h2>
+        <p className="sim-lead">
+          {isEnglish
+            ? "Drag or type your own numbers. The maths is only visitors × conversion rate × value per client."
+            : "Arraste ou escreva os seus números. A conta é só visitas × taxa de conversão × valor por cliente."}
+        </p>
 
-      <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {field("v", isEnglish ? "Visits per month" : "Visitas por mês", isEnglish ? "From Google Analytics or similar" : "Do Google Analytics ou semelhante", visits, setVisits)}
-        {field("c", isEnglish ? "Current conversion" : "Conversão atual", isEnglish ? "Visitors who contact/buy" : "Visitantes que contactam/compram", current, setCurrent, "%")}
-        {field("t", isEnglish ? "Conversion you aim for" : "Conversão pretendida", isEnglish ? "Your own goal" : "Um objetivo seu", target, setTarget, "%")}
-        {field("e", isEnglish ? "Value per client" : "Valor por cliente", isEnglish ? "Average revenue" : "Receita média", value, setValue, "€")}
+        <div className="sim-fields">
+          {fields.map((f) => {
+            const n = toNumber(f.value);
+            const pct = Math.min(100, Math.max(0, ((n - f.min) / (f.max - f.min)) * 100));
+            return (
+              <div key={f.key} className="sim-field">
+                <div className="sim-row">
+                  <label htmlFor={`${id}-${f.key}`}>{f.label}</label>
+                  <span className="sim-num">
+                    <input
+                      id={`${id}-${f.key}`}
+                      inputMode="decimal"
+                      value={f.value}
+                      onChange={(e) => f.set(e.target.value)}
+                      aria-describedby={`${id}-${f.key}-h`}
+                    />
+                    {f.suffix && <span aria-hidden="true">{f.suffix}</span>}
+                  </span>
+                </div>
+                <input
+                  type="range"
+                  className="sim-range"
+                  min={f.min}
+                  max={f.max}
+                  step={f.step}
+                  value={Math.min(f.max, Math.max(f.min, n))}
+                  onChange={(e) => f.set(e.target.value)}
+                  style={{ ["--p" as string]: `${pct}%` }}
+                  aria-label={f.label}
+                />
+                <p id={`${id}-${f.key}-h`} className="sim-hint">
+                  {f.hint}
+                </p>
+              </div>
+            );
+          })}
+        </div>
       </div>
 
-      <div className="mt-6 grid gap-px border border-line bg-line sm:grid-cols-3" role="status" aria-live="polite">
-        <div className="bg-bg p-4">
-          <p className="font-heading text-2xl font-semibold tabular-nums text-ink">{fmtNum(clientsNow)}</p>
-          <p className="mt-1 font-body text-micro text-muted">{isEnglish ? "clients per month now" : "clientes por mês atualmente"}</p>
-        </div>
-        <div className="bg-bg p-4">
-          <p className="font-heading text-2xl font-semibold tabular-nums text-ink">+{fmtNum(extraClients)}</p>
-          <p className="mt-1 font-body text-micro text-muted">{isEnglish ? "extra clients per month at your goal" : "clientes extra por mês no seu objetivo"}</p>
-        </div>
-        <div className="bg-bg p-4">
-          <p className="font-heading text-2xl font-semibold tabular-nums text-ink">{fmtEur(extraMonth)}</p>
-          <p className="mt-1 font-body text-micro text-muted">
-            {isEnglish ? `per month (${fmtEur(extraMonth * 12)} per year)` : `por mês (${fmtEur(extraMonth * 12)} por ano)`}
-          </p>
-        </div>
-      </div>
-
-      <p className="mt-3 font-body text-micro leading-relaxed text-muted">
+      <p className="sr-only" role="status" aria-live="polite">
         {isEnglish
-          ? "A simulation, not a promise: the result depends on your business, traffic and offer."
-          : "É uma simulação, não uma promessa: o resultado depende do seu negócio, tráfego e oferta."}
+          ? `${fmtEur(extraMonth * 12)} more per year, ${fmtEur(extraMonth)} per month`
+          : `${fmtEur(extraMonth * 12)} a mais por ano, ${fmtEur(extraMonth)} por mês`}
       </p>
+      <div className="sim-out" aria-hidden="true">
+        <p className="sim-out-k">{isEnglish ? "More per year, at your goal" : "A mais por ano, no seu objetivo"}</p>
+        <p className="sim-big">{fmtEur(yearShown)}</p>
+        <p className="sim-month">
+          {isEnglish ? `${fmtEur(monthShown)} per month` : `${fmtEur(monthShown)} por mês`} ·{" "}
+          {isEnglish ? `+${fmtNum(extraClients)} clients a month` : `+${fmtNum(extraClients)} clientes por mês`}
+        </p>
+
+        <ul className="sim-bars">
+          <li>
+            <span>{isEnglish ? "Today" : "Hoje"}</span>
+            <i>
+              <b style={{ transform: `scaleX(${clientsNow / most})` }} />
+            </i>
+            <em>
+              {fmtNum(clientsNow)} {isEnglish ? "clients/month" : "clientes/mês"}
+            </em>
+          </li>
+          <li className="goal">
+            <span>{isEnglish ? "At your goal" : "No objetivo"}</span>
+            <i>
+              <b style={{ transform: `scaleX(${clientsAfter / most})` }} />
+            </i>
+            <em>
+              {fmtNum(clientsAfter)} {isEnglish ? "clients/month" : "clientes/mês"}
+            </em>
+          </li>
+        </ul>
+
+        <p className="sim-note">
+          {isEnglish
+            ? "A simulation, not a promise: the result depends on your business, traffic and offer."
+            : "É uma simulação, não uma promessa: o resultado depende do seu negócio, tráfego e oferta."}
+        </p>
+      </div>
     </div>
   );
 }

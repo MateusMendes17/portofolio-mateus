@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./clean.css";
 
 /* As variantes `dark:` seguem a classe .dark do next-themes (o botão de tema),
    não o tema do sistema. Blocos com .light dentro do escuro ficam claros. */
@@ -252,17 +253,15 @@
   --legacy-accent-text: var(--bg);
 }
 
-
 /* Foco de alto contraste em terminais, rodapés e overlays escuros. */
-.code-surface,
-.dark-surface {
+.code-surface {
   --focus: var(--code-focus);
 }
 
 /* ---------- Tailwind v4 theme tokens ---------- */
 @theme inline {
   /* Fontes */
-  --font-heading: var(--font-space-grotesk);
+  --font-heading: var(--font-inter);
   --font-body: var(--font-inter);
 
   /* Escala tipográfica */
@@ -455,21 +454,6 @@ textarea {
   outline-offset: var(--focus-ring-offset);
 }
 
-.focus-ring:focus-visible {
-  outline: var(--focus-ring-width) solid var(--focus);
-  outline-offset: var(--focus-ring-offset);
-}
-
-/* Índices horizontais sem barra visível. */
-.scrollbar-none {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-
-.scrollbar-none::-webkit-scrollbar {
-  display: none;
-}
-
 /* Scrollbar discreta, sem pills. */
 ::-webkit-scrollbar {
   width: 10px;
@@ -506,7 +490,6 @@ textarea {
   top: 0;
 }
 
-/* Utilitários de layout da nova direção. */
 /* Toda a largura com a mesma margem lateral da home e do cabeçalho das
    páginas, para as margens esquerdas baterem certo em ecrãs largos. */
 .container-page {
@@ -522,11 +505,6 @@ textarea {
   padding-block: var(--section);
 }
 
-.section-sm {
-  padding-block: var(--section-sm);
-}
-
-
 /* Entrada do hero: só opacity/transform, corre no compositor. O atraso vem de --d. */
 @keyframes rise {
   from {
@@ -540,22 +518,9 @@ textarea {
 }
 
 /* Sem opacity, para não atrasar o LCP das capas. */
-@keyframes rise-y {
-  from {
-    transform: translateY(28px);
-  }
-  to {
-    transform: translateY(0);
-  }
-}
 
 .rise {
   animation: rise 700ms var(--ease-out) both;
-  animation-delay: var(--d, 0ms);
-}
-
-.rise-y {
-  animation: rise-y 800ms var(--ease-out) both;
   animation-delay: var(--d, 0ms);
 }
 
@@ -563,458 +528,6 @@ textarea {
 
 .hairline {
   border-color: var(--line);
-}
-
-/* Mantém o paint fora do ecrã longe da main thread em páginas longas. */
-.cv-auto {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 900px;
-}
-
-/* ============================================================
-   PREVIEW DE PROJETOS
-   A capa é sempre visível. Ao ativar (hover, foco ou cartão
-   centrado em touch), entra a barra de browser e a captura longa
-   percorre a página a velocidade constante. A captura longa só é
-   pedida depois da primeira ativação.
-   ============================================================ */
-
-/* Barra de browser: overlay absoluto, por isso não altera a altura do cartão. */
-
-/* ============================================================
-   LEGACY — animações decorativas usadas até à Fase 4.
-   Serão removidas com a reescrita da home e das vistas.
-   ============================================================ */
-
-@keyframes border-beam {
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(360deg);
-  }
-}
-
-.animate-border-beam {
-  animation: border-beam 4s linear infinite;
-}
-
-.animate-border-beam-fast {
-  animation: border-beam 2.2s linear infinite;
-}
-
-/* ─── Laptop opening animation ─── */
-.laptop-perspective {
-  perspective: 1200px;
-  perspective-origin: 50% 50%;
-}
-
-.laptop-wrapper {
-  position: relative;
-  transform-style: preserve-3d;
-}
-
-.laptop-lid {
-  position: relative;
-  transform-origin: bottom center;
-  transform: rotateX(-90deg);
-  animation: laptop-open 2.5s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
-  transform-style: preserve-3d;
-}
-
-.laptop-lid-screen {
-  position: relative;
-  width: 100%;
-  backface-visibility: hidden;
-}
-
-.laptop-lid-back {
-  position: absolute;
-  inset: 0;
-  border-radius: 12px;
-  backface-visibility: hidden;
-  transform: rotateX(180deg);
-  background: linear-gradient(
-    180deg,
-    #3d3935 0%,
-    #4a4642 15%,
-    #3a3632 35%,
-    #2e2a28 60%,
-    #252220 85%,
-    #1e1b19 100%
-  );
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.08),
-    inset 0 -1px 0 rgb(0 0 0 / 0.3),
-    0 2px 20px rgb(0 0 0 / 0.5);
-  overflow: hidden;
-}
-
-.laptop-lid-back::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    135deg,
-    transparent 30%,
-    rgb(255 255 255 / 0.15) 45%,
-    rgb(255 255 255 / 0.05) 55%,
-    transparent 70%
-  );
-  pointer-events: none;
-}
-
-.laptop-base {
-  position: relative;
-  margin-top: -2px;
-  border-radius: 0 0 10px 10px;
-  transform-style: preserve-3d;
-  opacity: 0;
-  animation: laptop-base-in 0.6s ease-out 0s both;
-}
-
-.laptop-base-top {
-  position: relative;
-  height: 18px;
-  border-radius: 0 0 10px 10px;
-  background: linear-gradient(180deg, #3d342f 0%, #302823 40%, #2a2421 100%);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.05),
-    0 2px 8px rgb(0 0 0 / 0.4);
-  overflow: hidden;
-}
-
-.laptop-base-front {
-  height: 8px;
-  margin-top: -1px;
-  border-radius: 0 0 8px 8px;
-  background: linear-gradient(180deg, #252019 0%, #1a1612 100%);
-  box-shadow:
-    0 4px 16px rgb(0 0 0 / 0.5),
-    0 1px 4px rgb(0 0 0 / 0.4);
-}
-
-.laptop-hinge {
-  position: absolute;
-  top: 0;
-  left: 8%;
-  right: 8%;
-  height: 3px;
-  border-radius: 0 0 2px 2px;
-  background: linear-gradient(
-    to right,
-    transparent 0%,
-    rgb(0 0 0 / 0.3) 20%,
-    rgb(0 0 0 / 0.4) 50%,
-    rgb(0 0 0 / 0.3) 80%,
-    transparent 100%
-  );
-  z-index: 2;
-}
-
-.laptop-base-notch {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 50px;
-  height: 3px;
-  border-radius: 3px 3px 0 0;
-  background: rgb(255 255 255 / 0.04);
-}
-
-.laptop-screen-content {
-  opacity: 0;
-  animation: screen-fade-in 0.8s ease-out 2.2s both;
-}
-
-.laptop-screen-glow {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, rgb(255 255 255 / 0.1) 0%, transparent 50%);
-  opacity: 0;
-  animation: screen-glow-in 1s ease-out 2.5s both;
-  pointer-events: none;
-  z-index: 15;
-  border-radius: inherit;
-}
-
-.laptop-shadow {
-  position: absolute;
-  bottom: -20px;
-  left: 5%;
-  right: 5%;
-  height: 30px;
-  border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgb(0 0 0 / 0.25) 0%, transparent 70%);
-  opacity: 0;
-  animation: shadow-grow 1s ease-out 0.3s both;
-  pointer-events: none;
-}
-
-@keyframes laptop-open {
-  0% {
-    transform: rotateX(-90deg);
-  }
-  5% {
-    transform: rotateX(-90deg);
-  }
-  75% {
-    transform: rotateX(3deg);
-  }
-  100% {
-    transform: rotateX(0deg);
-  }
-}
-
-@keyframes laptop-base-in {
-  0% {
-    opacity: 0;
-    transform: scaleX(0.85);
-  }
-  100% {
-    opacity: 1;
-    transform: scaleX(1);
-  }
-}
-
-@keyframes screen-fade-in {
-  0% {
-    opacity: 0;
-    transform: scale(0.98);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes screen-glow-in {
-  0% {
-    opacity: 0;
-  }
-  50% {
-    opacity: 0.6;
-  }
-  100% {
-    opacity: 0.3;
-  }
-}
-
-@keyframes shadow-grow {
-  0% {
-    opacity: 0;
-    transform: scaleX(0.6);
-  }
-  100% {
-    opacity: 1;
-    transform: scaleX(1);
-  }
-}
-
-@media (min-width: 640px) {
-  .laptop-lid-back {
-    border-radius: 16px;
-  }
-  .laptop-base-top {
-    height: 22px;
-    border-radius: 0 0 14px 14px;
-  }
-  .laptop-base-front {
-    height: 10px;
-    border-radius: 0 0 12px 12px;
-  }
-  .laptop-base-notch {
-    width: 60px;
-    height: 4px;
-  }
-}
-
-@media (min-width: 1024px) {
-  .laptop-lid-back {
-    border-radius: 24px;
-  }
-  .laptop-base-top {
-    height: 26px;
-    border-radius: 0 0 18px 18px;
-  }
-  .laptop-base-front {
-    height: 12px;
-    border-radius: 0 0 16px 16px;
-  }
-  .laptop-base-notch {
-    width: 80px;
-    height: 5px;
-  }
-  .laptop-shadow {
-    bottom: -26px;
-    height: 40px;
-  }
-}
-
-@keyframes fade-in-up {
-  0% {
-    opacity: 0;
-    transform: translateY(24px) scale(0.97);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-.animate-fade-in-up {
-  animation: fade-in-up 0.7s cubic-bezier(0.25, 1, 0.5, 1) both;
-}
-
-@keyframes gradient-shift {
-  0%,
-  100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-}
-
-.animate-gradient-mesh {
-  background-size: 200% 200%;
-  animation: gradient-shift 12s ease-in-out infinite;
-}
-
-@keyframes shimmer-scan {
-  0% {
-    transform: translateX(-100%) skewX(-15deg);
-  }
-  100% {
-    transform: translateX(200%) skewX(-15deg);
-  }
-}
-
-.shimmer-scan {
-  position: relative;
-  overflow: hidden;
-}
-
-.shimmer-scan::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgb(255 255 255 / 0.04) 40%,
-    rgb(255 255 255 / 0.08) 50%,
-    rgb(255 255 255 / 0.04) 60%,
-    transparent 100%
-  );
-  transform: translateX(-100%) skewX(-15deg);
-  pointer-events: none;
-  border-radius: inherit;
-  transition: none;
-}
-
-.shimmer-scan:hover::after {
-  animation: shimmer-scan 0.8s ease-out forwards;
-}
-
-@keyframes morph-blob {
-  0%,
-  100% {
-    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
-  }
-  25% {
-    border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
-  }
-  50% {
-    border-radius: 50% 50% 40% 60% / 40% 50% 60% 50%;
-  }
-  75% {
-    border-radius: 40% 60% 50% 50% / 60% 40% 50% 60%;
-  }
-}
-
-.morph-blob {
-  animation: morph-blob 15s ease-in-out infinite;
-}
-
-@keyframes float-pulse {
-  0%,
-  100% {
-    transform: translateY(0) scale(1);
-    opacity: 0.6;
-  }
-  50% {
-    transform: translateY(-12px) scale(1.1);
-    opacity: 1;
-  }
-}
-
-.animate-float-pulse {
-  animation: float-pulse 4s ease-in-out infinite;
-}
-
-.perspective-container {
-  perspective: 1000px;
-  transform-style: preserve-3d;
-}
-
-@keyframes glow-ring {
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 rgb(215 255 63 / 0);
-  }
-  50% {
-    box-shadow: 0 0 0 8px rgb(215 255 63 / 0.1);
-  }
-}
-
-.animate-glow-ring {
-  animation: glow-ring 3s ease-in-out infinite;
-}
-
-.section-divider {
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    var(--accent) 20%,
-    var(--accent) 80%,
-    transparent 100%
-  );
-  opacity: 0.2;
-}
-
-@keyframes floating-drift {
-  0% {
-    transform: translate(0, 0) rotate(0deg) scale(1);
-  }
-  25% {
-    transform: translate(15px, -20px) rotate(25deg) scale(1.05);
-  }
-  50% {
-    transform: translate(-10px, -10px) rotate(-15deg) scale(0.97);
-  }
-  75% {
-    transform: translate(8px, 12px) rotate(10deg) scale(1.03);
-  }
-  100% {
-    transform: translate(0, 0) rotate(0deg) scale(1);
-  }
-}
-
-.floating-shape {
-  animation: floating-drift var(--dur, 22s) ease-in-out infinite;
-  will-change: transform;
-}
-
-.tilt-card-3d {
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  will-change: transform;
-}
-
-.tilt-card-3d:hover {
-  transform: translateY(-4px) scale(1.01);
 }
 
 /* ============================================================
@@ -1035,29 +548,6 @@ textarea {
     transition-duration: var(--duration-reduced) !important;
     scroll-behavior: auto !important;
   }
-
-  .shimmer-scan::after {
-    animation: none !important;
-  }
-
-  .tilt-card-3d:hover {
-    transform: none;
-  }
-}
-
-/* Logótipo por tema: a versão escura só aparece com a classe .dark. */
-.logo-light,
-.logo-dark {
-  display: block;
-}
-
-.logo-dark,
-.dark .logo-light {
-  display: none;
-}
-
-.dark .logo-dark {
-  display: block;
 }
 
 /* ---------- Scroll suave (Lenis, só desktop com rato) ----------
@@ -1076,123 +566,56 @@ html.lenis body {
   overscroll-behavior: contain;
 }
 
-/* ---------- Entradas do topo das páginas (redesign) ----------
-   Em CSS para começarem no primeiro paint, sem esperar pelo JavaScript
-   (o título do topo é o maior elemento visível e conta para o LCP). */
-@keyframes rd-rise {
-  from { opacity: 0; transform: translateY(32px); }
+/* ============================================================
+   REDESIGN "SUPER CLEAN" (2026-12) — design/redesign-clean/
+   Uma cor quase invisível: fundo quase branco, tinta, um cinzento e
+   uma hairline. O chartreuse fica só no ponto "vivo", no foco e no
+   brilho do topo (--dot). Os antigos preenchimentos chartreuse
+   (bg-highlight) passam a tinta: botões pretos com texto claro.
+   ============================================================ */
+:root,
+.light {
+  --bg: #fafaf9;
+  --surface: #f4f3f1;
+  --surface-2: #efeeeb;
+  --surface-hover: #eeedea;
+  --ink: #0a0a0a;
+  --ink-2: #3a3a3a;
+  --muted: #6b6b6b;
+  --line: #e7e5e4;
+  --line-strong: #a8a29e;
+  --accent: #0a0a0a;
+  --accent-hover: #262626;
+  --accent-soft: #f1f0ee;
+  --accent-ink: #fafaf9;
+  --accent-soft-ink: #0a0a0a;
+  --accent-button-border: transparent;
+  --state-border: #0a0a0a;
+  --focus: #0a0a0a;
+  --dot: #c6f432;
+  --code-bg: #0a0a0a;
+  --page-bg: #fafaf9;
 }
-@keyframes rd-line {
-  from { transform: translateY(105%); }
+.dark {
+  --bg: #0a0a0a;
+  --surface: #141414;
+  --surface-2: #1b1b1b;
+  --surface-hover: #181818;
+  --ink: #f5f5f4;
+  --ink-2: #d6d3d1;
+  --muted: #8f8f8f;
+  --line: #232323;
+  --line-strong: #57534e;
+  --accent: #f5f5f4;
+  --accent-hover: #d6d3d1;
+  --accent-soft: #1b1b1b;
+  --accent-ink: #0a0a0a;
+  --accent-soft-ink: #f5f5f4;
+  --state-border: #f5f5f4;
+  --focus: #c6f432;
+  --dot: #c6f432;
+  --code-bg: #0f0f0f;
+  --page-bg: #0a0a0a;
 }
-@keyframes rd-fade {
-  from { opacity: 0; }
-}
-.rd-rise {
-  animation: rd-rise 0.8s cubic-bezier(0.25, 0.1, 0.25, 1) both;
-  animation-delay: var(--d, 0ms);
-}
-.rd-line {
-  display: block;
-  animation: rd-line 0.8s cubic-bezier(0.25, 0.1, 0.25, 1) both;
-  animation-delay: var(--d, 0ms);
-}
-@media (prefers-reduced-motion: reduce) {
-  .rd-rise,
-  .rd-line {
-    animation: rd-fade 0.4s linear both;
-  }
-}
-
-/* ---------- Momentos com pin (redesign) ----------
-   As duas versões (com pin e estática) vão no HTML e o CSS escolhe qual se
-   vê: sem saltos de altura depois de carregar nem troca de árvore no React. */
-.pin-only {
-  display: none;
-}
-@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
-  .pin-only {
-    display: block;
-  }
-  .pin-fallback {
-    display: none;
-  }
-}
-
-/* ---------- Topo da home (redesign, 2.ª versão) ---------- */
-.rd-hero-grid {
-  background-image:
-    linear-gradient(var(--line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: 56px 56px;
-  opacity: 0.55;
-  mask-image: radial-gradient(ellipse 80% 70% at 70% 40%, #000 10%, transparent 75%);
-}
-/* Cartões que flutuam devagar (só transform). */
-@keyframes rd-float {
-  from { transform: translateY(0); }
-  to { transform: translateY(-8px); }
-}
-.rd-float {
-  animation: rd-float 3s ease-in-out infinite alternate;
-}
-@media (prefers-reduced-motion: reduce) {
-  .rd-float { animation: none; }
-}
-
-/* Camada de fundo dos topos: grelha + brilho, a desvanecer para o fundo
-   da página em baixo. Desempenho: sem mask-image nem filter: blur (obrigavam
-   a repintar a zona toda a cada frame de scroll); a camada fica isolada e
-   promovida (contain + translateZ) e o desvanecer é um gradiente por cima. */
-.rd-hero-bg {
-  position: absolute;
-  inset: 0;
-  z-index: -10;
-  overflow: hidden;
-  pointer-events: none;
-  contain: strict;
-  transform: translateZ(0);
-}
-.rd-hero-bg::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 45%;
-  background: linear-gradient(to bottom, transparent, var(--bg));
-}
-/* Brilho chartreuse sem filtro: gradiente radial (mesmo aspeto, custo quase nulo). */
-.rd-glow {
-  border-radius: 9999px;
-  background: radial-gradient(circle closest-side, var(--accent), transparent);
-}
-
-/* ---------- Efeitos ligados ao scroll em CSS (scroll-driven animations) ----------
-   Correm no compositor, sem JavaScript a cada frame. Sem suporte: ficam parados. */
-@keyframes rd-parallax {
-  from { transform: translateY(-7%); }
-  to { transform: translateY(7%); }
-}
-@keyframes rd-drift {
-  from { transform: translateY(var(--drift, 0px)); }
-  to { transform: translateY(calc(var(--drift, 0px) * -1)); }
-}
-.rd-parallax-frame,
-.rd-drift-frame {
-  view-timeline-name: --rd-view;
-}
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .rd-parallax {
-      animation: rd-parallax linear both;
-      animation-timeline: --rd-view;
-      will-change: transform;
-    }
-  }
-  @media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
-    .rd-drift {
-      animation: rd-drift linear both;
-      animation-timeline: --rd-view;
-      will-change: transform;
-    }
-  }
-}
+/* O marcador chartreuse antigo passa a ser só texto. */
+.home-hl { background: none !important; color: inherit !important; padding: 0 !important; }

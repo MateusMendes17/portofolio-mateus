@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mock · Contacto · Mateus Mendes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="mock.css" />
+<style>
+  .cgrid { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(2rem, 5vw, 6rem); align-items: start; }
+  @media (max-width: 860px) { .cgrid { grid-template-columns: 1fr; } }
+  .channels { border-top: 1px solid var(--line); }
+  .channel { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.5rem 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+  .channel small { display: block; color: var(--muted); font-size: .8125rem; }
+  .channel > div { min-width: 0; }
+  .channel b { font-weight: 500; font-size: 1.125rem; overflow-wrap: anywhere; }
+  .channel button, .channel .arrow { flex: none; }
+  .channel button { background: none; border: 0; color: var(--muted); cursor: pointer; font-size: .875rem; }
+  .channel button:hover { color: var(--ink); }
+  .form { padding: clamp(1.5rem, 1rem + 2vw, 2.5rem); border-radius: 24px; background: var(--soft); }
+  .progress { height: 2px; background: var(--line); margin: 1rem 0 2rem; }
+  .progress i { display: block; height: 100%; background: var(--ink); transform-origin: left; transition: transform .6s var(--ease); }
+  .choices { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+  .choice { text-align: left; padding: 1.1rem 1.2rem; border-radius: 14px; background: var(--bg); border: 0; box-shadow: inset 0 0 0 1px var(--line); cursor: pointer; transition: box-shadow .25s, transform .25s var(--ease); }
+  .choice:hover { transform: translateY(-2px); }
+  .choice[aria-pressed="true"] { box-shadow: inset 0 0 0 1.5px var(--ink); }
+  .choice b { display: block; font-weight: 500; }
+  .choice span { font-size: .8125rem; color: var(--muted); }
+  .form label { display: block; font-size: .875rem; margin: 1rem 0 .4rem; }
+  .form input, .form textarea { width: 100%; padding: .9rem 1rem; border-radius: 12px; border: 0; box-shadow: inset 0 0 0 1px var(--line); background: var(--bg); color: inherit; font: inherit; }
+  .form input:focus, .form textarea:focus { outline: none; box-shadow: inset 0 0 0 1.5px var(--ink); }
+  .nav-steps { display: flex; justify-content: space-between; margin-top: 2rem; }
+  .check { display: grid; grid-template-columns: 1.2fr 1fr; gap: 2rem; align-items: center; padding: clamp(2rem, 1.5rem + 2vw, 3rem); border-radius: 24px; box-shadow: inset 0 0 0 1px var(--line); }
+  .check > * { min-width: 0; }
+  @media (max-width: 760px) { .check { grid-template-columns: 1fr; padding: 1.5rem; } }
+</style>
+</head>
+<body>
+<div class="mock">MOCK · não publicado</div>
+<header>
+  <div class="wrap">
+    <a class="logo" href="mock.html">Mateus Mendes</a>
+    <nav class="main" aria-label="Principal"><a href="servicos.html" data-roll>Serviços</a><a href="projetos.html" data-roll>Projetos</a><a href="como-trabalho.html" data-roll>Como trabalho</a><a href="avaliador.html" data-roll>Avaliador</a></nav>
+    <div class="tools">
+      <span class="lang"><button aria-pressed="true">PT</button> / <button aria-pressed="false">EN</button></span>
+      <button id="theme" aria-label="Mudar tema">Escuro</button>
+      <a class="btn sm cta-top" href="contacto.html" data-roll>Pedir orçamento</a>
+      <button class="menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="mmenu"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+<div class="mmenu" id="mmenu" aria-hidden="true">
+  <nav aria-label="Menu"><a href="mock.html" style="--i:0"><span>01</span>Início</a><a href="servicos.html" style="--i:1"><span>02</span>Serviços</a><a href="projetos.html" style="--i:2"><span>03</span>Projetos</a><a href="como-trabalho.html" style="--i:3"><span>04</span>Como trabalho</a><a href="avaliador.html" style="--i:4"><span>05</span>Avaliador</a><a href="sobre.html" style="--i:5"><span>06</span>Sobre</a><a href="contacto.html" style="--i:6" aria-current="page"><span>07</span>Contacto</a></nav>
+  <div class="mm-foot">
+    <span class="lang"><button aria-pressed="true">PT</button> / <button aria-pressed="false">EN</button></span>
+    <button class="mm-theme" aria-label="Mudar tema">Tema escuro</button>
+  </div>
+  <a class="btn mm-cta" href="contacto.html">Pedir orçamento <span class="arrow">→</span></a>
+</div>
+<div class="mbar" aria-hidden="true"><a class="btn" href="contacto.html">Pedir orçamento</a><a class="btn ghost" href="#">WhatsApp</a></div>
+<main>
+
+  <section class="page-hero wrap" data-load>
+    <p class="kicker rv">Contacto</p>
+    <h1 class="lines"><span><span>Conte-me sobre</span></span><span><span style="--l:1">o seu projeto.</span></span></h1>
+    <p class="lead rv" style="--i:3">Respondo em menos de 24 horas, com uma resposta honesta.</p>
+  </section>
+  <section class="wrap" style="padding-top:0">
+    <div class="cgrid">
+      <div class="channels rv">
+        <div class="channel"><div><small>Email</small><b>mateusmm.dev@gmail.com</b></div><button data-copy="mateusmm.dev@gmail.com">Copiar</button></div>
+        <a class="channel" href="#"><div><small>WhatsApp</small><b>+351 917 810 763</b></div><span class="arrow">→</span></a>
+        <a class="channel" href="#"><div><small>Chamada</small><b>Marcar 15 minutos</b></div><span class="arrow">→</span></a>
+      </div>
+      <form class="form rv" style="--i:1" data-steps>
+        <span class="muted" style="font-size:.875rem" data-step-label>Passo 1 de 3</span>
+        <div class="progress"><i></i></div>
+        <div data-step><h3 style="font-size:1.375rem">O que precisa?</h3><div class="choices" style="margin-top:1.25rem"><button type="button" class="choice" aria-pressed="false"><b>Website</b><span>Empresa ou serviço</span></button><button type="button" class="choice" aria-pressed="false"><b>Loja online</b><span>Vender produtos</span></button><button type="button" class="choice" aria-pressed="false"><b>App web</b><span>Marcações, portal</span></button><button type="button" class="choice" aria-pressed="false"><b>Redesign</b><span>Melhorar o atual</span></button></div></div>
+        <div data-step hidden><h3 style="font-size:1.375rem">Conte-me mais</h3><label for="m">Mensagem</label><textarea id="m" rows="4" placeholder="O seu negócio e o que o site tem de fazer"></textarea></div>
+        <div data-step hidden><h3 style="font-size:1.375rem">Como lhe respondo?</h3><label for="n">Nome</label><input id="n" /><label for="e">Email</label><input id="e" type="email" /></div>
+        <div class="nav-steps"><button class="btn ghost sm" data-prev>Voltar</button><button class="btn sm" data-next><span data-roll>Continuar</span></button></div>
+      </form>
+    </div>
+  </section>
+  <section class="wrap" style="padding-top:0">
+    <div class="check rv" data-checklist>
+      <div>
+        <p class="muted" style="font-size:.875rem">Grátis · PDF</p>
+        <h2 class="big" style="margin-top:.75rem;font-size:clamp(1.75rem,1.3rem + 1.6vw,2.5rem)">Receba o checklist de conversão.</h2>
+        <p class="muted" style="margin-top:.75rem">12 pontos para rever o seu site hoje. Experimente os primeiros aqui.</p>
+        <form class="field nl" style="margin-top:1.5rem" novalidate><label class="sr" for="nl">Email</label><input id="nl" type="email" placeholder="O seu email" /><button class="btn sm" type="submit"><span data-roll>Receber</span><span class="arrow">→</span></button></form>
+        <p class="nl-done" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" /><path d="M7 12.5l3.2 3.2L17 9" /></svg><span>Enviado. Veja o seu email.</span></p>
+      </div>
+      <div class="doc">
+        <div class="doc-head"><b>Checklist de conversão</b><span class="muted" data-done>0 de 12</span></div>
+        <div class="doc-bar"><i></i></div>
+        <ul>
+          <li><button type="button" class="item" aria-pressed="false"><span class="box" aria-hidden="true"></span><span>O site abre em menos de 2,5 s no telemóvel</span></button></li><li><button type="button" class="item" aria-pressed="false"><span class="box" aria-hidden="true"></span><span>Diz o que faz e para quem no primeiro ecrã</span></button></li><li><button type="button" class="item" aria-pressed="false"><span class="box" aria-hidden="true"></span><span>Há um botão de contacto à vista</span></button></li><li><button type="button" class="item" aria-pressed="false"><span class="box" aria-hidden="true"></span><span>Tem prova real (projetos, avaliações)</span></button></li>
+          <li class="muted rest">+ 8 pontos no PDF</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section class="statement wrap"><p data-words>Uma mensagem chega. Respondo em menos de 24 horas e, se fizer sentido, recebe uma proposta com preço fechado.</p></section>
+</main>
+<footer><div class="wrap"><span>© 2026 Mateus Mendes · Lisboa</span><nav aria-label="Rodapé"><a href="mock.html">Início</a><a href="projetos.html">Projetos</a><a href="servicos.html">Serviços</a><a href="como-trabalho.html">Como trabalho</a><a href="avaliador.html">Avaliador</a><a href="sobre.html">Sobre</a><a href="contacto.html">Contacto</a><a href="#">Privacidade</a></nav></div></footer>
+<div class="follow" aria-hidden="true"><img alt="" src="../../public/projetos/torra-lusa/cover.webp" /></div>
+<script src="mock.js"></script>
+</body>
+</html>

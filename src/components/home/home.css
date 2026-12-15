@@ -6,19 +6,6 @@
    funcionam com a classe .dark do next-themes.
    ============================================================ */
 
-/* ---------- Fundo topográfico ---------- */
-.home-hero-bg {
-  background: url("/hero/topo-light.webp") center top / cover no-repeat;
-  animation: home-drift 30s ease-in-out infinite alternate;
-}
-.dark .home-hero-bg {
-  background-image: url("/hero/topo-dark.webp");
-}
-@keyframes home-drift {
-  from { transform: scale(1.08) translate(-1%, 1%); }
-  to { transform: scale(1) translate(1%, -1%); }
-}
-
 /* ---------- Nome com lente "raio-X" ----------
    Camada de base: o nome sólido, com entrada das letras de baixo.
    Lente: o mesmo texto em contorno sobre grelha técnica, recortado
@@ -166,7 +153,6 @@
   white-space: nowrap;
 }
 
-/* Marcador em texto corrido */
 /* Fica por baixo do texto da linha anterior (z-index -1 dentro de um
    contexto isolado), para o fundo não tapar títulos em duas linhas. */
 :where(*:has(> .home-hl)) { isolation: isolate; }
@@ -179,8 +165,6 @@
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
-
-/* Contorno de texto */
 
 /* ---------- Ponto "disponível" ---------- */
 .home-dot {
@@ -201,37 +185,6 @@
 }
 @keyframes home-ping { to { transform: scale(3); opacity: 0; } }
 
-/* ---------- Selo redondo ---------- */
-@keyframes home-spin { to { transform: rotate(360deg); } }
-
-/* ---------- Faixas ---------- */
-@keyframes home-marquee { to { transform: translateX(-50%); } }
-
-/* ---------- Linhas de projeto ---------- */
-
-/* ---------- Cartões de serviço ---------- */
-
-/* ---------- Avaliador ---------- */
-/* A linha fica na base de uma camada da altura do cartão, que sobe e desce
-   com transform (animar `top` contava como layout shift no Lighthouse).
-   O cartão-pai tem overflow: hidden. */
-.home-scan {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to bottom,
-    transparent calc(100% - 24px),
-    color-mix(in oklab, var(--accent) 30%, transparent) calc(100% - 2px),
-    var(--accent) calc(100% - 2px)
-  );
-  transform: translateY(-100%);
-  animation: home-scan 3.2s ease-in-out infinite;
-}
-@keyframes home-scan {
-  0%, 100% { transform: translateY(calc(-100% + 2px)); }
-  50% { transform: translateY(0); }
-}
-
 /* ---------- FAQ ---------- */
 .home-plus { transition: transform 0.45s var(--ease-out), background-color 0.3s, color 0.3s; }
 [aria-expanded="true"] .home-plus,
@@ -247,16 +200,12 @@
    Escuro: bloco chartreuse com texto escuro (inversão). */
 .home-contact { background: var(--code-bg); color: var(--code-ink); }
 .home-contact-muted { color: var(--code-muted); }
-.home-contact-accent { color: var(--accent); }
 .home-contact-line { border-color: rgb(241 239 230 / 0.25); }
 .dark .home-contact { background: var(--accent); color: var(--accent-ink); --focus: var(--accent-ink); }
 .dark .home-contact-muted { color: #3a3a36; }
-.dark .home-contact-accent { color: var(--accent-ink); text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.08em; }
 .dark .home-contact-line { border-color: rgb(11 11 12 / 0.25); }
 .home-contact-primary { background: var(--accent); color: var(--accent-ink); }
 .dark .home-contact-primary { background: var(--accent-ink); color: var(--accent); }
-.home-contact-cta { transition: letter-spacing 0.9s var(--ease-out); }
-.home-contact-cta:hover { letter-spacing: -0.01em; }
 
 /* ---------- Páginas interiores ----------
    O mesmo tema aplicado ao resto do site: cabeçalho com fundo
@@ -271,11 +220,6 @@
   background-image: url("/hero/topo-dark.webp");
   opacity: 0.7;
 }
-.theme-card {
-  border-radius: 28px;
-  transition: transform 0.5s var(--ease-out), box-shadow 0.5s, border-color 0.3s;
-}
-.theme-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-xl); }
 .theme-row { transition: background-color 0.4s var(--ease-out), color 0.4s; }
 .theme-row:hover { background: var(--accent); color: var(--accent-ink); }
 .theme-row:hover .text-muted,
@@ -284,13 +228,9 @@
 
 /* ---------- Movimento reduzido ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .home-hero-bg,
   .hero-name-letter,
   .hero-name-band::before,
-  .home-dot::after,
-  .home-scan { animation: none !important; }
-  .theme-card { transition: none !important; }
-  .theme-card:hover { transform: none; }
+  .home-dot::after { animation: none !important; }
 }
 
 /* ---------- FAQ (<details>) ----------
@@ -309,30 +249,6 @@
 
 .hero-name-base,
 .hero-name-lens-inner { display: block; }
-
-/* ---------- Transição entre páginas ---------- */
-/* Só depois da primeira navegação (classe posta pelo RouteCurtain), para
-   não atrasar o primeiro carregamento (LCP). */
-
-/* ---------- Cursor (desktop com rato) ---------- */
-
-/* ---------- Rodapé ----------
-   Claro: bloco escuro que continua o "Vamos falar?" da home.
-   Escuro: superfície ligeiramente mais clara com hairline, para se
-   distinguir do fundo quase preto. */
-.theme-footer {
-  background: var(--code-bg);
-  color: var(--code-ink);
-  border-top: 1px solid var(--code-line);
-}
-.dark .theme-footer { background: var(--surface); border-top-color: var(--line-strong); }
-.theme-footer-name {
-  font-size: clamp(3.5rem, 13.5vw, 15rem);
-  color: transparent;
-  -webkit-text-stroke: 1.5px var(--code-line);
-  transition: -webkit-text-stroke-color 0.6s var(--ease-out);
-}
-.theme-footer:hover .theme-footer-name { -webkit-text-stroke-color: var(--accent); }
 
 /* Variante compacta (palavras curtas, ex.: "404"): letras juntas. */
 .hero-name--compact .hero-name-row { justify-content: flex-start; }

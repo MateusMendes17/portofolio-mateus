@@ -86,15 +86,3 @@ export interface PerformanceData {
   opportunities: Array<{ id: string; title: string; savingsMs?: number }>;
   fetchedAt: string;
 }
-
-export interface AuditProgress {
-  step: string;
-  done: boolean;
-  message: string;
-}
-
-export interface NormalizedUrl {
-  url: string;
-  host: string;
-  protocol: "http:" | "https:";
-}

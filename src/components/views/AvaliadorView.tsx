@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useId, useEffect } from "react";
+import { useState, useRef, useId, useEffect, useMemo } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import { Button } from "@/components/ui/Button";
 import { ReportActions } from "@/components/audit/ReportActions";
@@ -9,8 +9,9 @@ import { CompareResults } from "@/components/audit/CompareResults";
 import { streamAudit } from "@/components/audit/streamAudit";
 import { SITE_CONFIG, SITE_URL } from "@/lib/constants";
 import type { AuditResult } from "@/lib/audit/types";
-import { Lines } from "@/components/motion/Scroll";
-import { ScoreCard } from "@/components/redesign/Collage";
+import { Lines as CleanLines, Roll } from "@/components/clean/Text";
+import { ReportDemo } from "@/components/clean/ReportDemo";
+import { CATEGORIES } from "@/lib/audit/scoring";
 import type { Strings } from "@/content/strings/pt";
 
 type ProgressItem = { step: string; message: string; done: boolean };
@@ -96,6 +97,22 @@ export function AvaliadorView({
   const [resultB, setResultB] = useState<AuditResult | null>(null);
   const [phase, setPhase] = useState(0);
   const [result, setResult] = useState<AuditResult | null>(null);
+  // Objeto estável: se mudasse a cada render, o relatório do topo recomeçava a animação.
+  const reportReal = useMemo(
+    () =>
+      result
+        ? {
+            url: result.url,
+            score: result.overallScore,
+            values: CATEGORIES.map((cat) => {
+              const c = result.categories.find((x) => x.category === cat);
+              return c && c.available !== false ? c.score : null;
+            }),
+            fixes: result.improvements.slice(0, 3).map((imp) => resolveKey(imp.titleKey, t) ?? imp.id),
+          }
+        : null,
+    [result, t],
+  );
   // Guarda-se a chave, não o texto: a mensagem segue o idioma mesmo que mude depois
   // (a análise automática do link partilhado arranca antes de o idioma carregar).
   const [error, setError] = useState<ErrorKey | "empty" | { text: string } | null>(null);
@@ -320,7 +337,7 @@ export function AvaliadorView({
   const mailtoUrl = `mailto:${SITE_CONFIG.email}?subject=${encodeURIComponent(mailtoSubject)}`;
 
   return (
-    <div className="pb-20 lg:pb-28">
+    <div className="cl">
       {/* ── Estilos de Impressão (PDF) ── */}
       <style jsx global>{`
         @media print {
@@ -347,154 +364,119 @@ export function AvaliadorView({
         }
       `}</style>
 
-      {/* ── Topo (tema do redesign): texto e cartão com os números deste site ── */}
-      <section className="relative isolate overflow-hidden" data-hide-print>
-        <div aria-hidden="true" className="rd-hero-bg">
-          <div className="rd-hero-grid absolute inset-0" />
-          <div className="pointer-events-none absolute top-[5%] right-[-12%] size-[min(70vw,680px)] rd-glow opacity-20" />
-        </div>
-        <div className="mx-auto grid max-w-[1320px] items-center gap-x-12 gap-y-12 px-[var(--gutter)] pt-[clamp(2.5rem,1.5rem+4vw,5.5rem)] pb-[clamp(1.5rem,1rem+2vw,3rem)] lg:grid-cols-[1fr_0.9fr]">
+      {/* ── Topo (redesign "super clean"): formulário real e relatório que se faz ao lado ── */}
+      <section className="page-hero wrap" data-load data-hide-print>
+        <div className="av-hero">
           <div>
-            <p className="rd-rise m-0 inline-flex items-center gap-2.5 rounded-full border border-line bg-surface/80 px-3.5 py-1.5 text-sm text-muted">
-              <span className="home-dot" aria-hidden="true" />
-              {a.hero.badge}
+            <p className="kicker rv">{a.hero.badge}</p>
+            <CleanLines as="h1" lines={isEnglish ? ["Check your website", "in seconds."] : ["Avalie o seu site", "em segundos."]} />
+            <p className="lead rv" style={{ ["--i" as string]: 3 }}>
+              {isEnglish
+                ? "Type the address and watch the report being made: a score from 0 to 100 and what to fix first."
+                : "Escreva o endereço e veja o relatório a ser feito: nota de 0 a 100 e o que corrigir primeiro."}
             </p>
-            <Lines onLoad as="h1" className="m-0 mt-6 max-w-[16ch] font-heading text-[clamp(2.375rem,1.5rem+3.2vw,4.25rem)] leading-[1.02] font-semibold tracking-[-0.04em] text-ink" lines={[a.hero.title]} />
-            <p className="rd-rise m-0 mt-6 max-w-[50ch] text-[clamp(1.0625rem,1rem+0.35vw,1.25rem)] leading-relaxed text-muted" style={{ "--d": "300ms" } as React.CSSProperties}>{a.hero.subtitle}</p>
-            <p className="rd-rise m-0 mt-5 flex items-center gap-2 font-mono text-xs text-muted" style={{ "--d": "380ms" } as React.CSSProperties}>
-              <span className="h-1.5 w-1.5 rounded-full bg-highlight ring-1 ring-ink/20" aria-hidden="true" />
-              {a.hero.privacyNote}
-            </p>
-          </div>
-          <div className="rd-rise" style={{ "--d": "250ms" } as React.CSSProperties}>
-            <ScoreCard />
-          </div>
-        </div>
-      </section>
-
-      {/* ── Formulário de Análise ── */}
-      <section className="container-page mt-10 lg:mt-12" data-hide-print>
-        <div className="dark relative overflow-hidden rounded-[28px] border border-line bg-surface p-6 text-ink sm:p-9">
-          <div className="home-scan pointer-events-none" aria-hidden="true" />
-          <form ref={formRef} onSubmit={handleSubmit} className="flex flex-col gap-4 sm:flex-row sm:items-end">
-            <div className="flex-1">
-              <label htmlFor="audit-url" className="block font-body text-label font-medium text-ink">
-                {a.form.urlLabel}
-              </label>
-              <div className="mt-2 relative">
+            <form ref={formRef} onSubmit={handleSubmit} className="rv" style={{ ["--i" as string]: 4 }} noValidate>
+              <div className="field">
+                <label htmlFor="audit-url" className="sr-only">
+                  {a.form.urlLabel}
+                </label>
                 <input
                   id="audit-url"
                   ref={inputRef}
                   type="url"
+                  inputMode="url"
                   value={url}
                   onChange={(e) => setUrl(e.target.value)}
                   placeholder={a.form.urlPlaceholder}
-                  className="w-full rounded-full border border-line bg-bg px-5 py-3.5 font-body text-sm text-ink placeholder:text-muted transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus)] disabled:opacity-60"
                   disabled={loading}
-                  required
                 />
+                <button className="btn sm" type="submit" disabled={loading}>
+                  {loading ? a.form.analyzing : <Roll>{a.form.submit}</Roll>}
+                </button>
               </div>
-            </div>
-            {compareMode && (
-              <div className="flex-1">
-                <label htmlFor="audit-url-b" className="block font-body text-label font-medium text-ink">
-                  {isEnglish ? "Competitor's address" : "Endereço do concorrente"}
-                </label>
-                <div className="mt-2">
+              {compareMode && (
+                <div className="field" style={{ marginTop: ".75rem" }}>
+                  <label htmlFor="audit-url-b" className="sr-only">
+                    {isEnglish ? "Competitor's address" : "Endereço do concorrente"}
+                  </label>
                   <input
                     id="audit-url-b"
                     type="url"
+                    inputMode="url"
                     value={urlB}
                     onChange={(e) => setUrlB(e.target.value)}
                     placeholder={isEnglish ? "https://competitor.com" : "https://concorrente.pt"}
-                    className="w-full rounded-full border border-line bg-bg px-5 py-3.5 font-body text-sm text-ink placeholder:text-muted transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus)] disabled:opacity-60"
                     disabled={loading}
-                    required
                   />
                 </div>
-              </div>
-            )}
-            <Button
-              type="submit"
-              size="lg"
-              disabled={loading}
-              className="w-full sm:w-auto font-medium shadow-xs"
-            >
-              {loading ? (
-                <span className="flex items-center gap-2">
-                  <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
-                  {a.form.analyzing}
-                </span>
-              ) : (
-                a.form.submit
               )}
-            </Button>
-          </form>
-
-          <label className="mt-4 inline-flex cursor-pointer items-center gap-2 font-body text-sm text-ink">
-            <input
-              type="checkbox"
-              checked={compareMode}
-              onChange={(e) => {
-                setCompareMode(e.target.checked);
-                setResultB(null);
-              }}
-              disabled={loading}
-            />
-            {isEnglish ? "Compare with a competitor's website" : "Comparar com o site de um concorrente"}
-          </label>
-
-          {/* Exemplos rápidos para testar */}
-          {!result && !loading && (
-            <div className="mt-4 flex flex-wrap items-center gap-2 pt-3 border-t border-line/60">
-              <span className="font-body text-micro text-muted">
-                {isEnglish ? "Try an example:" : "Experimente um exemplo:"}
-              </span>
-              {["https://dentilusa.vercel.app", SITE_URL].map((sample) => (
-                <button
-                  key={sample}
-                  type="button"
-                  onClick={() => setUrl(sample)}
-                  className="font-body text-micro text-ink underline decoration-line-strong underline-offset-2 hover:decoration-ink"
-                >
-                  {sample.replace("https://", "")}
-                </button>
-              ))}
-            </div>
-          )}
-
-          {saved && !result && !loading && (
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-[20px] border border-line bg-bg px-4 py-3 text-sm">
-              <span className="text-ink-2">
-                {isEnglish ? "Your last report:" : "O seu último relatório:"}{" "}
-                <strong className="font-semibold text-ink">{saved.result.url.replace(/^https?:\/\//, "")}</strong>{" "}
-                <span className="font-mono text-xs text-muted">({saved.result.overallScore}/100)</span>
-              </span>
+            </form>
+            <p className="muted rv" style={{ ["--i" as string]: 5, marginTop: "1rem", fontSize: ".875rem" }}>
+              {isEnglish ? "Home page only · " : "Só a página inicial · "}
               <button
                 type="button"
-                onClick={showSaved}
-                className="cursor-pointer rounded-full bg-highlight px-4 py-1.5 font-semibold text-accent-ink"
+                className="link"
+                style={{ background: "none", border: 0, padding: 0, cursor: "pointer", color: "inherit" }}
+                aria-pressed={compareMode}
+                disabled={loading}
+                onClick={() => {
+                  setCompareMode((v) => !v);
+                  setResultB(null);
+                }}
               >
-                {isEnglish ? "View again" : "Ver de novo"}
+                {compareMode
+                  ? isEnglish ? "analyse one site only" : "analisar só um site"
+                  : isEnglish ? "compare with a competitor" : "comparar com um concorrente"}
               </button>
-            </div>
-          )}
+            </p>
 
-          {errorText && (
-            <div
-              className="mt-4 rounded-[20px] border border-destructive/30 bg-destructive/5 p-4 font-body text-sm text-destructive"
-              role="alert"
-            >
-              <p className="font-semibold">{errorText}</p>
-              {(error === "blocked" || error === "invalidUrl" || error === "inaccessible") && (
-                <p className="mt-1 text-xs opacity-90">
-                  {isEnglish
-                    ? "Ensure the site is public and available via HTTP/HTTPS. Internal addresses and private networks are blocked for security."
-                    : "Certifique-se de que o website está público e acessível via HTTP/HTTPS. Endereços internos e IPs privados são bloqueados por segurança."}
-                </p>
-              )}
-            </div>
-          )}
+            {!result && !loading && (
+              <p className="muted" style={{ marginTop: ".75rem", fontSize: ".875rem", display: "flex", gap: ".75rem", flexWrap: "wrap" }}>
+                <span>{isEnglish ? "Try:" : "Experimente:"}</span>
+                {["https://dentilusa.vercel.app", SITE_URL].map((sample) => (
+                  <button
+                    key={sample}
+                    type="button"
+                    onClick={() => setUrl(sample)}
+                    className="link"
+                    style={{ background: "none", border: 0, padding: 0, cursor: "pointer", color: "var(--ink)" }}
+                  >
+                    {sample.replace("https://", "")}
+                  </button>
+                ))}
+              </p>
+            )}
+
+            {saved && !result && !loading && (
+              <p style={{ marginTop: "1rem", fontSize: ".875rem", display: "flex", gap: ".75rem", flexWrap: "wrap", alignItems: "baseline" }}>
+                <span className="muted">
+                  {isEnglish ? "Your last report:" : "O seu último relatório:"} {saved.result.url.replace(/^https?:\/\//, "")} ({saved.result.overallScore}/100)
+                </span>
+                <button type="button" onClick={showSaved} className="link" style={{ background: "none", border: 0, padding: 0, cursor: "pointer" }}>
+                  {isEnglish ? "View again" : "Ver de novo"}
+                </button>
+              </p>
+            )}
+
+            {errorText && (
+              <div className="mt-4 rounded-[16px] border border-destructive/30 bg-destructive/5 p-4 text-sm text-destructive" role="alert">
+                <p className="font-semibold">{errorText}</p>
+                {(error === "blocked" || error === "invalidUrl" || error === "inaccessible") && (
+                  <p className="mt-1 text-xs opacity-90">
+                    {isEnglish
+                      ? "Ensure the site is public and available via HTTP/HTTPS. Internal addresses and private networks are blocked for security."
+                      : "Certifique-se de que o website está público e acessível via HTTP/HTTPS. Endereços internos e IPs privados são bloqueados por segurança."}
+                  </p>
+                )}
+              </div>
+            )}
+            <p className="disc">{a.hero.privacyNote}</p>
+          </div>
+          <ReportDemo
+            typed={url}
+            loading={loading}
+            real={reportReal}
+          />
         </div>
       </section>
 
@@ -950,7 +932,7 @@ export function AvaliadorView({
       )}
 
       {/* ── Simulador: quanto vale converter melhor ── */}
-      <section className="container-page mt-16 lg:mt-20" data-hide-print>
+      <section className="wrap" data-hide-print>
         <LossCalculator />
       </section>
     </div>

@@ -1,151 +1,134 @@
 "use client";
 
+/* ============================================================
+   Sobre do redesign "super clean" (design/redesign-clean/sobre.html):
+   retrato, números a contar, frase que acende, "Como penso" e o
+   assistente (questionário real) que abre no próprio sítio.
+   ============================================================ */
+
 import Image from "next/image";
 import dynamic from "next/dynamic";
+import { useState } from "react";
+import { PROJECTS } from "@/content/projects";
 import { useLanguage } from "@/context/LanguageContext";
-import { Statement } from "@/components/redesign/Sections";
-import { CtaPanel } from "@/components/ui/CtaPanel";
-import { PageIntro } from "@/components/ui/PageIntro";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/ui/ScrollReveal";
-import { cn } from "@/lib/utils";
+import { ContactEnd, Head } from "@/components/clean/Blocks";
+import { Lines, Roll, Words } from "@/components/clean/Text";
+import { Count } from "@/components/clean/Widgets";
 
-/*
-  Componentes interativos pesados, carregados em separado (cada um é o seu
-  chunk). NÃO se usa `ssr: false`: nenhum deles toca em `window`/`document` no
-  render, e SSR-los mantém o conteúdo no HTML inicial. Sem SSR, cada um "nascia"
-  no cliente ~1s depois e empurrava a página — CLS de 0.75 em /sobre.
-*/
-const TechStackExplorer = dynamic(
-  () => import("@/components/interactive/TechStackExplorer").then((m) => m.TechStackExplorer)
-);
-const ProjectQuiz = dynamic(
-  () => import("@/components/interactive/ProjectQuiz").then((m) => m.ProjectQuiz)
-);
-const CodePhilosophyTerminal = dynamic(
-  () => import("@/components/interactive/CodePhilosophyTerminal").then((m) => m.CodePhilosophyTerminal)
-);
-const InteractiveStats = dynamic(
-  () => import("@/components/interactive/InteractiveStats").then((m) => m.InteractiveStats)
-);
+const ProjectQuiz = dynamic(() => import("@/components/interactive/ProjectQuiz").then((m) => m.ProjectQuiz));
 
-/* Pilares: superfície, chartreuse, invertido e superfície (como os serviços da home). */
-const PILLAR_STYLES = [
-  { cell: "md:col-span-2", card: "bg-surface text-ink border-[1.5px] border-ink" },
-  { cell: "md:row-span-2", card: "bg-highlight text-accent-ink" },
-  { cell: "", card: "bg-ink text-bg" },
-  { cell: "", card: "bg-surface text-ink border-[1.5px] border-ink" },
-];
+const COPY = {
+  pt: {
+    kicker: "Sobre",
+    title: ["Olá, sou", "o Mateus."],
+    lead: "Programador web freelance em Lisboa. Faço sites para pequenos negócios, porque é aí que um bom site faz mais diferença.",
+    stats: ["sites publicados", "horas para responder, no máximo", "% do código e domínio seus"],
+    statement: "Cada contacto conta. O dono de um pequeno negócio sabe o nome de cada cliente, e o site tem de estar à altura disso.",
+    think: "Como penso.",
+    rows: [
+      ["Resultados primeiro", "Cada secção existe para levar a um contacto."],
+      ["Sem peso a mais", "Código limpo, sem templates lentos."],
+      ["Sem intermediários", "Fala sempre com quem programa."],
+      ["Independência", "Fica com tudo e aprende a gerir."],
+    ],
+    quizTitle: ["Não sabe que tipo", "de site precisa?"],
+    quizSub: "Responda a 4 perguntas e o assistente recomenda a solução certa.",
+    quizCta: "Iniciar assistente",
+    contact: ["Vamos", "conversar?"] as [string, string],
+  },
+  en: {
+    kicker: "About",
+    title: ["Hi, I'm", "Mateus."],
+    lead: "Freelance web developer in Lisbon. I build sites for small businesses, because that's where a good site makes the biggest difference.",
+    stats: ["published sites", "hours to reply, at most", "% of the code and domain are yours"],
+    statement: "Every enquiry counts. A small business owner knows every customer by name, and the site has to live up to that.",
+    think: "How I think.",
+    rows: [
+      ["Results first", "Every section exists to lead to an enquiry."],
+      ["No extra weight", "Clean code, no slow templates."],
+      ["No middlemen", "You always talk to the developer."],
+      ["Independence", "You keep everything and learn to run it."],
+    ],
+    quizTitle: ["Not sure what kind", "of site you need?"],
+    quizSub: "Answer 4 questions and the assistant recommends the right solution.",
+    quizCta: "Start the assistant",
+    contact: ["Shall we", "talk?"] as [string, string],
+  },
+};
 
 export function SobreView() {
-  const { t } = useLanguage();
-
-  const pillars = t.about.methodology.pillars;
+  const { isEnglish } = useLanguage();
+  const c = isEnglish ? COPY.en : COPY.pt;
+  const [quiz, setQuiz] = useState(false);
 
   return (
-    <div className="pb-20 lg:pb-28">
-      {/* 1. Cabeçalho */}
-      <PageIntro
-        eyebrow={t.about.hero.badge}
-        title={t.about.hero.title}
-        description={
-          <>
-            {t.about.hero.introBefore}
-            <span className="home-hl font-semibold">Mateus Mendes</span>
-            {t.about.hero.introAfter}
-          </>
-        }
-        media={
-          <figure className="relative m-0 mx-auto mt-10 max-w-[420px] lg:mx-0 lg:mt-14 lg:ml-auto">
-            <div className="theme-card overflow-hidden border-[1.5px] border-ink bg-surface-2 shadow-[var(--shadow-xl)] lg:rotate-2">
-              <Image
-                src="/sobre/mateus-retrato.webp"
-                alt={t.about.photoAlt}
-                width={960}
-                height={1200}
-                priority
-                sizes="(min-width: 1024px) 420px, 90vw"
-                className="h-auto w-full"
-              />
-            </div>
-            {/* Autocolante como o selo da home. */}
-            <figcaption className="absolute -bottom-5 -left-4 rotate-[-6deg] rounded-full border-[1.5px] border-accent-ink bg-highlight px-4 py-2 font-mono text-sm font-semibold text-accent-ink shadow-[var(--shadow-lg)]">
-              {t.about.hero.photoCaption}
-            </figcaption>
-          </figure>
-        }
-      />
-
-      <div className="container-page flex flex-col gap-[var(--section)]">
-        {/* 2. Estatísticas */}
-        <section>
-          <h2 className="sr-only">{t.stats.sectionHeading}</h2>
-          <InteractiveStats />
-        </section>
-
-        {/* 3. Assistente (quiz) — destino de "Iniciar Assistente" na home. */}
-        <section id="assistente">
-          <ProjectQuiz />
-        </section>
-      </div>
-
-      <Statement pt="Faço sites para pequenos negócios porque é aí que um bom site faz mais diferença: cada contacto conta, e o dono sabe o nome de cada cliente." en="I build websites for small businesses because that is where a good site makes the biggest difference: every contact counts, and the owner knows each customer by name." />
-
-      {/* 4. Metodologia */}
-      <section className="px-[var(--gutter)] pt-[var(--section)]">
-        <ScrollReveal direction="up" distance={30}>
-          <SectionHeading
-            eyebrow={t.about.methodology.label}
-            title={t.about.methodology.title}
-            description={t.about.methodology.description}
-          />
-        </ScrollReveal>
-
-        <StaggerContainer className="mt-12 grid grid-cols-1 gap-5 md:auto-rows-[minmax(260px,auto)] md:grid-cols-3" stagger={0.1}>
-          {pillars.map((pillar, index) => (
-            <StaggerItem key={pillar.number} className={cn("min-h-0", PILLAR_STYLES[index]?.cell)}>
-              <div
-                className={cn(
-                  "theme-card flex h-full flex-col justify-between gap-6 p-8",
-                  PILLAR_STYLES[index]?.card
-                )}
-              >
-                <div>
-                  <span className="font-mono text-sm opacity-70">{pillar.number}</span>
-                  <h3 className="m-0 mt-4 font-heading text-[clamp(1.5rem,2.2vw,2rem)] leading-[1.05] font-semibold text-inherit">
-                    {pillar.title}
-                  </h3>
-                </div>
-                <p className="m-0 text-sm leading-relaxed opacity-80">{pillar.description}</p>
-              </div>
-            </StaggerItem>
-          ))}
-        </StaggerContainer>
+    <div className="cl">
+      <section className="page-hero wrap" data-load>
+        <div className="intro">
+          <div>
+            <p className="kicker rv">{c.kicker}</p>
+            <Lines as="h1" lines={c.title} />
+            <p className="lead rv" style={{ ["--i" as string]: 3 }}>
+              {c.lead}
+            </p>
+          </div>
+          <div className="portrait wipe">
+            <Image src="/sobre/mateus-retrato.webp" alt="Mateus Mendes" width={800} height={1000} sizes="(max-width: 800px) 360px, 520px" priority />
+          </div>
+        </div>
       </section>
 
-      <div className="container-page flex flex-col gap-[var(--section)] pt-[var(--section)]">
-        {/* 5. Tecnologias */}
-        <section>
-          <TechStackExplorer />
-        </section>
+      <section className="wrap" style={{ paddingTop: 0 }}>
+        <div className="stats">
+          {[PROJECTS.length, 24, 100].map((v, i) => (
+            <div key={i} className="stat rv" style={{ ["--i" as string]: i }}>
+              <b>
+                <Count value={v} />
+              </b>
+              <span>{c.stats[i]}</span>
+            </div>
+          ))}
+        </div>
+      </section>
 
-        {/* 6. Filosofia de código */}
-        <section>
-          <CodePhilosophyTerminal />
-        </section>
-      </div>
+      <section className="statement wrap">
+        <Words text={c.statement} />
+      </section>
 
-      {/* 7. CTA final */}
-      <div className="pt-[var(--section)]">
-        <CtaPanel
-          title={t.about.cta.title}
-          description={t.about.cta.description}
-          primaryHref="/contacto"
-          primaryLabel={t.common.startConversation}
-          secondaryHref="/servicos"
-          secondaryLabel={t.about.cta.secondary}
-        />
-      </div>
+      <section className="wrap" style={{ paddingTop: 0 }}>
+        <Head title={[c.think]} />
+        <div className="list">
+          {c.rows.map(([h, p], i) => (
+            <div key={h} className="row rv" style={{ ["--i" as string]: i }}>
+              <span className="n">{String(i + 1).padStart(2, "0")}</span>
+              <h3>{h}</h3>
+              <p>{p}</p>
+              <span />
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="assistente" className="wrap center" style={{ paddingTop: 0 }}>
+        <Lines className="big" lines={c.quizTitle} />
+        <p className="muted rv" style={{ margin: "1.25rem auto 0", maxWidth: "40ch" }}>
+          {c.quizSub}
+        </p>
+        {quiz ? (
+          <div style={{ marginTop: "2.5rem", textAlign: "left" }}>
+            <ProjectQuiz />
+          </div>
+        ) : (
+          <div className="rv" style={{ marginTop: "2rem" }}>
+            <button type="button" className="btn" onClick={() => setQuiz(true)}>
+              <Roll>{c.quizCta}</Roll>
+              <span className="arrow">→</span>
+            </button>
+          </div>
+        )}
+      </section>
+
+      <ContactEnd lines={c.contact} />
     </div>
   );
 }

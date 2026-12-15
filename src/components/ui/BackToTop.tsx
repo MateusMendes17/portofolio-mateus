@@ -3,31 +3,17 @@
 import { useEffect, useState } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import { cn } from "@/lib/utils";
+import { onScrollFrame } from "@/lib/scroll-bus";
+import { scrollToY } from "@/components/motion/SmoothScroll";
 
 export function BackToTop() {
   const [isVisible, setIsVisible] = useState(false);
   const { t } = useLanguage();
 
-  useEffect(() => {
-    const toggleVisibility = () => {
-      setIsVisible(window.scrollY > 400);
-    };
+  useEffect(() => onScrollFrame({ write: (y) => setIsVisible(y > 400) }), []);
 
-    toggleVisibility();
-    window.addEventListener("scroll", toggleVisibility, { passive: true });
-    return () => window.removeEventListener("scroll", toggleVisibility);
-  }, []);
-
-  const scrollToTop = () => {
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    window.scrollTo({
-      top: 0,
-      behavior: reduceMotion ? "auto" : "smooth",
-    });
-  };
+  // Com o Lenis, sobe com a mesma curva do resto do scroll (o scrollTo nativo lutava com ele).
+  const scrollToTop = () => scrollToY(0);
 
   return (
     <button
