@@ -26,9 +26,9 @@ export function FormSuccess({ form }: { form: ContactFormController }) {
       </div>
 
       <div className="space-y-2 max-w-lg mx-auto">
-        <h3 className="font-heading text-2xl sm:text-3xl font-bold text-text-primary">
+        <h2 className="font-heading text-2xl sm:text-3xl font-bold text-text-primary">
           {t.contact.form.success.title}
-        </h3>
+        </h2>
         <p className="text-sm text-text-secondary leading-relaxed">
           {t.contact.form.success.thanksBefore}
           <strong className="text-text-primary">{formData.name}</strong>

@@ -4,7 +4,67 @@ tags: [changelog]
 
 # Changelog
 
-## 2026-12-02 — Redesign com animações de scroll (ramo `redesign-scroll`, não publicado)
+## 2026-12-11 — Redesign "super clean" (só no localhost, por publicar)
+
+**Porquê:** o Mateus pediu um site mais simples, moderno e com menos ruído visual, com animações de scroll fortes e muita interação, mas sem perder nenhuma funcionalidade. Os mocks foram aprovados em `design/redesign-clean/`. Ramo `redesign-clean`, sem commit.
+
+**O que mudou:**
+- **Sistema visual**: preto e branco quase puro (#fafaf9 / #0a0a0a) e um único toque de lima (#c6f432). Só a Inter (saiu a Space Grotesk). Os estilos estão em `src/app/clean.css`, com as bases na `@layer base` para que os utilitários do Tailwind dos componentes antigos continuem a ganhar.
+- **Componentes novos** em `src/components/clean/`:
+  - `CleanFx`: reveals, linhas, wipes, palavras que acendem, pilha de cartões, scroll horizontal, processo, imagem que segue o rato, tilt.
+  - `HomeStage`: hero com palavra que roda por setor e o site correspondente.
+  - `Text`, `Widgets`, `Blocks` e `ReportDemo`.
+- **Header e rodapé** reescritos: navegação em texto, PT/EN, Claro/Escuro com círculo (View Transitions), menu de ecrã inteiro no telemóvel e rodapé mínimo.
+- **Páginas reescritas**: Início, Projetos (filtros com pílula), Caso (scroll do site real, métricas, anterior/seguinte), Serviços (acordeão), Como trabalho (4 passos na horizontal), Avaliador (o formulário real com um relatório de exemplo que espelha o URL e depois mostra o resultado real), Contacto (canais, separadores mensagem/chamada, checklist interativa) e Sobre.
+- **Mantido**: o Avaliador completo (progresso, resultados, PDF, comparação, formulário, calculadora de perdas), o formulário de contacto em 3 fases, as marcações Cal, a newsletter/checklist (`/api/newsletter`), o assistente (ProjectQuiz), a paleta Ctrl+K, a barra de leitura, a barra de WhatsApp no telemóvel e o PT/EN.
+- **Saiu**: a newsletter do rodapé (fica a checklist do Contacto), o TechStackExplorer, o terminal e o InteractiveStats do Sobre, e a fonte Space Grotesk. Os componentes antigos continuam no código, sem uso.
+
+**Verificado (2026-12-11, build de produção em localhost:3000):** typecheck, lint (0 erros), 74/74 testes e build passaram. Nas 10 páginas, a 1440 e 390 px, em claro e escuro, não há overflow, erros de consola nem conteúdo por revelar. Interações testadas no Chrome headless: setores do hero, tema, PT/EN, FAQ, scan do Avaliador (redireciona para `/avaliador?url=`), filtro de projetos, checklist, menu do telemóvel e barra de WhatsApp. **Por fazer antes de publicar:** medir o Lighthouse com um deploy de pré-visualização.
+
+**Correções das animações (2026-12-12, depois de o Mateus dizer que estavam bugadas):**
+- O topo de cada página ficava em branco até o JavaScript carregar (1–2 s); agora anima em CSS no primeiro paint (`[data-load]` em `clean.css`).
+- Os reveals começavam com 20% do elemento visível e duravam ~1 s; agora começam quando o topo entra no ecrã (92%), duram 0,7–0,8 s, e o que fica para trás num scroll rápido ou âncora aparece logo (`CleanFx.tsx`).
+- A palavra do topo da home baralhava-se ao hidratar; agora só descodifica quando o setor muda.
+- Os contadores visíveis ao carregar saltavam do valor para 0 e voltavam; agora ficam com o valor, e os de baixo começam a 0 antes de serem vistos.
+- A troca de projeto no topo era um cross-fade com as duas imagens sobrepostas e as outras capturas nunca carregavam (lazy escondidas); agora é uma cortina e as capturas carregam depois do `load`.
+- Verificado: 74/74 testes, lint sem erros, build, crawl das 10 páginas, interações e testes de carregamento com CPU 4× mais lento.
+
+**Ajustes de 2026-12-15:**
+- Mudar de página pela navbar abre sempre no topo (o Lenis guardava a posição e o `scroll-behavior: smooth` animava o salto); voltar/avançar no browser mantém a posição (`SmoothScroll.tsx`).
+- As perguntas (e o acordeão de Serviços) desapareciam ao abrir: o React reescrevia a classe e tirava o "in". O `CleanFx` passa a repor o "in" em tudo o que já foi revelado.
+- Simulador do Avaliador redesenhado (`LossCalculator.tsx`): controlos deslizantes que continuam a aceitar texto, painel escuro com o valor por ano a deslizar até ao novo número e barras hoje/objetivo. Mesma conta e mesmos textos de aviso.
+
+**Limpeza e otimização (2026-12-15):**
+- Apagados 22 ficheiros de código sem uso (componentes das versões anteriores: redesign/, interactive/ exceto o quiz, MobileNav, ThemeToggle, LanguageToggle, CountUp, Testimonials, PageIntro, CommandPalette, projects.archive.ts...) e 7 imagens/SVG de `public/` que nada usava (incl. referencia.png, 244 KB).
+- CSS sem uso removido: globals.css de 29,5 para ~18 KB, home.css de 11,5 para ~9 KB, regras antigas do cartão do checklist.
+- Textos PT/EN sem uso removidos (secções antigas da home, sobre, terminal, stack explorer, cookies, paleta...): cerca de 45 KB a menos.
+- framer-motion já não carrega em todas as páginas: a barra de progresso passou a um listener leve, o tema deixou de o usar; fica só no formulário de contacto, no quiz do Sobre e na página de agradecimento.
+- O calendário Cal.com só é descarregado quando se abre o separador "Marcar chamada".
+- A paleta Ctrl+K estava escondida desde o redesign (dentro de um `hidden`) mas carregava em todas as páginas: removida.
+- Contacto: os canais de contacto aparecem sem esperar pelo JavaScript (LCP 3,9 s -> 1,1 s).
+- Acessibilidade: palavras por acender da frase e números dos passos com contraste suficiente; títulos do formulário de contacto sem saltos de nível.
+- Cartão "Receba o checklist" redesenhado: cartão escuro, folha do PDF com anel de progresso, os 4 pontos para marcar e os outros 8 desfocados com o selo "no PDF".
+- Lighthouse mobile (build local, 2026-12-15), antes -> depois: Contacto desempenho 88 -> 99; acessibilidade 95-97 -> 100 em todas as 5 páginas medidas; desempenho 100 nas outras quatro.
+
+**Animações mais suaves (2026-12-15):**
+- Novo `lib/scroll-bus.ts`: um só ponto de escuta do scroll. Em cada frame lê-se o scroll uma vez, correm todas as leituras e só depois as escritas (CleanFx, barra de progresso, anel, cabeçalho, botões flutuantes). Antes, cada componente lia depois de outro escrever e o browser refazia o layout várias vezes por frame.
+- Com o Lenis, os efeitos correm no próprio frame do scroll (deixaram de ficar um frame atrás) e o Lenis passou a `lerp` (sem "degraus" entre notches da roda). O botão de voltar ao topo usa o Lenis.
+- CleanFx: medidas fixas em cache (só se refazem ao redimensionar) e só escreve quando o valor muda. O escurecer dos cartões empilhados passou a opacidade numa camada própria (antes era uma variável CSS herdada que recalculava o cartão inteiro).
+- Fim dos re-renders do React a cada frame: a palavra do topo e os exemplos do Avaliador na home escrevem direto no DOM e param fora do ecrã; os contadores e o anel também. Commits do React durante um scroll da home: 176 -> 20.
+- Linhas das listas: o deslize ao passar o rato passou de padding (layout) para transform.
+- Medição (scroll com CPU 4x mais lenta, Chrome headless, 2026-12-15): layout durante o scroll da home 289 -> ~40-70 ms; melhor corrida da home 9% de frames lentos e pior frame 50 ms (antes 12% e 117 ms); páginas interiores sem frames longos. A máquina estava com carga variável, por isso os números oscilam entre corridas.
+
+**Revisão antes de publicar (2026-12-15):** revisão independente (revisor-codigo) sem bloqueantes; corrigido:
+- Processo da home: no telemóvel o toque abre o passo (antes abria e fechava logo); o passo aceso já não fica cinzento ao passar o rato; títulos dos passos deixaram de ser h3 dentro de botão.
+- Avaliador da home leva a /avaliador com a análise a correr (`&analisar=1`).
+- Relatório do Avaliador deixa de recomeçar a animação a cada tecla no formulário (objeto memorizado).
+- Página 404 sem o botão de pesquisa (a paleta de comandos já não existe).
+- Simulador do Avaliador: o leitor de ecrã ouve só o valor final, não os números a animar.
+- Títulos do redesign em Inter (estavam a cair na fonte do sistema).
+- Pequenos: transição de tema com a classe certa, números de "Como trabalho" visíveis com movimento reduzido, anel com o valor certo sem animação, respostas fechadas das perguntas fora do Tab, cabeçalho volta quando tem foco, menu móvel pára o scroll suave, separador do contacto desliza com o Lenis, foco volta ao email depois de um erro no checklist.
+- Lighthouse mobile (local, 2026-12-15): 100/100/100/100 nas 5 páginas medidas.
+
+## 2026-12-02 — Redesign com animações de scroll (publicado a 2026-12-03, PR #1)
 
 **Porquê:** o site tinha muita informação que o cliente não lê (home com 10 secções, ~11 ecrãs, 872 palavras e 24 links) e o primeiro ecrã mostrava o nome em vez da oferta. Objetivo: impressionar e converter, com uma ação principal ("Pedir orçamento"). Plano e mock aprovados pelo Mateus em `design/redesign/` (`plano.md`, secção 8).
 
@@ -30,7 +90,7 @@ tags: [changelog]
 
 **Otimização (2026-12-03):** a página de Projetos travava no scroll. Medido em Chrome headless com o processador 4x mais lento: Projetos 30,4 ms/frame (276 frames lentos), Início 43,2 ms, Serviços 25,0 ms. Causa: o parallax das imagens e os cartões a flutuar eram movidos por JavaScript a cada frame, por cima de uma camada de fundo com máscara e `blur` de 120 px, que tinha de ser repintada. Correção: parallax e `Drift` passaram a CSS scroll-driven animations (`.rd-parallax`, `.rd-drift`, correm no compositor; Firefox fica parado); brilho com gradiente radial em vez de `blur`; fundo isolado (`contain` + `translateZ`) com desvanecer por gradiente em vez de `mask-image`. Logo a seguir: 6,0 / 5,9 / 5,6 ms e 0–2 frames lentos (medições seguintes variaram com a carga do computador). Limpeza: removidos 8 componentes sem uso (ProjectCatalog, ProjectPreview, Card, CursorFX, FloatingElements, RouteCurtain, TextAnimations, TiltCard3D), ~7 KB de CSS morto (faixas, cursor, cortina, lista antiga), `ScaleIn`/`Band`/`useWide` e textos sem uso. Mantidos de propósito: `Testimonials.tsx` (ver [[Pendentes]]) e `projects.archive.ts` (arquivo histórico).
 
-**Pendente:** aprovação do Mateus para commit, preview e publicação. Ver [[Pendentes]].
+**Publicado:** merge do PR #1 para o `main` a 2026-12-03 (pedido "publica" do Mateus); em produção em portofolio-mateus.vercel.app ~40 s depois, todas as rotas a responder. Falta medir no PageSpeed em produção.
 
 ## 2026-11-14 — Emails a visitantes falhavam (Resend sem domínio) + plano B
 

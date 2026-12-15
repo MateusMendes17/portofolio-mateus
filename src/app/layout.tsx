@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Inter } from "next/font/google";
+import { Inter } from "next/font/google";
 import { ThemeProvider } from "@/components/layout/ThemeProvider";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { SkipLink } from "@/components/layout/SkipLink";
 import { BackToTop } from "@/components/ui/BackToTop";
 import { WhatsAppFloat } from "@/components/ui/WhatsAppFloat";
+import { CleanFx } from "@/components/clean/CleanFx";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import { SITE_CONFIG, SITE_URL, SOCIAL_LINKS } from "@/lib/constants";
@@ -15,12 +16,6 @@ import pt from "@/content/strings/pt";
 import "./globals.css";
 /* Tema "Nome cinético": classes partilhadas (marcador, ponto, fundo topográfico, painel final). */
 import "@/components/home/home.css";
-
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
-  subsets: ["latin"],
-  display: "swap",
-});
 
 const inter = Inter({
   variable: "--font-inter",
@@ -140,7 +135,7 @@ export default function RootLayout({
     <html
       lang="pt-PT"
       data-scroll-behavior="smooth"
-      className={`${spaceGrotesk.variable} ${inter.variable} antialiased`}
+      className={`${inter.variable} antialiased`}
       suppressHydrationWarning
     >
       <body className="flex min-h-screen flex-col bg-bg text-text-primary">
@@ -150,7 +145,7 @@ export default function RootLayout({
           invisível. Este <noscript> força a visibilidade nesse caso.
         */}
         <noscript>
-          <style>{`.anim-reveal{opacity:1!important;transform:none!important}`}</style>
+          <style>{`.anim-reveal,.rv{opacity:1!important;transform:none!important}.lines>span>span{transform:none!important}.wipe{clip-path:none!important}.statement .w{color:inherit!important}`}</style>
         </noscript>
         <script
           type="application/ld+json"
@@ -168,6 +163,7 @@ export default function RootLayout({
             <WhatsAppFloat />
             {/* Scroll suave só em desktop com rato e sem reduced motion. */}
             <SmoothScroll />
+            <CleanFx />
             {/* Sem banner de cookies: o site não usa cookies de rastreamento
                 (o Vercel Analytics é anónimo e sem cookies). Ver /privacidade. */}
           </LanguageProvider>

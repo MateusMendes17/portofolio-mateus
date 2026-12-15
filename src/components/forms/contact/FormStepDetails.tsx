@@ -29,9 +29,9 @@ export function FormStepDetails({ form }: { form: ContactFormController }) {
       className="anim-reveal space-y-6"
     >
       <div>
-        <h3 className="font-heading text-xl sm:text-2xl font-bold text-text-primary">
+        <h2 className="font-heading text-xl sm:text-2xl font-bold text-text-primary">
           {t.contact.form.step3.title}
-        </h3>
+        </h2>
         <p className="mt-1 text-xs sm:text-sm text-text-secondary">
           {t.contact.form.step3.description}
         </p>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mock · Como trabalho · Mateus Mendes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="mock.css" />
+<style>
+  .intro { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 6rem); align-items: center; }
+  .portrait { border-radius: 20px; overflow: hidden; aspect-ratio: 4 / 5; }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 800px) { .intro { grid-template-columns: 1fr; } .portrait { max-width: 360px; } }
+  .vs { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .vs h3 { font-size: 1.125rem; margin-bottom: 1.25rem; }
+  .vs ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .vs li { padding: 1rem 0; border-bottom: 1px solid var(--line); }
+  .vs .them li { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--line); }
+  @media (max-width: 700px) { .vs { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="mock">MOCK · não publicado</div>
+<header>
+  <div class="wrap">
+    <a class="logo" href="mock.html">Mateus Mendes</a>
+    <nav class="main" aria-label="Principal"><a href="servicos.html" data-roll>Serviços</a><a href="projetos.html" data-roll>Projetos</a><a href="como-trabalho.html" aria-current="page" data-roll>Como trabalho</a><a href="avaliador.html" data-roll>Avaliador</a></nav>
+    <div class="tools">
+      <span class="lang"><button aria-pressed="true">PT</button> / <button aria-pressed="false">EN</button></span>
+      <button id="theme" aria-label="Mudar tema">Escuro</button>
+      <a class="btn sm cta-top" href="contacto.html" data-roll>Pedir orçamento</a>
+      <button class="menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="mmenu"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+<div class="mmenu" id="mmenu" aria-hidden="true">
+  <nav aria-label="Menu"><a href="mock.html" style="--i:0"><span>01</span>Início</a><a href="servicos.html" style="--i:1"><span>02</span>Serviços</a><a href="projetos.html" style="--i:2"><span>03</span>Projetos</a><a href="como-trabalho.html" style="--i:3" aria-current="page"><span>04</span>Como trabalho</a><a href="avaliador.html" style="--i:4"><span>05</span>Avaliador</a><a href="sobre.html" style="--i:5"><span>06</span>Sobre</a><a href="contacto.html" style="--i:6"><span>07</span>Contacto</a></nav>
+  <div class="mm-foot">
+    <span class="lang"><button aria-pressed="true">PT</button> / <button aria-pressed="false">EN</button></span>
+    <button class="mm-theme" aria-label="Mudar tema">Tema escuro</button>
+  </div>
+  <a class="btn mm-cta" href="contacto.html">Pedir orçamento <span class="arrow">→</span></a>
+</div>
+<div class="mbar" aria-hidden="true"><a class="btn" href="contacto.html">Pedir orçamento</a><a class="btn ghost" href="#">WhatsApp</a></div>
+<main>
+
+  <section class="page-hero wrap" data-load>
+    <div class="intro">
+      <div>
+        <p class="kicker rv">Como trabalho</p>
+        <h1 class="lines"><span><span>Fala com quem</span></span><span><span style="--l:1">escreve o código.</span></span></h1>
+        <p class="lead rv" style="--i:3">Sem gestores de conta nem intermediários. Do primeiro contacto ao site no ar, é sempre comigo.</p>
+        <div class="rv" style="--i:4;margin-top:2rem"><a class="btn" href="contacto.html"><span data-roll>Marcar 15 minutos</span><span class="arrow">→</span></a></div>
+      </div>
+      <div class="portrait wipe"><img src="../../public/sobre/mateus-retrato.webp" alt="Mateus Mendes" /></div>
+    </div>
+  </section>
+  <section class="hscroll" aria-label="Quatro passos">
+    <div class="sticky">
+      <div class="wrap" style="width:100%"><h2 class="big lines" style="margin-bottom:3rem"><span><span>Quatro passos.</span></span></h2></div>
+      <div class="track">
+        <div class="hstep"><span class="n">01</span><h3>Conversa</h3><p>15 minutos, grátis. Percebo o negócio e o que o site tem de conseguir.</p></div>
+        <div class="hstep"><span class="n">02</span><h3>Proposta</h3><p>Preço fechado, prazo e a estrutura das páginas, antes de qualquer código.</p></div>
+        <div class="hstep"><span class="n">03</span><h3>Construção</h3><p>Testado no telemóvel e no computador. Vai vendo tudo num link privado.</p></div>
+        <div class="hstep"><span class="n">04</span><h3>Lançamento</h3><p>No ar com o seu domínio, e aprende a mudar textos e fotos sozinho.</p></div>
+      </div>
+      <div class="hbar"><i></i></div>
+    </div>
+  </section>
+  <section class="wrap">
+    <div class="vs">
+      <div class="them rv"><h3 class="muted">Numa agência típica</h3><ul><li>Fala com um gestor de conta</li><li>Orçamento que cresce</li><li>Template adaptado</li><li>Site preso ao fornecedor</li></ul></div>
+      <div class="rv" style="--i:1"><h3>Comigo</h3><ul><li>Fala com quem programa</li><li>Preço fechado na proposta</li><li>Desenhado de raiz</li><li>Código e domínio seus</li></ul></div>
+    </div>
+  </section>
+  <section class="wrap" style="padding-top:0">
+    <div class="head" style="justify-content:center"><h2 class="lines" style="text-align:center"><span><span>Dúvidas.</span></span></h2></div>
+    <div class="faq"><div class="q rv" style="--i:0"><button aria-expanded="false">Preciso de ter textos e fotos?<span class="plus" aria-hidden="true"></span></button><div class="a"><div><p>Não. Ajudo com a estrutura dos textos e a escolher fotografias.</p></div></div></div><div class="q rv" style="--i:1"><button aria-expanded="false">Como acompanho o projeto?<span class="plus" aria-hidden="true"></span></button><div class="a"><div><p>Pelo canal que preferir, com um link de teste sempre atualizado.</p></div></div></div><div class="q rv" style="--i:2"><button aria-expanded="false">E depois de estar no ar?<span class="plus" aria-hidden="true"></span></button><div class="a"><div><p>Pode gerir sozinho, pedir alterações ou ter manutenção sem fidelização.</p></div></div></div></div>
+  </section>
+  
+  <section class="contact wrap">
+    <h2 class="lines"><span><span data-wave>Começamos com</span></span><span><span style="--l:1" data-wave>15 minutos?</span></span></h2>
+    
+    <div class="ctas rv"><a class="btn" href="contacto.html"><span data-roll>Pedir orçamento</span><span class="arrow">→</span></a><a class="link" href="mailto:mateusmm.dev@gmail.com">mateusmm.dev@gmail.com</a></div>
+  </section>
+</main>
+<footer><div class="wrap"><span>© 2026 Mateus Mendes · Lisboa</span><nav aria-label="Rodapé"><a href="mock.html">Início</a><a href="projetos.html">Projetos</a><a href="servicos.html">Serviços</a><a href="como-trabalho.html">Como trabalho</a><a href="avaliador.html">Avaliador</a><a href="sobre.html">Sobre</a><a href="contacto.html">Contacto</a><a href="#">Privacidade</a></nav></div></footer>
+<div class="follow" aria-hidden="true"><img alt="" src="../../public/projetos/torra-lusa/cover.webp" /></div>
+<script src="mock.js"></script>
+</body>
+</html>

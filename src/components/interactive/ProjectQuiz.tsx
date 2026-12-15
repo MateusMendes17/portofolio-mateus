@@ -2,7 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, MotionConfig } from "framer-motion";
 import { Button } from "../ui/Button";
 import { useLanguage } from "@/context/LanguageContext";
 
@@ -137,232 +137,234 @@ export function ProjectQuiz() {
   const result = calculateResult();
 
   return (
-    <div className="rounded-[28px] border-[1.5px] border-ink bg-surface p-6 sm:p-10 relative overflow-hidden">
-      {/* Cabeçalho */}
-      <div className="max-w-2xl mb-8">
-        <span className="font-mono text-sm text-muted">
-          {t.quiz.badge}
-        </span>
-        <h2 className="mt-3 font-heading text-[clamp(2.25rem,4.5vw,4rem)] leading-[0.95] font-semibold tracking-[-0.045em] text-ink">
-          {t.quiz.title}
-        </h2>
-        <p className="mt-4 text-base text-muted">
-          {t.quiz.description}
-        </p>
-      </div>
-
-      {/* Indicador de passos do quiz */}
-      {currentQuestion < 4 && (
-        <div className="flex items-center gap-2 mb-8">
-          {[1, 2, 3].map((step) => (
-            <div
-              key={step}
-              className={`h-1.5 flex-1 rounded-full transition-all duration-300 ${
-                currentQuestion >= step ? "bg-accent" : "bg-surface-hover"
-              }`}
-            />
-          ))}
-          <span className="text-xs font-bold text-accent ml-2">
-            {currentQuestion}/3
+    <MotionConfig reducedMotion="user">
+      <div className="rounded-[28px] border-[1.5px] border-ink bg-surface p-6 sm:p-10 relative overflow-hidden">
+        {/* Cabeçalho */}
+        <div className="max-w-2xl mb-8">
+          <span className="font-mono text-sm text-muted">
+            {t.quiz.badge}
           </span>
+          <h2 className="mt-3 font-heading text-[clamp(2.25rem,4.5vw,4rem)] leading-[0.95] font-semibold tracking-[-0.045em] text-ink">
+            {t.quiz.title}
+          </h2>
+          <p className="mt-4 text-base text-muted">
+            {t.quiz.description}
+          </p>
         </div>
-      )}
 
-      <AnimatePresence mode="wait">
-        {/* ==============================================================
-            PERGUNTA 1
-            ============================================================== */}
-        {currentQuestion === 1 && (
-          <motion.div
-            key="q1"
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -20 }}
-            transition={{ duration: 0.2 }}
-            className="space-y-4"
-          >
-            <h3 className="font-heading text-2xl font-semibold tracking-[-0.03em] text-ink">
-              {t.quiz.questions.goal}
-            </h3>
+        {/* Indicador de passos do quiz */}
+        {currentQuestion < 4 && (
+          <div className="flex items-center gap-2 mb-8">
+            {[1, 2, 3].map((step) => (
+              <div
+                key={step}
+                className={`h-1.5 flex-1 rounded-full transition-all duration-300 ${
+                  currentQuestion >= step ? "bg-accent" : "bg-surface-hover"
+                }`}
+              />
+            ))}
+            <span className="text-xs font-bold text-accent ml-2">
+              {currentQuestion}/3
+            </span>
+          </div>
+        )}
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
-              {t.quiz.goalOptions.map((opt) => (
+        <AnimatePresence mode="wait">
+          {/* ==============================================================
+              PERGUNTA 1
+              ============================================================== */}
+          {currentQuestion === 1 && (
+            <motion.div
+              key="q1"
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -20 }}
+              transition={{ duration: 0.2 }}
+              className="space-y-4"
+            >
+              <h3 className="font-heading text-2xl font-semibold tracking-[-0.03em] text-ink">
+                {t.quiz.questions.goal}
+              </h3>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
+                {t.quiz.goalOptions.map((opt) => (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => selectAnswer("goal", opt.id as QuizAnswer["goal"], 2)}
+                    className="flex items-start gap-4 p-4 rounded-[20px] border border-border/80 bg-surface/70 text-left hover:border-ink hover:bg-highlight transition-all duration-200 group"
+                  >
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] bg-surface border border-border text-text-secondary group-hover:border-accent-ink group-hover:text-accent-ink transition-colors">
+                      {GOAL_ICONS[opt.id]}
+                    </div>
+                    <div>
+                      <h3 className="font-heading text-lg font-semibold text-ink transition-colors group-hover:text-accent-ink">
+                        {opt.title}
+                      </h3>
+                      <p className="mt-1 text-sm text-muted group-hover:text-accent-ink/75">{opt.desc}</p>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </motion.div>
+          )}
+
+          {/* ==============================================================
+              PERGUNTA 2
+              ============================================================== */}
+          {currentQuestion === 2 && (
+            <motion.div
+              key="q2"
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -20 }}
+              transition={{ duration: 0.2 }}
+              className="space-y-4"
+            >
+              <div className="flex items-center justify-between">
+                <h3 className="font-heading text-2xl font-semibold tracking-[-0.03em] text-ink">
+                  {t.quiz.questions.stage}
+                </h3>
                 <button
-                  key={opt.id}
                   type="button"
-                  onClick={() => selectAnswer("goal", opt.id as QuizAnswer["goal"], 2)}
-                  className="flex items-start gap-4 p-4 rounded-[20px] border border-border/80 bg-surface/70 text-left hover:border-ink hover:bg-highlight transition-all duration-200 group"
+                  onClick={() => setCurrentQuestion(1)}
+                  className="text-xs font-semibold text-accent hover:underline"
                 >
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] bg-surface border border-border text-text-secondary group-hover:border-accent-ink group-hover:text-accent-ink transition-colors">
-                    {GOAL_ICONS[opt.id]}
-                  </div>
-                  <div>
+                  {t.quiz.previousQuestion}
+                </button>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-2">
+                {t.quiz.stageOptions.map((opt) => (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => selectAnswer("stage", opt.id as QuizAnswer["stage"], 3)}
+                    className="flex flex-col p-4 rounded-[20px] border border-border/80 bg-surface/70 text-left hover:border-ink hover:bg-highlight transition-all duration-200 group"
+                  >
+                    <div className="flex h-10 w-10 items-center justify-center rounded-[14px] bg-surface border border-border text-text-secondary group-hover:border-accent-ink group-hover:text-accent-ink transition-colors mb-3">
+                      {STAGE_ICONS[opt.id]}
+                    </div>
                     <h3 className="font-heading text-lg font-semibold text-ink transition-colors group-hover:text-accent-ink">
                       {opt.title}
                     </h3>
                     <p className="mt-1 text-sm text-muted group-hover:text-accent-ink/75">{opt.desc}</p>
-                  </div>
-                </button>
-              ))}
-            </div>
-          </motion.div>
-        )}
-
-        {/* ==============================================================
-            PERGUNTA 2
-            ============================================================== */}
-        {currentQuestion === 2 && (
-          <motion.div
-            key="q2"
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -20 }}
-            transition={{ duration: 0.2 }}
-            className="space-y-4"
-          >
-            <div className="flex items-center justify-between">
-              <h3 className="font-heading text-2xl font-semibold tracking-[-0.03em] text-ink">
-                {t.quiz.questions.stage}
-              </h3>
-              <button
-                type="button"
-                onClick={() => setCurrentQuestion(1)}
-                className="text-xs font-semibold text-accent hover:underline"
-              >
-                {t.quiz.previousQuestion}
-              </button>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-2">
-              {t.quiz.stageOptions.map((opt) => (
-                <button
-                  key={opt.id}
-                  type="button"
-                  onClick={() => selectAnswer("stage", opt.id as QuizAnswer["stage"], 3)}
-                  className="flex flex-col p-4 rounded-[20px] border border-border/80 bg-surface/70 text-left hover:border-ink hover:bg-highlight transition-all duration-200 group"
-                >
-                  <div className="flex h-10 w-10 items-center justify-center rounded-[14px] bg-surface border border-border text-text-secondary group-hover:border-accent-ink group-hover:text-accent-ink transition-colors mb-3">
-                    {STAGE_ICONS[opt.id]}
-                  </div>
-                  <h3 className="font-heading text-lg font-semibold text-ink transition-colors group-hover:text-accent-ink">
-                    {opt.title}
-                  </h3>
-                  <p className="mt-1 text-sm text-muted group-hover:text-accent-ink/75">{opt.desc}</p>
-                </button>
-              ))}
-            </div>
-          </motion.div>
-        )}
-
-        {/* ==============================================================
-            PERGUNTA 3
-            ============================================================== */}
-        {currentQuestion === 3 && (
-          <motion.div
-            key="q3"
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -20 }}
-            transition={{ duration: 0.2 }}
-            className="space-y-4"
-          >
-            <div className="flex items-center justify-between">
-              <h3 className="font-heading text-2xl font-semibold tracking-[-0.03em] text-ink">
-                {t.quiz.questions.priority}
-              </h3>
-              <button
-                type="button"
-                onClick={() => setCurrentQuestion(2)}
-                className="text-xs font-semibold text-accent hover:underline"
-              >
-                {t.quiz.previousQuestion}
-              </button>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-2">
-              {t.quiz.priorityOptions.map((opt) => (
-                <button
-                  key={opt.id}
-                  type="button"
-                  onClick={() => selectAnswer("priority", opt.id as QuizAnswer["priority"], 4)}
-                  className="flex flex-col p-4 rounded-[20px] border border-border/80 bg-surface/70 text-left hover:border-ink hover:bg-highlight transition-all duration-200 group"
-                >
-                  <div className="flex h-10 w-10 items-center justify-center rounded-[14px] bg-surface border border-border text-text-secondary group-hover:border-accent-ink group-hover:text-accent-ink transition-colors mb-3">
-                    {PRIORITY_ICONS[opt.id]}
-                  </div>
-                  <h3 className="font-heading text-lg font-semibold text-ink transition-colors group-hover:text-accent-ink">
-                    {opt.title}
-                  </h3>
-                  <p className="mt-1 text-sm text-muted group-hover:text-accent-ink/75">{opt.desc}</p>
-                </button>
-              ))}
-            </div>
-          </motion.div>
-        )}
-
-        {/* ==============================================================
-            RESULTADO FINAL
-            ============================================================== */}
-        {currentQuestion === 4 && (
-          <motion.div
-            key="result"
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.96 }}
-            transition={{ duration: 0.3 }}
-            className="rounded-[20px] border border-accent/40 bg-gradient-to-br from-surface to-accent-subtle/30 p-6 sm:p-8 space-y-6"
-          >
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border/60 pb-4">
-              <div>
-                <span className="rounded-full bg-highlight px-3 py-1 font-mono text-xs text-accent-ink">
-                  {result.badge}
-                </span>
-                <h3 className="mt-2 font-heading text-[clamp(2rem,3.5vw,3rem)] leading-none font-semibold tracking-[-0.04em] text-ink">
-                  {result.title}
-                </h3>
-              </div>
-              <button
-                type="button"
-                onClick={resetQuiz}
-                className="text-xs font-semibold text-text-muted hover:text-text-primary transition-colors flex items-center gap-1 self-start sm:self-auto"
-              >
-                <span>↺</span> {t.quiz.retake}
-              </button>
-            </div>
-
-            <p className="text-sm leading-relaxed text-text-secondary">
-              {result.description}
-            </p>
-
-            <div className="space-y-2">
-              <span className="text-xs uppercase tracking-wider font-bold text-text-primary">
-                {t.quiz.includesTitle}
-              </span>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-                {result.highlights.map((h, i) => (
-                  <div key={i} className="flex items-center gap-2 text-xs text-text-secondary">
-                    <span className="text-emerald-500 font-bold shrink-0">✓</span>
-                    <span>{h}</span>
-                  </div>
+                  </button>
                 ))}
               </div>
-            </div>
+            </motion.div>
+          )}
 
-            <div className="pt-3 flex flex-wrap items-center gap-3">
-              <Link href={`/contacto?tipo=${result.contactQuery}`}>
-                <Button variant="contact" size="md" withArrow>
-                  {t.quiz.discussSolution}
-                </Button>
-              </Link>
-              <Link href={result.serviceLink}>
-                <Button variant="secondary" size="md">
-                  {t.quiz.exploreService}
-                </Button>
-              </Link>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
+          {/* ==============================================================
+              PERGUNTA 3
+              ============================================================== */}
+          {currentQuestion === 3 && (
+            <motion.div
+              key="q3"
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -20 }}
+              transition={{ duration: 0.2 }}
+              className="space-y-4"
+            >
+              <div className="flex items-center justify-between">
+                <h3 className="font-heading text-2xl font-semibold tracking-[-0.03em] text-ink">
+                  {t.quiz.questions.priority}
+                </h3>
+                <button
+                  type="button"
+                  onClick={() => setCurrentQuestion(2)}
+                  className="text-xs font-semibold text-accent hover:underline"
+                >
+                  {t.quiz.previousQuestion}
+                </button>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-2">
+                {t.quiz.priorityOptions.map((opt) => (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => selectAnswer("priority", opt.id as QuizAnswer["priority"], 4)}
+                    className="flex flex-col p-4 rounded-[20px] border border-border/80 bg-surface/70 text-left hover:border-ink hover:bg-highlight transition-all duration-200 group"
+                  >
+                    <div className="flex h-10 w-10 items-center justify-center rounded-[14px] bg-surface border border-border text-text-secondary group-hover:border-accent-ink group-hover:text-accent-ink transition-colors mb-3">
+                      {PRIORITY_ICONS[opt.id]}
+                    </div>
+                    <h3 className="font-heading text-lg font-semibold text-ink transition-colors group-hover:text-accent-ink">
+                      {opt.title}
+                    </h3>
+                    <p className="mt-1 text-sm text-muted group-hover:text-accent-ink/75">{opt.desc}</p>
+                  </button>
+                ))}
+              </div>
+            </motion.div>
+          )}
+
+          {/* ==============================================================
+              RESULTADO FINAL
+              ============================================================== */}
+          {currentQuestion === 4 && (
+            <motion.div
+              key="result"
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.96 }}
+              transition={{ duration: 0.3 }}
+              className="rounded-[20px] border border-accent/40 bg-gradient-to-br from-surface to-accent-subtle/30 p-6 sm:p-8 space-y-6"
+            >
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border/60 pb-4">
+                <div>
+                  <span className="rounded-full bg-highlight px-3 py-1 font-mono text-xs text-accent-ink">
+                    {result.badge}
+                  </span>
+                  <h3 className="mt-2 font-heading text-[clamp(2rem,3.5vw,3rem)] leading-none font-semibold tracking-[-0.04em] text-ink">
+                    {result.title}
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={resetQuiz}
+                  className="text-xs font-semibold text-text-muted hover:text-text-primary transition-colors flex items-center gap-1 self-start sm:self-auto"
+                >
+                  <span>↺</span> {t.quiz.retake}
+                </button>
+              </div>
+
+              <p className="text-sm leading-relaxed text-text-secondary">
+                {result.description}
+              </p>
+
+              <div className="space-y-2">
+                <span className="text-xs uppercase tracking-wider font-bold text-text-primary">
+                  {t.quiz.includesTitle}
+                </span>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                  {result.highlights.map((h, i) => (
+                    <div key={i} className="flex items-center gap-2 text-xs text-text-secondary">
+                      <span className="text-emerald-500 font-bold shrink-0">✓</span>
+                      <span>{h}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="pt-3 flex flex-wrap items-center gap-3">
+                <Link href={`/contacto?tipo=${result.contactQuery}`}>
+                  <Button variant="contact" size="md" withArrow>
+                    {t.quiz.discussSolution}
+                  </Button>
+                </Link>
+                <Link href={result.serviceLink}>
+                  <Button variant="secondary" size="md">
+                    {t.quiz.exploreService}
+                  </Button>
+                </Link>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </MotionConfig>
   );
 }

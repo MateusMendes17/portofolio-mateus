@@ -31,228 +31,6 @@ const en: Strings = {
     homeAria: "Home — Mateus Mendes",
   },
 
-  home: {
-    hero: {
-      availability: "Available for New Projects",
-      titleBefore: "Websites & Digital Solutions",
-      titleAccent: "Engineered for Growth",
-      subtitle:
-        "Bespoke development with clean code, sub-second speeds, and direct communication.",
-      ctaPrimary: "Get in Touch",
-      ctaSecondary: "View Projects",
-      audit: {
-        label: "Check your website for free",
-        placeholder: "https://yoursite.com",
-        cta: "Analyse",
-      },
-      stats: {
-        projects: "Published",
-        location: "Location",
-        response: "Response",
-      },
-    },
-    metrics: {
-      sectionHeading: "Quality in numbers",
-      speed: {
-        unit: "Load time",
-        title: "Lightning Fast Loading",
-        description:
-          "Zero visitor drop-off from slow pages. Certified top scores on Google Core Web Vitals.",
-        widgetLabel: "Score Google",
-      },
-      code: {
-        badge: "Zero Bloat",
-        unit: "Bespoke",
-        title: "Tailor-Made Code",
-        description:
-          "No sluggish generic WordPress templates or builder bloat. Written cleanly from scratch.",
-      },
-      direct: {
-        badge: "Direct Contact",
-        unit: "Middlemen",
-        title: "Direct Dialogue",
-        description:
-          "Speak directly with the software engineer creating your website. Rapid same-day updates.",
-        widgetChat: "1-on-1 Dialogue",
-        widgetCall: "WhatsApp & Calls",
-      },
-      seo: {
-        unit: "Google Reach",
-        title: "Google SEO by Default",
-        description:
-          "Schema.org rich snippets, XML sitemaps, and semantic tags engineered to attract clients.",
-        widgetPosition: "★ Top Posição",
-      },
-    },
-    servicesPreview: {
-      badge: "Specialized Services",
-      title: "Crafted for Real Business Growth",
-      description:
-        "Bespoke digital architecture tailored to turn visitors into inquiries and clients.",
-      viewAll: "Explore all services",
-      items: [
-        {
-          badge: "High Conversion",
-          subtitle: "Design & SEO",
-          title: "Websites & Landing Pages",
-          description:
-            "Unique bespoke design, lightning load speeds (< 1s), and complete mobile and Google SEO optimization.",
-          metricLabel: "Performance Guaranteed",
-          metricValue: "Score 100/100 PageSpeed",
-          tags: ["Next.js", "Tailwind CSS", "Google SEO", "Framer Motion"],
-          action: "Build My Website",
-        },
-        {
-          badge: "Automated Sales",
-          subtitle: "Frictionless Checkout",
-          title: "Online Stores & E-Commerce",
-          description:
-            "Full-featured e-commerce platforms with integrated payments (Cards, Apple Pay, MB WAY) and seamless order management.",
-          metricLabel: "Secure Checkout",
-          metricValue: "Stripe • Local Payments • Invoicing",
-          tags: ["E-Commerce", "Stripe", "Fast Checkout", "Catalog Management"],
-          action: "Launch My Online Store",
-          previewStatus: "Order Approved",
-          previewConfirmed: "Confirmed",
-        },
-        {
-          badge: "Custom Software",
-          subtitle: "Workflows & Automation",
-          title: "Web Applications & Portals",
-          description:
-            "Custom web software, interactive dashboards, and client portals that automate manual operations and save your team countless hours.",
-          metricLabel: "Modern Architecture",
-          metricValue: "TypeScript & Cloud Databases",
-          tags: ["TypeScript", "Databases", "Authentication", "Dashboards"],
-          action: "Discuss Custom Solution",
-          previewScalable: "Scalable Traffic",
-        },
-      ],
-    },
-    featuredProjects: {
-      badge: "Selected Case Studies",
-      title: "Selected Projects",
-      description:
-        "Three published projects, chosen to show how design and engineering solve concrete problems. The brands are fictional; the sites are published.",
-      viewAll: "View all portfolio projects",
-    },
-    aboutPreview: {
-      badge: "Why Work With Me",
-      title: "Direct Engineering, Zero Fluff, Total Accountability",
-      description:
-        "When you hire me, you don't get routed to account managers or outsourced teams. You get a dedicated technical partner.",
-      pillars: [
-        {
-          num: "01",
-          title: "Direct Contact",
-          desc: "Talk directly with the engineer building your platform via WhatsApp, email, or scheduled call.",
-        },
-        {
-          num: "02",
-          title: "Full Code Ownership",
-          desc: "100% of source code, domains, and credentials are completely yours upon completion.",
-        },
-        {
-          num: "03",
-          title: "Legal Tax Compliance",
-          desc: "Every project is legally invoiced with official tax compliance under Portuguese and EU standards.",
-        },
-      ],
-      footerNote: "Want to inspect my code standards and technical philosophy?",
-      footerLink: "Read about Mateus & methodology",
-    },
-    quizTeaser: {
-      badge: "Interactive Solution Finder",
-      title: "Unsure what digital solution your business needs?",
-      description:
-        "Answer 3 quick questions in our interactive advisor to discover the most effective roadmap for your goals and budget.",
-      cta: "Start Solution Quiz",
-    },
-    ctaSection: {
-      badge: "Let's Build Together",
-      title: "Ready to elevate your digital presence?",
-      description:
-        "Let's discuss your project goals without any obligation. Contact me via form, scheduled call, or direct message.",
-      whatsappMessage:
-        "Hello Mateus, I saw your portfolio and would like to talk about a project!",
-      whatsappCta: "Chat on WhatsApp",
-    },
-    testimonials: {
-      badge: "What Clients Say",
-      title: "Trust Built Project by Project",
-      items: [
-        {
-          quote: "Mateus completely revolutionized our digital presence. We transitioned from an outdated website to a benchmark in our sector. Clients consistently praise the quality of our new platform.",
-          author: "Dr. Ricardo Silva",
-          role: "Managing Partner",
-          company: "Silva & Associates",
-        },
-        {
-          quote: "The online store exceeded all expectations. The checkout with MB WAY and Multibanco is flawless and the dashboard saves us hours every week. Highly recommended.",
-          author: "Ana Martins",
-          role: "Founder",
-          company: "Green Harvest",
-        },
-        {
-          quote: "We needed a Google Ads landing page that actually converted. The result was a dramatic drop in cost per lead and a conversion rate substantially above industry benchmarks.",
-          author: "Dr. João Costa",
-          role: "Clinical Director",
-          company: "Sorrir Dental Clinic",
-        },
-      ],
-    },
-  },
-
-  about: {
-    hero: {
-      badge: "Behind the Code",
-      title: "About Me.",
-      photoCaption: "Hi, I'm Mateus 👋",
-      introBefore: "I am ",
-      introAfter:
-        ", a freelance web developer based in Portugal. I blend technical software engineering with modern design aesthetics to create websites, e-commerce stores, and digital tools that command authority and generate measurable results.",
-    },
-    methodology: {
-      label: "Methodology",
-      title: "How I create tangible value for your project",
-      description:
-        "Streamlined workflows, transparent communication, and dedicated craftsmanship.",
-      pillars: [
-        {
-          number: "01",
-          title: "Business-Driven Results",
-          description:
-            "A website shouldn't just look attractive — it must generate sales, attract high-value inquiries, and cement brand credibility. Every interface component is strategically built to convert.",
-        },
-        {
-          number: "02",
-          title: "Cutting-Edge Code & Zero Bloat",
-          description:
-            "I reject sluggish page builders and heavy generic themes. I engineer clean Next.js and TypeScript architecture, guaranteeing instant loading speeds (< 0.8 seconds).",
-        },
-        {
-          number: "03",
-          title: "Direct & Transparent Communication",
-          description:
-            "You talk directly with the engineer writing your code. Continuous updates, transparent milestones, and reliable delivery with zero hidden overhead.",
-        },
-        {
-          number: "04",
-          title: "Ongoing Support & Full Autonomy",
-          description:
-            "After launch, your brand is fully supported. I deliver full code ownership and hands-on guidance so you manage your content with complete independence.",
-        },
-      ],
-    },
-    cta: {
-      title: "Have an idea or project in mind?",
-      description:
-        "Let's discuss your vision without obligation and define the best digital roadmap for your business.",
-      secondary: "Explore All Services",
-    },
-    photoAlt: "Photograph of Mateus Mendes",
-  },
-
   services: {
     badge: "Web Development Services",
     title: "Services.",
@@ -394,50 +172,6 @@ const en: Strings = {
           "Businesses with existing sites looking to modernize or outsource technical management with confidence.",
       },
     ],
-    standards: {
-      badge: "Engineering Standards",
-      title: "Guarantees built into every solution",
-      description:
-        "Regardless of the solution selected, all projects adhere strictly to high-standard benchmarks.",
-      items: [
-        {
-          id: "ownership",
-          title: "100% Code Ownership",
-          description:
-            "All source code, domains, and access credentials belong entirely to you. No hidden lock-in fees or hostage files.",
-        },
-        {
-          id: "speed",
-          title: "Instant Speed (< 1s)",
-          description:
-            "Sub-second Core Web Vitals with server-side rendering. Every second saved translates to higher conversion rates and Google rankings.",
-        },
-        {
-          id: "seo",
-          title: "Native Google SEO Architecture",
-          description:
-            "HTML5 semantic structure, Schema.org microdata, Open Graph social share tags, and dynamic sitemaps configured from day one.",
-        },
-        {
-          id: "cms",
-          title: "Effortless Content Autonomy",
-          description:
-            "Intuitive administration dashboard allowing any team member to update texts, products, or photos without touching code.",
-        },
-        {
-          id: "mobile",
-          title: "Flawless Mobile Experience",
-          description:
-            "Engineered with a mobile-first philosophy, meticulously tested across iPhone, Android, tablet, and desktop viewports.",
-        },
-        {
-          id: "invoicing",
-          title: "Compliant Invoicing & Direct Support",
-          description:
-            "Official legal invoicing with direct communication and guidance from the developer who engineered your platform.",
-        },
-      ],
-    },
     process: {
       badge: "Transparent Workflow",
       title: "How we collaborate step-by-step",
@@ -498,12 +232,6 @@ const en: Strings = {
     title: "Projects.",
     description:
       "Eight published sites, built end to end as case studies. Fictional brands, real decisions: structure, typography, interaction and code.",
-    pills: [
-      "Published sites",
-      "Original code",
-      "Accessibility considered",
-      "PT/EN when it matters",
-    ],
     highlights: {
       badge: "Criteria",
       title: "What stays the same across every project",
@@ -919,18 +647,9 @@ const en: Strings = {
     title: "Contact.",
     description:
       "Have an idea, need a high-converting website for your brand, or want to overhaul an existing platform? Fill in the form or reach out directly.",
-    newsletterBadge: "Free Resource",
-    newsletterTitle: "Want the Free Conversion Checklist?",
-    newsletterDesc: "12 points to audit your site today. Download the free PDF and start converting more visitors into clients.",
-    channelsTitle: "Direct Channels",
     emailLabel: "Direct Email",
-    emailNote: "Guaranteed same-day response",
-    whatsappLabel: "Professional WhatsApp",
-    whatsappNote: "Ideal for quick questions & voice notes",
     locationLabel: "Location",
     location: "Lisbon, Portugal",
-    locationNote: "Working with clients across Portugal & worldwide",
-    networksLabel: "Networks & Profiles",
     faqTitle: "Frequently Asked Questions",
     faq: [
       {
@@ -1102,16 +821,12 @@ const en: Strings = {
   },
 
   footer: {
-    availability: "Available for new projects in {year}",
-    ctaTitle: "Ready to elevate your digital presence?",
     ctaDescription: "Let's discuss your goals and build a tailored solution.",
     cta: "Start a Conversation",
     tagline:
       "Professional web development focused on technical excellence, speed, and real business results.",
     location: "Lisbon, Portugal",
     responseTime: "Response within {time}",
-    responseTimeValue: "24 hours",
-    servicesTitle: "Services",
     services: [
       "Corporate Websites",
       "High-Converting Landing Pages",
@@ -1120,12 +835,7 @@ const en: Strings = {
       "SEO & Performance Optimization",
     ],
     navTitle: "Navigation",
-    contactTitle: "Direct Contact",
-    newsletterTitle: "Newsletter",
-    newsletterNote: "Conversion checklist and technical notes. No spam.",
     privacy: "Privacy Policy",
-    madeWith: "Built with Next.js & Tailwind CSS",
-    copyright: "© {year} Mateus Mendes. All rights reserved.",
   },
 
   notFound: {
@@ -1137,272 +847,13 @@ const en: Strings = {
     navLabel: "Error navigation",
   },
 
-  whatsappFloat: {
-    aria: "Message me on WhatsApp",
-  },
-
-  command: {
-    open: "Quick search",
-    openAria: "Open quick search (Ctrl+K)",
-    placeholder: "Search pages, projects, actions…",
-    sections: {
-      navigation: "Navigation",
-      projects: "Projects",
-      actions: "Actions",
-    },
-    actions: {
-      theme: "Toggle theme (light / dark)",
-      language: "Toggle language (PT / EN)",
-      copyEmail: "Copy email address",
-      copied: "Copied!",
-      whatsapp: "Message on WhatsApp",
-      github: "Open GitHub",
-      linkedin: "Open LinkedIn",
-    },
-    empty: "No results for",
-    hintSelect: "Select",
-    hintClose: "Close",
-  },
-
   backToTop: {
     label: "Back to top",
-  },
-
-  languageToggle: {
-    switchToPortuguese: "Mudar idioma para Português",
-    switchToEnglish: "Switch language to English",
-    currentPt: "Português / English (Current: PT)",
-    currentEn: "Português / English (Current: EN)",
   },
 
   themeToggle: {
     switchToLight: "Switch to light theme",
     switchToDark: "Switch to dark theme",
-  },
-
-  mobileNav: {
-    language: "Language",
-    theme: "Theme",
-  },
-
-  stats: {
-    sectionHeading: "My work in numbers",
-    clickToClose: "Click to close",
-    clickToLearnMore: "Click to learn more",
-    items: [
-      {
-        id: "speed",
-        metric: "< 0.8s",
-        label: "Lightning-Fast Loading",
-        badge: "Performance",
-        details:
-          "Top scores on Google PageSpeed ensuring no visitor bounces due to slow loading times.",
-      },
-      {
-        id: "custom",
-        metric: "100%",
-        label: "Tailor-Made Code",
-        badge: "Quality",
-        details:
-          "No bloated templates or vulnerable plugins. Every line is hand-crafted for your business goals.",
-      },
-      {
-        id: "response",
-        metric: "< 24h",
-        label: "Response Time",
-        badge: "Communication",
-        details:
-          "Dedicated direct contact via WhatsApp, email, or scheduled call throughout the entire cycle.",
-      },
-      {
-        id: "roi",
-        metric: "100%",
-        label: "Conversion Focus",
-        badge: "Results",
-        details:
-          "Interfaces structured to turn passive visitors into engaged leads and loyal paying clients.",
-      },
-    ],
-  },
-
-  terminal: {
-    badge: "Behind the Scenes & Rigor",
-    title: "My Engineering Philosophy",
-    description:
-      "Inspect the engineering standards, methodology, and commitments applied to every line of code I craft for you.",
-    path: "philosophy",
-    copy: "Copy",
-    copied: "✓ Copied",
-    status: "Build succeeded — 0 errors",
-    files: [
-      {
-        id: "valores",
-        name: "principles.ts",
-        language: "typescript",
-        content: `// Engineering Philosophy — Mateus Mendes
-export const engineeringPrinciples = {
-  cleanCode: {
-    zeroBloatware: true, // I reject sluggish templates and heavy page builders
-    architecture: "Next.js 16 + TypeScript + Tailwind CSS",
-    speedTarget: "< 0.8s initial page load",
-  },
-  clientRelationship: {
-    middlemen: 0, // You speak directly with the engineer writing your code
-    transparency: "Clear roadmap defined in private consultation with zero hidden fees",
-    communication: "Direct channel open throughout the entire project",
-  },
-  ultimateGoal: "Deliver a revenue engine and undeniable digital authority for your brand.",
-};`,
-      },
-      {
-        id: "processo",
-        name: "process.json",
-        language: "json",
-        content: `{
-  "phase_01": {
-    "name": "Diagnosis & Strategy",
-    "goal": "Understand target audience and business objectives."
-  },
-  "phase_02": {
-    "name": "UI/UX Design & Architecture",
-    "goal": "Iterative design approval prior to writing production code."
-  },
-  "phase_03": {
-    "name": "Development & Optimization",
-    "goal": "Bespoke clean code, strict mobile tests, and top PageSpeed score."
-  },
-  "phase_04": {
-    "name": "Deployment & Handover",
-    "goal": "Production launch with SSL and complete client autonomy."
-  }
-}`,
-      },
-      {
-        id: "garantias",
-        name: "guarantees.md",
-        language: "markdown",
-        content: `# Commitments Upheld in Every Project
-
-✓ 100% Full Code Ownership & Asset Handover upon completion
-✓ Compliant Legal Invoicing according to regulations
-✓ Deep Technical Google Search Engine Optimization (SEO)
-✓ Rigorous responsiveness across iOS, Android, macOS & Windows
-✓ Post-launch support and training for autonomous content management`,
-      },
-    ],
-  },
-
-  stackExplorer: {
-    badge: "Interactive Explorer",
-    title: "My Tech Stack & Business Value",
-    description:
-      "Click on any technology to inspect its real impact on your website speed, security, and revenue.",
-    filters: {
-      all: "All",
-      backend: "Backend & Payments",
-    },
-    labels: {
-      businessBenefit: "Business Benefit",
-      appliedIn: "Applied In",
-    },
-    items: [
-      {
-        id: "nextjs",
-        name: "Next.js 16 & React 19",
-        category: "frontend",
-        categoryLabel: "Frontend Architecture",
-        tagline: "The gold standard for world-class web applications.",
-        businessBenefit:
-          "Server-side rendering (SSR) that positions your website at the top of Google searches and delivers instant sub-second page loads.",
-        metric: "< 0.8s",
-        metricLabel: "Load Speed Target",
-        usedFor: "Brand websites, e-commerce stores, and high-traffic web platforms.",
-      },
-      {
-        id: "typescript",
-        name: "TypeScript",
-        category: "frontend",
-        categoryLabel: "Reliability & Code",
-        tagline: "Robust, statically typed code free of runtime glitches.",
-        businessBenefit:
-          "Catches bugs before your customers ever encounter them, ensuring your website stays rock solid 24/7 without unexpected crashes.",
-        metric: "99.9%",
-        metricLabel: "Production Reliability",
-        usedFor: "Every production application, guaranteeing long-term stability and maintainability.",
-      },
-      {
-        id: "tailwind",
-        name: "Tailwind CSS v4 & Modern CSS",
-        category: "frontend",
-        categoryLabel: "Styling & Responsive UI",
-        tagline: "Tailored UI design without legacy framework bloat.",
-        businessBenefit:
-          "Produces ultra-lean CSS and razor-sharp responsiveness, giving your site native app speed on every smartphone and desktop.",
-        metric: "100%",
-        metricLabel: "Responsive Fidelity",
-        usedFor: "Fluid interfaces, dark/light modes, and custom bespoke design systems.",
-      },
-      {
-        id: "motion",
-        name: "Framer Motion & CSS Animations",
-        category: "animation",
-        categoryLabel: "Motion & Polish",
-        tagline: "Delightful micro-interactions that captivate visitors.",
-        businessBenefit:
-          "Elevates standard static browsing into an engaging, polished journey that increases dwell time and conversion rates.",
-        metric: "60 FPS",
-        metricLabel: "Animation Smoothness",
-        usedFor: "Page transitions, scroll-triggered reveals, and magnetic interactive buttons.",
-      },
-      {
-        id: "threejs",
-        name: "Three.js & Canvas 3D",
-        category: "animation",
-        categoryLabel: "Visual Experiences",
-        tagline: "Interactive 3D graphics rendered directly in the browser.",
-        businessBenefit:
-          "Sets your brand unmistakably apart from competitors, signaling prestige and high-tech innovation.",
-        metric: "WebGL",
-        metricLabel: "Hardware Acceleration",
-        usedFor: "Interactive 3D product previews, hero canvas visuals, and memorable experiences.",
-      },
-      {
-        id: "payments",
-        name: "Stripe & Portuguese Payments",
-        category: "backend",
-        categoryLabel: "Frictionless Checkout",
-        tagline: "Zero-friction payment experience for local & global buyers.",
-        businessBenefit:
-          "Empowers clients to pay with their preferred payment methods (MB WAY, Multibanco, Apple Pay, Cards) without friction.",
-        metric: "0 Friction",
-        metricLabel: "Checkout Flow",
-        usedFor: "Online stores, ticket sales, digital consulting, and product subscriptions.",
-      },
-      {
-        id: "backend",
-        name: "Node.js, PostgreSQL & Prisma",
-        category: "backend",
-        categoryLabel: "Databases & APIs",
-        tagline: "Enterprise data security and lightning processing.",
-        businessBenefit:
-          "Secure encrypted storage for client data, orders, and inquiries with zero data loss.",
-        metric: "A+",
-        metricLabel: "Security Rating",
-        usedFor: "User portals, client authentication, live dashboards, and internal automation.",
-      },
-      {
-        id: "seo",
-        name: "Technical SEO & Web Vitals",
-        category: "seo",
-        categoryLabel: "Google Optimization",
-        tagline: "Engineered from the ground up for the Google search algorithm.",
-        businessBenefit:
-          "Dynamic metadata, XML sitemaps, Schema.org rich snippets, and 100/100 PageSpeed scores to dominate organic search.",
-        metric: "100/100",
-        metricLabel: "PageSpeed Target",
-        usedFor: "All client websites to drive free high-intent organic visitors from Google.",
-      },
-    ],
   },
 
   quiz: {
@@ -1599,30 +1050,6 @@ export const engineeringPrinciples = {
 
   common: {
     startConversation: "Start a Conversation",
-  },
-
-  cookieConsent: {
-    title: "Manage Cookies",
-    description: "We use cookies to improve your experience, analyze traffic, and personalize content.",
-    alwaysActive: "Always active",
-    necessary: {
-      title: "Necessary",
-      desc: "Essential for the website to function (security, network, accessibility).",
-    },
-    analytics: {
-      title: "Analytics",
-      desc: "Helps us understand how visitors interact (Vercel Analytics, Google Analytics).",
-    },
-    marketing: {
-      title: "Marketing",
-      desc: "Used for personalized ads and campaign measurement (Meta Pixel, Google Ads).",
-    },
-    acceptAll: "Accept All",
-    rejectAll: "Only Necessary",
-    savePreferences: "Save Preferences",
-    footer: "You can change your preferences at any time in our ",
-    policyLink: "Privacy Policy",
-    footer2: ".",
   },
   audit: {
     meta: {

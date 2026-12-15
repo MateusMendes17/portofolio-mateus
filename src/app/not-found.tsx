@@ -44,9 +44,6 @@ export default function NotFound() {
     { href: "/contacto", label: t.nav.contact, note: isEnglish ? "Reply within 24h" : "Resposta em 24h" },
   ];
 
-  const openSearch = () =>
-    window.dispatchEvent(new KeyboardEvent("keydown", { key: "k", ctrlKey: true, metaKey: true }));
-
   const shortPath = pathname.length > 28 ? `${pathname.slice(0, 28)}…` : pathname;
 
   return (
@@ -86,7 +83,7 @@ export default function NotFound() {
           </h1>
           <p className="m-0 mt-6 max-w-[52ch] text-lg leading-relaxed text-muted">
             {t.notFound.description}{" "}
-            {isEnglish ? "Pick a path below or search the site." : "Escolha um caminho abaixo ou pesquise no site."}
+            {isEnglish ? "Pick a path below." : "Escolha um caminho abaixo."}
           </p>
 
           <nav aria-label={t.notFound.navLabel} className="mt-8 flex flex-wrap items-center gap-3">
@@ -96,14 +93,6 @@ export default function NotFound() {
             >
               {t.notFound.backHome} <span aria-hidden="true" className="ml-2">→</span>
             </Link>
-            <button
-              type="button"
-              onClick={openSearch}
-              className="inline-flex min-h-[52px] cursor-pointer items-center justify-center gap-2 rounded-full border-[1.5px] border-ink px-7 font-semibold text-ink transition-colors hover:bg-ink hover:text-bg"
-            >
-              {isEnglish ? "Search the site" : "Pesquisar no site"}
-              <kbd className="rounded-full border border-current/30 px-2 py-0.5 font-mono text-[11px]">Ctrl K</kbd>
-            </button>
           </nav>
         </div>
 

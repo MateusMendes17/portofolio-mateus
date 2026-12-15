@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mock · FORJA · Mateus Mendes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="mock.css" />
+<style>
+  .case-links { margin-top: 2rem; display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; }
+  .disc { margin-top: 1.25rem; font-size: .8125rem; color: var(--muted); }
+  .shot { position: relative; height: 260vh; }
+  .shot .sticky { position: sticky; top: 72px; height: calc(100vh - 96px); display: grid; place-items: center; }
+  .shot .frame { width: min(100%, 1100px); height: 100%; max-height: 720px; border-radius: 18px; overflow: hidden; background: var(--soft); box-shadow: 0 0 0 1px var(--line), 0 50px 100px -60px rgb(0 0 0 / .45); display: flex; flex-direction: column; }
+  .shot .bar { display: flex; align-items: center; gap: .4rem; padding: .7rem 1rem; border-bottom: 1px solid var(--line); background: var(--bg); font-size: .8125rem; color: var(--muted); }
+  .shot .bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+  .shot .bar span { margin-left: .75rem; }
+  .shot .view { position: relative; flex: 1; overflow: hidden; }
+  .shot .view img { width: 100%; height: auto; will-change: transform; }
+  .shot .hint { position: absolute; left: 50%; bottom: 1rem; transform: translateX(-50%); padding: .35rem .8rem; border-radius: 999px; background: color-mix(in oklab, var(--bg) 85%, transparent); font-size: .75rem; color: var(--muted); }
+  @media (max-width: 760px), (prefers-reduced-motion: reduce) { .shot { height: auto; } .shot .sticky { position: static; height: auto; } .shot .frame { height: 70vh; } .shot .view { overflow-y: auto; } .shot .view img { transform: none !important; } .shot .hint { display: none; } }
+  .specs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; border-top: 1px solid var(--line); padding-top: 2rem; }
+  .specs dt { font-size: .8125rem; color: var(--muted); }
+  .specs dd { margin: .4rem 0 0; font-weight: 500; }
+  @media (max-width: 760px) { .specs { grid-template-columns: 1fr 1fr; } }
+  .mgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+  @media (max-width: 760px) { .mgrid { grid-template-columns: 1fr 1fr; } }
+  .block { display: grid; grid-template-columns: 1fr 2fr; gap: 2rem 4rem; padding-block: clamp(3rem, 2rem + 3vw, 5rem); border-top: 1px solid var(--line); }
+  .block h2 { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); letter-spacing: -0.03em; }
+  .block p + p { margin-top: 1.1rem; }
+  .block p, .block li { color: color-mix(in oklab, var(--ink) 78%, var(--muted)); line-height: 1.7; }
+  .block ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 1rem; }
+  .block li { padding-left: 1.5rem; position: relative; }
+  .block li::before { content: "—"; position: absolute; left: 0; color: var(--muted); }
+  .dec { counter-reset: d; display: grid; gap: 2rem; }
+  .dec > div { counter-increment: d; display: grid; grid-template-columns: 3rem 1fr; gap: .5rem 1rem; }
+  .dec > div::before { content: counter(d, decimal-leading-zero); font-size: .875rem; color: var(--muted); padding-top: .2rem; font-variant-numeric: tabular-nums; }
+  .dec h3 { font-size: 1.25rem; letter-spacing: -0.02em; }
+  .dec p { grid-column: 2; }
+  code { font: .9em ui-monospace, Menlo, Consolas, monospace; padding: .05em .35em; border-radius: 6px; background: var(--soft); }
+  @media (max-width: 760px) { .block { grid-template-columns: 1fr; } }
+  .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .pager a { position: relative; display: block; padding: 2rem; border-radius: 20px; background: var(--soft); text-decoration: none; overflow: hidden; }
+  .pager small { color: var(--muted); font-size: .8125rem; }
+  .pager b { display: block; margin-top: .5rem; font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem); font-weight: 600; letter-spacing: -0.03em; transition: transform .45s var(--ease); }
+  .pager a:hover b { transform: translateX(6px); }
+  .pager a.next { text-align: right; }
+  .pager a.next:hover b { transform: translateX(-6px); }
+  .pager img { position: absolute; right: -10%; bottom: -30%; width: 55%; border-radius: 12px; opacity: 0; transform: translateY(20px) rotate(-4deg); transition: opacity .45s var(--ease), transform .6s var(--ease); }
+  .pager a.prev img { right: auto; left: -10%; transform: translateY(20px) rotate(4deg); }
+  .pager a:hover img { opacity: .9; transform: translateY(0) rotate(-4deg); }
+  .pager a.prev:hover img { transform: translateY(0) rotate(4deg); }
+  .pager a > *:not(img) { position: relative; z-index: 1; }
+  @media (max-width: 640px) { .pager { grid-template-columns: 1fr; } .pager img { display: none; } }
+</style>
+</head>
+<body>
+<div class="mock">MOCK · não publicado</div>
+<header>
+  <div class="wrap">
+    <a class="logo" href="mock.html">Mateus Mendes</a>
+    <nav class="main" aria-label="Principal"><a href="servicos.html" data-roll>Serviços</a><a href="projetos.html" aria-current="page" data-roll>Projetos</a><a href="como-trabalho.html" data-roll>Como trabalho</a><a href="avaliador.html" data-roll>Avaliador</a></nav>
+    <div class="tools">
+      <span class="lang"><button aria-pressed="true">PT</button> / <button aria-pressed="false">EN</button></span>
+      <button id="theme" aria-label="Mudar tema">Escuro</button>
+      <a class="btn sm cta-top" href="contacto.html" data-roll>Pedir orçamento</a>
+      <button class="menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="mmenu"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+<div class="mmenu" id="mmenu" aria-hidden="true">
+  <nav aria-label="Menu"><a href="mock.html" style="--i:0"><span>01</span>Início</a><a href="servicos.html" style="--i:1"><span>02</span>Serviços</a><a href="projetos.html" style="--i:2" aria-current="page"><span>03</span>Projetos</a><a href="como-trabalho.html" style="--i:3"><span>04</span>Como trabalho</a><a href="avaliador.html" style="--i:4"><span>05</span>Avaliador</a><a href="sobre.html" style="--i:5"><span>06</span>Sobre</a><a href="contacto.html" style="--i:6"><span>07</span>Contacto</a></nav>
+  <div class="mm-foot">
+    <span class="lang"><button aria-pressed="true">PT</button> / <button aria-pressed="false">EN</button></span>
+    <button class="mm-theme" aria-label="Mudar tema">Tema escuro</button>
+  </div>
+  <a class="btn mm-cta" href="contacto.html">Pedir orçamento <span class="arrow">→</span></a>
+</div>
+<div class="mbar" aria-hidden="true"><a class="btn" href="contacto.html">Pedir orçamento</a><a class="btn ghost" href="#">WhatsApp</a></div>
+<main>
+
+  <section class="page-hero wrap" data-load>
+    <p class="kicker rv"><a class="link" href="projetos.html">Projetos</a> · 08 / 08 · Ginásio · Braga</p>
+    <h1 class="lines"><span><span>FORJA</span></span></h1>
+    <p class="lead rv" style="--i:3">Um ginásio em Braga com nove formatos de aula, horário semanal, planos, treinadores e uma aula experimental — tudo com a voz de uma oficina, não de uma app de fitness.</p>
+    <div class="case-links rv" style="--i:4">
+      <a class="btn" href="https://forja-training-club.vercel.app" target="_blank" rel="noopener noreferrer"><span data-roll>Abrir site</span><span class="arrow">↗</span></a>
+      <a class="link" href="https://github.com/MateusMendes17/forja-training-club" target="_blank" rel="noopener noreferrer">Ver código ↗</a>
+    </div>
+    <p class="disc rv" style="--i:5">Projeto de portfólio. Marca e dados fictícios.</p>
+  </section>
+
+  <section class="shot" data-scrollshot aria-label="Página completa de FORJA" style="padding:0">
+    <div class="sticky wrap"><div class="frame"><div class="bar"><i></i><i></i><i></i><span>forja-training-club.vercel.app</span></div><div class="view"><img src="../../public/projetos/forja/long.webp" alt="Página completa de FORJA" /><span class="hint">Continue a descer para percorrer o site</span></div></div></div>
+  </section>
+
+  <section class="wrap" style="padding-bottom:0">
+    <dl class="specs rv">
+      <div><dt>Formato</dt><dd>Site multi-página</dd></div>
+      <div><dt>Estado</dt><dd>Publicado</dd></div>
+      <div><dt>Stack</dt><dd>HTML, CSS, JavaScript (ES modules), Vercel</dd></div>
+      <div><dt>Papel</dt><dd>Design e desenvolvimento</dd></div>
+    </dl>
+  </section>
+
+  <section class="wrap">
+    <div class="mgrid"><div class="stat rv" style="--i:0"><b data-count="91">0</b><span>Avaliador</span></div><div class="stat rv" style="--i:1"><b data-count="86">0</b><span>Desempenho móvel</span></div><div class="stat rv" style="--i:2"><b data-count="100">0</b><span>Acessibilidade</span></div><div class="stat rv" style="--i:3"><b data-count="100">0</b><span>SEO</span></div></div>
+    <p class="disc rv">Medido a 2026-11-08 com o Avaliador e o Google PageSpeed (mobile); conteúdo principal visível em 3,6 s. Para além das medições automáticas, a verificação manual foi feita no navegador, com teclado, foco visível e movimento reduzido.</p>
+  </section>
+
+  <section class="wrap" style="padding-top:0">
+    <div class="block rv"><h2>Brief</h2><div><p>FORJA Training Club é um ginásio fictício em Braga, fundado em 2017. O site tinha de mostrar que o treino é acompanhado e que existe um plano para quem nunca treinou ou quer recomeçar.</p><p>O brief incluía horário, aulas, planos, treinadores, instalações, contactos, FAQ e marcação de aula experimental. A marca, os treinadores e os dados são fictícios.</p></div></div>
+    <div class="block rv"><h2>Decisões</h2><div class="dec"><div><h3>Uma oficina, não uma app</h3><p>Preto grafite, azul profundo e Anton em maiúsculas. A linguagem visual vem de ferramentas, placas e horários de oficina; o azul marca ação e estado.</p></div><div><h3>Horário como peça central</h3><p>A grelha semanal mostra aulas, níveis e treinadores; cada aula tem página própria. O visitante pode filtrar por dia e por formato.</p></div><div><h3>Planos sem letras pequenas</h3><p>Os três planos têm preço, condições e um quiz que ajuda a escolher. A aula experimental é o CTA principal em todas as páginas.</p></div></div></div>
+    <div class="block rv"><h2>Construção</h2><ul><li>Site multi-página com módulos ES e carregamento condicional por rota: UI, motion, home, horário, aulas, planos, quiz, treinadores, instalações, trial e FAQ.</li><li>Horário filtrável, páginas de aula, planos, quiz de recomendação, formulário de aula experimental, FAQ e consentimento de cookies. Há uma folha de estilos de impressão para o horário.</li><li>Fontes locais, imagens WebP, componentes partilhados e JavaScript sem dependências. O HTML é estático e o conteúdo é renderizado a partir de dados.</li></ul></div>
+    <div class="block rv"><h2>Acessibilidade & performance</h2><div><p>O menu e os diálogos gerem foco e fecham com Esc; há skip link, foco visível e <code>prefers-reduced-motion</code>. Os formulários têm labels e os acordeões usam <code>aria-expanded</code>.</p><p>A grelha de horário mantém uma ordem de leitura por dia e por aula, e os cartões de plano expõem preço e condições no próprio conteúdo.</p></div></div>
+    <div class="block rv"><h2>Próximo passo</h2><p>Testar o horário e o quiz com leitores de ecrã e ligar a marcação a um calendário real.</p></div>
+  </section>
+
+  <section class="wrap" style="padding-top:0">
+    <nav class="pager" aria-label="Navegação entre projetos">
+      <a class="prev" href="caso-aqualis.html"><small>← Anterior</small><b>AquaLis</b><img src="../../public/projetos/aqualis/cover.webp" alt="" /></a>
+      <a class="next" href="caso-torra-lusa.html"><small>Seguinte →</small><b>Torra Lusa</b><img src="../../public/projetos/torra-lusa/cover.webp" alt="" /></a>
+    </nav>
+  </section>
+  
+  <section class="contact wrap">
+    <h2 class="lines"><span><span data-wave>Quer um site</span></span><span><span style="--l:1" data-wave>assim?</span></span></h2>
+    <p class="muted rv" style="margin-top:1.5rem">Podemos conversar em detalhe sobre o seu projeto e desenhar a proposta ideal.</p>
+    <div class="ctas rv"><a class="btn" href="contacto.html"><span data-roll>Pedir orçamento</span><span class="arrow">→</span></a><a class="link" href="mailto:mateusmm.dev@gmail.com">mateusmm.dev@gmail.com</a></div>
+  </section>
+</main>
+<footer><div class="wrap"><span>© 2026 Mateus Mendes · Lisboa</span><nav aria-label="Rodapé"><a href="mock.html">Início</a><a href="projetos.html">Projetos</a><a href="servicos.html">Serviços</a><a href="como-trabalho.html">Como trabalho</a><a href="avaliador.html">Avaliador</a><a href="sobre.html">Sobre</a><a href="contacto.html">Contacto</a><a href="#">Privacidade</a></nav></div></footer>
+<div class="follow" aria-hidden="true"><img alt="" src="../../public/projetos/torra-lusa/cover.webp" /></div>
+<script src="mock.js"></script>
+</body>
+</html>

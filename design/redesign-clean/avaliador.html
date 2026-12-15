@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mock · Avaliador · Mateus Mendes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="mock.css" />
+<style>
+  .ring-wrap { position: relative; width: min(100%, 360px); aspect-ratio: 1; margin-inline: auto; }
+  .ring-wrap svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .ring-wrap circle { fill: none; stroke-width: 6; }
+  .ring-wrap .bg { stroke: var(--line); }
+  .ring-wrap .fg { stroke: var(--ink); stroke-linecap: round; }
+  .ring-wrap .val { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+  .ring-wrap .val b { font-size: clamp(4rem, 3rem + 3vw, 6rem); font-weight: 600; letter-spacing: -0.06em; line-height: 1; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 6rem); align-items: center; }
+  @media (max-width: 800px) { .two { grid-template-columns: 1fr; } }
+  .bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; }
+  .bars .lab { display: flex; justify-content: space-between; font-size: .9375rem; margin-bottom: .5rem; }
+  .bars .lab span:last-child { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .bars .t { height: 2px; background: var(--line); overflow: hidden; }
+  .bars .t i { display: block; height: 100%; background: var(--ink); transform-origin: left; transform: scaleX(0); transition: transform 1.2s var(--ease); transition-delay: calc(var(--i) * 90ms); }
+  [data-bars].in .t i { transform: scaleX(var(--w)); }
+</style>
+</head>
+<body>
+<div class="mock">MOCK · não publicado</div>
+<header>
+  <div class="wrap">
+    <a class="logo" href="mock.html">Mateus Mendes</a>
+    <nav class="main" aria-label="Principal"><a href="servicos.html" data-roll>Serviços</a><a href="projetos.html" data-roll>Projetos</a><a href="como-trabalho.html" data-roll>Como trabalho</a><a href="avaliador.html" aria-current="page" data-roll>Avaliador</a></nav>
+    <div class="tools">
+      <span class="lang"><button aria-pressed="true">PT</button> / <button aria-pressed="false">EN</button></span>
+      <button id="theme" aria-label="Mudar tema">Escuro</button>
+      <a class="btn sm cta-top" href="contacto.html" data-roll>Pedir orçamento</a>
+      <button class="menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="mmenu"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+<div class="mmenu" id="mmenu" aria-hidden="true">
+  <nav aria-label="Menu"><a href="mock.html" style="--i:0"><span>01</span>Início</a><a href="servicos.html" style="--i:1"><span>02</span>Serviços</a><a href="projetos.html" style="--i:2"><span>03</span>Projetos</a><a href="como-trabalho.html" style="--i:3"><span>04</span>Como trabalho</a><a href="avaliador.html" style="--i:4" aria-current="page"><span>05</span>Avaliador</a><a href="sobre.html" style="--i:5"><span>06</span>Sobre</a><a href="contacto.html" style="--i:6"><span>07</span>Contacto</a></nav>
+  <div class="mm-foot">
+    <span class="lang"><button aria-pressed="true">PT</button> / <button aria-pressed="false">EN</button></span>
+    <button class="mm-theme" aria-label="Mudar tema">Tema escuro</button>
+  </div>
+  <a class="btn mm-cta" href="contacto.html">Pedir orçamento <span class="arrow">→</span></a>
+</div>
+<div class="mbar" aria-hidden="true"><a class="btn" href="contacto.html">Pedir orçamento</a><a class="btn ghost" href="#">WhatsApp</a></div>
+<main>
+
+  <section class="page-hero wrap" data-load data-report-demo>
+    <div class="av-hero">
+      <div>
+        <p class="kicker rv">Avaliador de sites · grátis</p>
+        <h1 class="lines"><span><span>Avalie o seu site</span></span><span><span style="--l:1">em segundos.</span></span></h1>
+        <p class="lead rv" style="--i:3">Escreva o endereço e veja o relatório a ser feito em direto: nota de 0 a 100 e o que corrigir primeiro.</p>
+        <form class="field rv" style="--i:4"><label class="sr" for="a">Endereço do site</label><input id="a" autocomplete="off" /><button class="btn sm" type="submit"><span class="label" data-roll>Analisar</span></button></form>
+        <p class="muted rv" style="--i:5;margin-top:1rem;font-size:.875rem">Só a página inicial · <a class="link" href="#">comparar com um concorrente</a></p>
+      </div>
+      <div class="report rv" style="--i:3" aria-live="polite">
+        <div class="r-top"><span class="r-url"><span class="r-lock" aria-hidden="true"></span><span data-r-url>o-seu-site.pt</span></span><span class="r-tag" data-r-tag>Exemplo</span></div>
+        <div class="r-score">
+          <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="52" /><circle class="fg" cx="60" cy="60" r="52" /></svg>
+          <div><b data-r-score>0</b><span>de 100</span></div>
+        </div>
+        <ul class="r-rows">
+          <li><span>Segurança</span><span class="r-t"><i></i></span><b>–</b></li><li><span>SEO</span><span class="r-t"><i></i></span><b>–</b></li><li><span>Telemóvel</span><span class="r-t"><i></i></span><b>–</b></li><li><span>Velocidade</span><span class="r-t"><i></i></span><b>–</b></li><li><span>Acessibilidade</span><span class="r-t"><i></i></span><b>–</b></li><li><span>Conteúdo</span><span class="r-t"><i></i></span><b>–</b></li><li><span>Peso</span><span class="r-t"><i></i></span><b>–</b></li>
+        </ul>
+        <p class="r-fix" data-r-fix>&nbsp;</p>
+      </div>
+    </div>
+  </section>
+  <section class="wrap">
+    <div class="two">
+      <div class="ring-wrap"><svg viewBox="0 0 120 120" data-ring="91"><circle class="bg" cx="60" cy="60" r="54" /><circle class="fg" cx="60" cy="60" r="54" /></svg><div class="val"><b data-ring-value>0</b><span class="muted" style="font-size:.875rem">de 100</span></div></div>
+      <div>
+        <h2 class="big lines"><span><span>Este site teve 91.</span></span><span><span style="--l:1">Também tenho</span></span><span><span style="--l:2">trabalho a fazer.</span></span></h2>
+        <p class="muted rv" style="margin-top:1.25rem">Nota do portofolio-mateus.vercel.app no Avaliador, medida a 2026-11-08.</p>
+      </div>
+    </div>
+  </section>
+  <section class="wrap" style="padding-top:0">
+    <div class="head"><h2 class="lines"><span><span>O que mede.</span></span></h2></div>
+    <ul class="bars" data-bars>
+      <li style="--i:0;--w:1.000"><div class="lab"><span>Segurança e base</span><span>18%</span></div><div class="t"><i></i></div></li><li style="--i:1;--w:1.000"><div class="lab"><span>SEO técnico</span><span>18%</span></div><div class="t"><i></i></div></li><li style="--i:2;--w:0.778"><div class="lab"><span>Mobile e usabilidade</span><span>14%</span></div><div class="t"><i></i></div></li><li style="--i:3;--w:0.778"><div class="lab"><span>Desempenho</span><span>14%</span></div><div class="t"><i></i></div></li><li style="--i:4;--w:0.667"><div class="lab"><span>Acessibilidade</span><span>12%</span></div><div class="t"><i></i></div></li><li style="--i:5;--w:0.667"><div class="lab"><span>Conteúdo e conversão</span><span>12%</span></div><div class="t"><i></i></div></li><li style="--i:6;--w:0.667"><div class="lab"><span>Peso da página</span><span>12%</span></div><div class="t"><i></i></div></li>
+    </ul>
+  </section>
+  
+  <section class="contact wrap">
+    <h2 class="lines"><span><span data-wave>Quer que eu</span></span><span><span style="--l:1" data-wave>corrija isto?</span></span></h2>
+    
+    <div class="ctas rv"><a class="btn" href="contacto.html"><span data-roll>Pedir orçamento</span><span class="arrow">→</span></a><a class="link" href="mailto:mateusmm.dev@gmail.com">mateusmm.dev@gmail.com</a></div>
+  </section>
+</main>
+<footer><div class="wrap"><span>© 2026 Mateus Mendes · Lisboa</span><nav aria-label="Rodapé"><a href="mock.html">Início</a><a href="projetos.html">Projetos</a><a href="servicos.html">Serviços</a><a href="como-trabalho.html">Como trabalho</a><a href="avaliador.html">Avaliador</a><a href="sobre.html">Sobre</a><a href="contacto.html">Contacto</a><a href="#">Privacidade</a></nav></div></footer>
+<div class="follow" aria-hidden="true"><img alt="" src="../../public/projetos/torra-lusa/cover.webp" /></div>
+<script src="mock.js"></script>
+</body>
+</html>

@@ -30,228 +30,6 @@ const pt = {
     homeAria: "Página inicial — Mateus Mendes",
   },
 
-  home: {
-    hero: {
-      availability: "Disponível para Novos Projetos",
-      titleBefore: "Websites & Soluções Web",
-      titleAccent: "Focadas em Resultados",
-      subtitle:
-        "Desenvolvimento à medida com código limpo, carregamento rápido e contacto direto.",
-      ctaPrimary: "Falar Comigo",
-      ctaSecondary: "Ver Projetos",
-      audit: {
-        label: "Avalie o seu site grátis",
-        placeholder: "https://oseusite.pt",
-        cta: "Analisar",
-      },
-      stats: {
-        projects: "Publicados",
-        location: "Localização",
-        response: "Resposta",
-      },
-    },
-    metrics: {
-      sectionHeading: "Qualidade em números",
-      speed: {
-        unit: "Carregamento",
-        title: "Carregamento Relâmpago",
-        description:
-          "Nenhum cliente desiste por lentidão. Pontuação máxima nos Core Web Vitals do Google.",
-        widgetLabel: "Score Google",
-      },
-      code: {
-        badge: "Sem Bloatware",
-        unit: "Sob Medida",
-        title: "Código Sob Medida",
-        description:
-          "Sem templates reciclados ou plugins lentos. Construído de raiz com Next.js e TypeScript.",
-      },
-      direct: {
-        badge: "Linha Direta",
-        unit: "Intermediários",
-        title: "Zero Intermediários",
-        description:
-          "Fala diretamente com quem programa o site. Acompanhamento contínuo e canal aberto.",
-        widgetChat: "Canal 1-para-1",
-        widgetCall: "WhatsApp & Chamada",
-      },
-      seo: {
-        unit: "No Google",
-        title: "Google SEO de Raiz",
-        description:
-          "Arquitetura semântica, Schema.org e sitemaps feitos para atrair tráfego orgânico gratuito.",
-        widgetPosition: "★ Top Posição",
-      },
-    },
-    servicesPreview: {
-      badge: "O Que Faço",
-      title: "Soluções Digitais Sob Medida",
-      description:
-        "Cada projeto é desenhado e programado do zero para posicionar a sua marca com máxima autoridade.",
-      viewAll: "Conhecer todos os serviços",
-      items: [
-        {
-          badge: "Alta Conversão",
-          subtitle: "Design & SEO",
-          title: "Websites & Landing Pages",
-          description:
-            "Criados para converter visitantes em clientes. Design único, carregamento ultra-rápido (< 1s) e otimização total para telemóveis e Google.",
-          metricLabel: "Performance Garantida",
-          metricValue: "Score 100/100 PageSpeed",
-          tags: ["Next.js", "Tailwind CSS", "SEO Otimizado", "Animações Framer Motion"],
-          action: "Criar o Meu Website",
-        },
-        {
-          badge: "Vendas Automáticas",
-          subtitle: "Pagamentos & Checkout",
-          title: "Lojas Online & E-Commerce",
-          description:
-            "Plataformas de venda completas com pagamentos integrados (MB WAY, Multibanco, Cartão) e gestão simples de encomendas e catálogo.",
-          metricLabel: "Pagamentos Seguros",
-          metricValue: "Stripe • MB WAY • Faturação",
-          tags: ["E-Commerce", "Stripe", "Checkout Rápido", "Catálogo Dinâmico"],
-          action: "Criar a Minha Loja Online",
-          previewStatus: "Encomenda Aprovada",
-          previewConfirmed: "Confirmada",
-        },
-        {
-          badge: "Sistemas à Medida",
-          subtitle: "Automação & Processos",
-          title: "Aplicações Web & Portais",
-          description:
-            "Sistemas web personalizados, dashboards interativos e portais de clientes que automatizam processos manuais e poupam horas diárias à sua equipa.",
-          metricLabel: "Tecnologia Moderna",
-          metricValue: "TypeScript & Bases de Dados",
-          tags: ["TypeScript", "Bases de Dados", "Autenticação", "Painéis de Controlo"],
-          action: "Discutir Solução à Medida",
-          previewScalable: "Tráfego Escalável",
-        },
-      ],
-    },
-    featuredProjects: {
-      badge: "Portfólio Selecionado",
-      title: "Projetos em Destaque",
-      description:
-        "Três projetos publicados, escolhidos para mostrar como design e engenharia resolvem problemas concretos. As marcas são fictícias; os sites estão publicados.",
-      viewAll: "Ver todos os projetos",
-    },
-    aboutPreview: {
-      badge: "Diferenciais de Trabalho",
-      title: "Engenharia Direta, Rigor Técnico e Transparência Total",
-      description:
-        "Não há gestores de conta nem equipas subcontratadas. Trabalha diretamente com quem planeia, desenha e programa cada pixel da sua solução.",
-      pillars: [
-        {
-          num: "01",
-          title: "Contacto Direto",
-          desc: "Fala diretamente com o programador da sua plataforma por WhatsApp, chamada ou email em qualquer fase.",
-        },
-        {
-          num: "02",
-          title: "Propriedade Total",
-          desc: "100% do código fonte, domínio e acessos de administração são entregues inteiramente a si após a conclusão.",
-        },
-        {
-          num: "03",
-          title: "Faturação Legal Completa",
-          desc: "Todos os serviços prestados são legalmente faturados com NIF de acordo com a legislação fiscal portuguesa.",
-        },
-      ],
-      footerNote: "Quer conhecer a fundo a minha stack e princípios de código?",
-      footerLink: "Saber mais sobre o Mateus",
-    },
-    quizTeaser: {
-      badge: "Assistente Interativo",
-      title: "Não sabe ao certo qual a solução ideal para o seu projeto?",
-      description:
-        "Responda a 3 perguntas rápidas no nosso assistente interativo e receba uma recomendação técnica adaptada aos seus objetivos.",
-      cta: "Iniciar Assistente",
-    },
-    ctaSection: {
-      badge: "Vamos Conversar",
-      title: "Pronto para elevar a presença digital da sua empresa?",
-      description:
-        "Vamos conversar sem qualquer compromisso sobre os seus objetivos. Entre em contacto por formulário, chamada ou mensagem direta.",
-      whatsappMessage:
-        "Olá Mateus, vi o teu website e gostaria de conversar sobre um projeto!",
-      whatsappCta: "Falar no WhatsApp",
-    },
-    testimonials: {
-      badge: "O Que Dizem os Clientes",
-      title: "Confiança Construída Projecto a Projecto",
-      items: [
-        {
-          quote: "O Mateus transformou completamente a nossa presença digital. Passámos de um site constrangedor a uma referência no nosso setor. Os clientes comentam frequentemente a qualidade do novo website.",
-          author: "Dr. Ricardo Silva",
-          role: "Sócio-Gerente",
-          company: "Silva & Associados",
-        },
-        {
-          quote: "A loja online superou todas as expectativas. O checkout com MB WAY e Multibanco é impecável e o dashboard poupa-nos horas todas as semanas. Recomendo sem hesitar.",
-          author: "Ana Martins",
-          role: "Fundadora",
-          company: "Green Harvest",
-        },
-        {
-          quote: "Precisávamos de uma landing page para Google Ads que convertesse mesmo. O resultado foi uma redução drástica no custo por lead e uma taxa de conversão muito acima da média do setor.",
-          author: "Dr. João Costa",
-          role: "Diretor Clínico",
-          company: "Clínica Sorrir",
-        },
-      ],
-    },
-  },
-
-  about: {
-    hero: {
-      badge: "Quem Está Por Trás do Código",
-      title: "Sobre Mim.",
-      photoCaption: "Olá, sou o Mateus 👋",
-      introBefore: "Sou o ",
-      introAfter:
-        ", programador web freelance baseado em Portugal. Combino rigor de engenharia com estética moderna para criar websites, lojas online e ferramentas digitais que geram autoridade e resultados comerciais mensuráveis.",
-    },
-    methodology: {
-      label: "Metodologia",
-      title: "Como crio valor tangível para o seu projeto",
-      description:
-        "Processos simples, comunicação transparente e foco em criar uma ferramenta de vendas duradoura.",
-      pillars: [
-        {
-          number: "01",
-          title: "Orientado a Resultados de Negócio",
-          description:
-            "Um site não deve ser apenas visualmente atraente — tem de vender, atrair contactos e posicionar a sua marca como referência no mercado. Cada secção é pensada para converter visitantes em clientes pagantes.",
-        },
-        {
-          number: "02",
-          title: "Tecnologia de Ponta & Sem Bloatware",
-          description:
-            "Não uso templates pesados ou construtores lentos que deixam o site arrastado. Desenvolvo código limpo com Next.js e TypeScript, garantindo carregamento instantâneo (< 0.8 segundos).",
-        },
-        {
-          number: "03",
-          title: "Comunicação Clara & Sem Intermediários",
-          description:
-            "Fale diretamente com quem escreve o código do seu site. Garanto acompanhamento contínuo, transparência total e cumprimento escrupuloso dos prazos acordados, sem custos ocultos.",
-        },
-        {
-          number: "04",
-          title: "Suporte Contínuo & Independência",
-          description:
-            "Após o lançamento, o seu negócio não fica desamparado. Entrego todo o código e formação necessária para gerir o seu conteúdo de forma autónoma, com planos de manutenção preventiva disponíveis.",
-        },
-      ],
-    },
-    cta: {
-      title: "Tem uma ideia ou projeto em mente?",
-      description:
-        "Vamos conversar sem qualquer compromisso sobre os seus objetivos e definir a melhor estratégia para o seu negócio.",
-      secondary: "Conhecer Todos os Serviços",
-    },
-    photoAlt: "Fotografia de Mateus Mendes",
-  },
-
   services: {
     badge: "Serviços de Desenvolvimento Web",
     title: "Serviços.",
@@ -393,50 +171,6 @@ const pt = {
           "Empresas com sites existentes que pretendem modernizar ou terceirizar a gestão técnica com total confiança.",
       },
     ],
-    standards: {
-      badge: "Padrões de Engenharia",
-      title: "Garantias aplicadas a todos os projetos",
-      description:
-        "Independentemente do serviço escolhido, estes princípios são rigorosamente respeitados em qualquer entrega.",
-      items: [
-        {
-          id: "ownership",
-          title: "100% Propriedade do Código",
-          description:
-            "Todo o código fonte, domínio e credenciais de acesso são inteiramente entregues a si. Sem taxas ocultas de fidelização nem retenção de ficheiros.",
-        },
-        {
-          id: "speed",
-          title: "Velocidade Instantânea (< 1s)",
-          description:
-            "Otimização rigorosa de Core Web Vitals e renderização no servidor. Cada segundo de atraso poupado representa mais vendas e melhor classificação no Google.",
-        },
-        {
-          id: "seo",
-          title: "Google SEO Estruturado de Raiz",
-          description:
-            "Estrutura semântica HTML5, micro-dados Schema.org, Open Graph para partilhas em redes sociais e Sitemap XML configurados desde o primeiro dia.",
-        },
-        {
-          id: "cms",
-          title: "Autonomia de Gestão de Conteúdos",
-          description:
-            "Painel intuitivo e limpo onde qualquer membro da sua equipa pode adicionar novos produtos, alterar fotos ou atualizar textos sem tocar em código.",
-        },
-        {
-          id: "mobile",
-          title: "Experiência Mobile Impecável",
-          description:
-            "Desenvolvido com abordagem Mobile-First. Testado em dezenas de resoluções de iPhone, Android, tablets e computadores para garantir perfeição.",
-        },
-        {
-          id: "invoicing",
-          title: "Faturação Legal & Suporte Direto",
-          description:
-            "Emissão de fatura com NIF nos termos da lei portuguesa. Acompanhamento e esclarecimento de dúvidas diretamente com quem construiu o seu projeto.",
-        },
-      ],
-    },
     process: {
       badge: "Processo de Trabalho",
       title: "Como trabalhamos do início ao fim",
@@ -497,12 +231,6 @@ const pt = {
     title: "Projetos.",
     description:
       "Oito sites publicados, construídos de ponta a ponta como estudos de caso. Marcas fictícias, decisões reais: estrutura, tipografia, interação e código.",
-    pills: [
-      "Sites publicados",
-      "Código próprio",
-      "Acessibilidade em conta",
-      "PT/EN quando faz sentido",
-    ],
     highlights: {
       badge: "Critérios",
       title: "O que se mantém em cada projeto",
@@ -918,18 +646,9 @@ const pt = {
     title: "Contacto.",
     description:
       "Tem uma ideia, precisa de um novo website para a sua empresa ou quer renovar uma plataforma existente? Preencha o formulário ou fale comigo diretamente.",
-    newsletterBadge: "Recurso Gratuito",
-    newsletterTitle: "Quer Receber o Checklist de Conversão?",
-    newsletterDesc: "12 pontos para auditar o seu site hoje. Baixe o PDF grátis e comece a converter mais visitantes em clientes.",
-    channelsTitle: "Canais Diretos",
     emailLabel: "Email Direto",
-    emailNote: "Resposta garantida no próprio dia",
-    whatsappLabel: "WhatsApp Profissional",
-    whatsappNote: "Ideal para esclarecer dúvidas rápidas",
     locationLabel: "Localização",
     location: "Lisboa, Portugal",
-    locationNote: "Atendimento em todo o país e no estrangeiro",
-    networksLabel: "Redes & Perfis",
     faqTitle: "Perguntas Frequentes",
     faq: [
       {
@@ -1099,8 +818,6 @@ const pt = {
   },
 
   footer: {
-    availability: "Disponível para novos projetos em {year}",
-    ctaTitle: "Pronto para transformar a sua presença digital?",
     ctaDescription:
       "Vamos conversar sobre os seus objetivos e construir uma solução sob medida.",
     cta: "Iniciar Conversa",
@@ -1108,8 +825,6 @@ const pt = {
       "Desenvolvimento web profissional focado em qualidade técnica, velocidade e geração de resultados para PMEs e profissionais em Portugal.",
     location: "Lisboa, Portugal",
     responseTime: "Resposta em {time}",
-    responseTimeValue: "24 horas",
-    servicesTitle: "Serviços",
     services: [
       "Websites Institucionais",
       "Landing Pages de Alta Conversão",
@@ -1118,12 +833,7 @@ const pt = {
       "Otimização SEO & Performance",
     ],
     navTitle: "Navegação",
-    contactTitle: "Contacto Direto",
-    newsletterTitle: "Newsletter",
-    newsletterNote: "Checklist de conversão e notas técnicas. Sem spam.",
     privacy: "Política de Privacidade",
-    madeWith: "Construído com Next.js & Tailwind CSS",
-    copyright: "© {year} Mateus Mendes. Todos os direitos reservados.",
   },
 
   notFound: {
@@ -1134,272 +844,13 @@ const pt = {
     navLabel: "Navegação de erro",
   },
 
-  whatsappFloat: {
-    aria: "Falar comigo por WhatsApp",
-  },
-
-  command: {
-    open: "Pesquisa rápida",
-    openAria: "Abrir pesquisa rápida (Ctrl+K)",
-    placeholder: "Pesquisar páginas, projetos, ações…",
-    sections: {
-      navigation: "Navegação",
-      projects: "Projetos",
-      actions: "Ações",
-    },
-    actions: {
-      theme: "Alternar tema (claro / escuro)",
-      language: "Alternar idioma (PT / EN)",
-      copyEmail: "Copiar endereço de email",
-      copied: "Copiado!",
-      whatsapp: "Falar por WhatsApp",
-      github: "Abrir GitHub",
-      linkedin: "Abrir LinkedIn",
-    },
-    empty: "Sem resultados para",
-    hintSelect: "Selecionar",
-    hintClose: "Fechar",
-  },
-
   backToTop: {
     label: "Voltar ao topo",
-  },
-
-  languageToggle: {
-    switchToPortuguese: "Mudar idioma para Português",
-    switchToEnglish: "Switch language to English",
-    currentPt: "Português / English (Atual: PT)",
-    currentEn: "Português / English (Atual: EN)",
   },
 
   themeToggle: {
     switchToLight: "Mudar para tema claro",
     switchToDark: "Mudar para tema escuro",
-  },
-
-  mobileNav: {
-    language: "Idioma",
-    theme: "Modo de Visualização",
-  },
-
-  stats: {
-    sectionHeading: "O meu trabalho em números",
-    clickToClose: "Clique para fechar",
-    clickToLearnMore: "Clique para saber mais",
-    items: [
-      {
-        id: "speed",
-        metric: "< 0.8s",
-        label: "Carregamento Relâmpago",
-        badge: "Performance",
-        details:
-          "Pontuações máximas no Google PageSpeed para que nenhum visitante desista por lentidão.",
-      },
-      {
-        id: "custom",
-        metric: "100%",
-        label: "Código Sob Medida",
-        badge: "Qualidade",
-        details:
-          "Sem templates reciclados ou plugins vulneráveis. Cada linha é pensada para as suas necessidades.",
-      },
-      {
-        id: "response",
-        metric: "< 24h",
-        label: "Tempo de Resposta",
-        badge: "Comunicação",
-        details:
-          "Acompanhamento próximo por WhatsApp, email ou chamada direta durante todo o processo.",
-      },
-      {
-        id: "roi",
-        metric: "100%",
-        label: "Foco em Conversão",
-        badge: "Resultados",
-        details:
-          "Estrutura desenhada para transformar utilizadores casuais em contactos e clientes pagantes.",
-      },
-    ],
-  },
-
-  terminal: {
-    badge: "Bastidores & Rigor Técnico",
-    title: "A Minha Filosofia de Trabalho",
-    description:
-      "Inspecione os padrões de código, metodologia e garantias que aplico em cada linha que escrevo para si.",
-    path: "filosofia",
-    copy: "Copiar",
-    copied: "✓ Copiado",
-    status: "Compilação OK — 0 erros",
-    files: [
-      {
-        id: "valores",
-        name: "valores.ts",
-        language: "typescript",
-        content: `// Filosofia de Desenvolvimento — Mateus Mendes
-export const principiosDeEngenharia = {
-  codigoLimpo: {
-    semBloatware: true, // Recuso templates lentos e construtores pesados
-    arquitetura: "Next.js 16 + TypeScript + Tailwind CSS",
-    velocidadeAlvo: "< 0.8s de carregamento inicial",
-  },
-  relacaoComCliente: {
-    intermedios: 0, // Fala diretamente com o programador do seu site
-    transparencia: "Proposta clara e definida em chamada privada sem taxas escondidas",
-    comunicacao: "Acompanhamento direto e canal aberto durante todo o projeto",
-  },
-  objetivoFinal: "Criar um canal de vendas e autoridade inquestionável para o seu negócio.",
-};`,
-      },
-      {
-        id: "processo",
-        name: "processo.json",
-        language: "json",
-        content: `{
-  "fase_01": {
-    "nome": "Diagnóstico & Estratégia",
-    "objetivo": "Compreender os clientes e o modelo de negócio da sua empresa."
-  },
-  "fase_02": {
-    "nome": "Design & Estrutura Visual",
-    "objetivo": "Aprovação do layout antes de iniciar o desenvolvimento."
-  },
-  "fase_03": {
-    "nome": "Construção & Otimização",
-    "objetivo": "Código sob medida, testes rigorosos em telemóveis e pontuação SEO."
-  },
-  "fase_04": {
-    "nome": "Lançamento & Formação",
-    "objetivo": "Colocar no ar com SSL e garantir total autonomia ao cliente."
-  }
-}`,
-      },
-      {
-        id: "garantias",
-        name: "garantias.md",
-        language: "markdown",
-        content: `# Compromissos Assumidos em Cada Projeto
-
-✓ Faturação Legal Completa (com NIF) de acordo com a lei portuguesa
-✓ 100% de Propriedade do Código e Domínio após entrega final
-✓ Otimização Técnica para Motores de Busca (Google SEO incluído)
-✓ Compatibilidade perfeita testada em iPhone, Android, Mac e Windows
-✓ Formação e suporte pós-lançamento para esclarecimento de dúvidas`,
-      },
-    ],
-  },
-
-  stackExplorer: {
-    badge: "Explorador Interativo",
-    title: "A Minha Stack & o Valor que Traz ao Seu Negócio",
-    description:
-      "Clique em qualquer tecnologia para inspecionar o seu impacto real na velocidade, segurança e vendas da sua empresa.",
-    filters: {
-      all: "Todas",
-      backend: "Backend & Pagamentos",
-    },
-    labels: {
-      businessBenefit: "Benefício para o Seu Negócio",
-      appliedIn: "Aplica-se em",
-    },
-    items: [
-      {
-        id: "nextjs",
-        name: "Next.js 16 & React 19",
-        category: "frontend",
-        categoryLabel: "Arquitetura Frontend",
-        tagline: "O padrão-ouro das empresas tecnológicas mundiais.",
-        businessBenefit:
-          "Permite renderização no servidor (SSR) que posiciona o seu site nos primeiros lugares do Google e garante páginas instantâneas.",
-        metric: "< 0.8s",
-        metricLabel: "Tempo de Carregamento",
-        usedFor: "Websites institucionais, lojas online e portais corporativos de alto tráfego.",
-      },
-      {
-        id: "typescript",
-        name: "TypeScript",
-        category: "frontend",
-        categoryLabel: "Fiabilidade & Código",
-        tagline: "Código robusto, tipado e sem erros inesperados.",
-        businessBenefit:
-          "Elimina erros em tempo de execução antes que os seus clientes os vejam, garantindo que o seu site funciona sem falhas 24 horas por dia.",
-        metric: "99.9%",
-        metricLabel: "Estabilidade em Produção",
-        usedFor: "Todos os projetos, garantindo manutenção fácil e longevidade do investimento.",
-      },
-      {
-        id: "tailwind",
-        name: "Tailwind CSS v4 & CSS Moderno",
-        category: "frontend",
-        categoryLabel: "Estilo & Responsividade",
-        tagline: "Design à medida sem o peso de frameworks antigas.",
-        businessBenefit:
-          "Gera CSS ultra-leve e perfeitamente responsivo, fazendo com que o site pareça uma aplicação nativa no telemóvel e no computador.",
-        metric: "100%",
-        metricLabel: "Fidelidade Responsiva",
-        usedFor: "Interfaces fluidas, modo claro/escuro e sistemas de design à medida.",
-      },
-      {
-        id: "motion",
-        name: "Framer Motion & CSS Animations",
-        category: "animation",
-        categoryLabel: "Animação & Efeito Uau",
-        tagline: "Micro-interações que encantam o utilizador.",
-        businessBenefit:
-          "Transforma uma navegação estática numa experiência memorável e envolvente, aumentando o tempo de permanência e a conversão.",
-        metric: "60 FPS",
-        metricLabel: "Fluidez de Animação",
-        usedFor: "Transições de página, revelação de conteúdos em scroll e botões interativos.",
-      },
-      {
-        id: "threejs",
-        name: "Three.js & Canvas 3D",
-        category: "animation",
-        categoryLabel: "Experiências Visuais",
-        tagline: "Gráficos tridimensionais interativos na web.",
-        businessBenefit:
-          "Destaca a sua marca da concorrência de forma inconfundível, transmitindo uma imagem tecnológica inovadora e de prestígio.",
-        metric: "WebGL",
-        metricLabel: "Aceleração por Hardware",
-        usedFor: "Modelos de produtos 3D, elementos visuais de topo e portfólios impactantes.",
-      },
-      {
-        id: "payments",
-        name: "Stripe, MB WAY & Multibanco",
-        category: "backend",
-        categoryLabel: "Pagamentos Nacionais",
-        tagline: "Checkout fluido sem fricção para clientes portugueses.",
-        businessBenefit:
-          "Oferece aos clientes portugueses os seus métodos de pagamento de eleição (MB WAY e Referência Multibanco), maximizando as vendas.",
-        metric: "0 Fricção",
-        metricLabel: "Experiência de Checkout",
-        usedFor: "Lojas online, venda de bilhetes, consultorias e serviços digitais.",
-      },
-      {
-        id: "backend",
-        name: "Node.js, PostgreSQL & Prisma",
-        category: "backend",
-        categoryLabel: "Bases de Dados & APIs",
-        tagline: "Segurança de dados e processamento veloz.",
-        businessBenefit:
-          "Armazenamento seguro de clientes, encomendas e contactos com encriptação e proteção total contra perda de dados.",
-        metric: "A+",
-        metricLabel: "Nível de Segurança",
-        usedFor: "Áreas reservadas, autenticação de clientes, dashboards e sistemas internos.",
-      },
-      {
-        id: "seo",
-        name: "SEO Técnico & Core Web Vitals",
-        category: "seo",
-        categoryLabel: "Otimização Google",
-        tagline: "Construído de raiz para o algoritmo do Google.",
-        businessBenefit:
-          "Meta tags dinâmicas, Sitemap XML, dados estruturados Schema.org e pontuações máximas no Google PageSpeed para atrair tráfego orgânico gratuito.",
-        metric: "100/100",
-        metricLabel: "Google PageSpeed Target",
-        usedFor: "Todos os websites para atrair clientes que pesquisam pelos seus serviços no Google.",
-      },
-    ],
   },
 
   quiz: {
@@ -1596,30 +1047,6 @@ export const principiosDeEngenharia = {
 
   common: {
     startConversation: "Iniciar Conversa",
-  },
-
-  cookieConsent: {
-    title: "Gerir Cookies",
-    description: "Usamos cookies para melhorar a sua experiência, analisar tráfego e personalizar conteúdo.",
-    alwaysActive: "Sempre ativos",
-    necessary: {
-      title: "Necessários",
-      desc: "Essenciais para o funcionamento do site (segurança, rede, acessibilidade).",
-    },
-    analytics: {
-      title: "Analytics",
-      desc: "Ajuda-nos a entender como os visitantes interagem (Vercel Analytics, Google Analytics).",
-    },
-    marketing: {
-      title: "Marketing",
-      desc: "Usado para anúncios personalizados e medição de campanhas (Meta Pixel, Google Ads).",
-    },
-    acceptAll: "Aceitar Todos",
-    rejectAll: "Apenas Necessários",
-    savePreferences: "Guardar Preferências",
-    footer: "Pode alterar as suas preferências a qualquer momento na nossa ",
-    policyLink: "Política de Privacidade",
-    footer2: ".",
   },
   audit: {
     meta: {
